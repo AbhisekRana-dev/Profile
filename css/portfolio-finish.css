@@ -2290,3 +2290,62 @@ html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
     animation: none !important;
   }
 }
+
+
+/* ===== Home hero width: match the contained Resume-section proportions =====
+   The floating navbar remains full-width; only the hero content is narrowed. */
+#home-section.portfolio-home-hero .portfolio-home-container {
+  width: min(100%, 1280px) !important;
+  max-width: 1280px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+  box-sizing: border-box !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-grid {
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr) !important;
+  gap: clamp(20px, 2.2vw, 34px) !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-copy {
+  max-width: 100% !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name {
+  font-size: clamp(52px, 4.1vw, 78px) !important;
+  letter-spacing: -.06em !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role {
+  font-size: clamp(22px, 2vw, 34px) !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-description {
+  max-width: 610px !important;
+  font-size: clamp(14px, 1.05vw, 18px) !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-art img {
+  max-width: 660px !important;
+  max-height: min(64vh, 620px) !important;
+}
+
+/* Keep comfortable side gutters on tablets and small laptop widths. */
+@media (max-width: 1199px) and (min-width: 768px) {
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    width: 100% !important;
+    max-width: 1100px !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    font-size: clamp(48px, 5.1vw, 66px) !important;
+  }
+}
+@media (max-width: 767px) {
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    width: 100% !important;
+    max-width: 620px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    font-size: clamp(43px, 10.8vw, 66px) !important;
+  }
+}
