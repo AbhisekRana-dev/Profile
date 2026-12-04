@@ -48,19 +48,23 @@
 
     function restoreToColumn() {
       if (isPortaled) {
-        navColumn.insertBefore(nav, placeholder.nextSibling);
+        if (placeholder.parentNode) {
+          placeholder.parentNode.replaceChild(nav, placeholder);
+        } else {
+          navColumn.appendChild(nav);
+        }
         isPortaled = false;
+      } else if (placeholder.parentNode) {
+        placeholder.remove();
       }
       nav.classList.remove("resume-nav-portal", "resume-nav-hidden");
       nav.removeAttribute("style");
-      placeholder.style.height = "0px";
-      placeholder.style.margin = "0";
-      placeholder.style.padding = "0";
     }
 
     function moveToBody() {
       if (isPortaled) return;
       const measuredHeight = Math.ceil(nav.getBoundingClientRect().height);
+      if (!placeholder.parentNode) navColumn.insertBefore(placeholder, nav);
       placeholder.style.height = measuredHeight + "px";
       placeholder.style.width = "100%";
       placeholder.style.display = "block";
