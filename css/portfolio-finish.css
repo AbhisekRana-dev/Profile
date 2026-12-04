@@ -3411,3 +3411,29 @@ html[data-theme-resolved="light"] body #contact-section .contact-message-status.
     transition: none !important;
   }
 }
+
+
+/* Final contact-page proportions: match the supplied wide reference image. */
+html[data-theme-resolved="light"] body #contact-section > .container {
+  width: min(calc(100% - 80px), 1560px) !important;
+  max-width: 1560px !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-message-layout {
+  grid-template-columns: minmax(0,.78fr) minmax(0,1.04fr) !important;
+  gap: 34px !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-message-photo {
+  min-height: 740px !important;
+}
+@media (max-width: 1199px) {
+  html[data-theme-resolved="light"] body #contact-section > .container {
+    width: calc(100% - 56px) !important;
+    max-width: 1120px !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body #contact-section > .container {
+    width: calc(100% - 32px) !important;
+    max-width: 620px !important;
+  }
+}
