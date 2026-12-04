@@ -95,72 +95,119 @@
   if (form) {
     const status = document.getElementById("contact-form-status");
     const submitButton = form.querySelector('button[type="submit"]');
+    const endpoint = "https://formsubmit.co/ajax/rabhisek2030@gmail.com";
+    let submitting = false;
+
+    function showStatus(message, kind, includeMailLink) {
+      if (!status) return;
+      status.replaceChildren(document.createTextNode(message));
+      status.classList.toggle("is-error", kind === "error");
+      status.classList.toggle("is-success", kind === "success");
+      if (includeMailLink) {
+        const link = document.createElement("a");
+        const name = form.elements.name ? form.elements.name.value.trim() : "";
+        const email = form.elements.email ? form.elements.email.value.trim() : "";
+        const topic = form.elements.visitor_subject ? form.elements.visitor_subject.value : "Portfolio enquiry";
+        const messageText = form.elements.message ? form.elements.message.value.trim() : "";
+        const subject = "Portfolio enquiry: " + topic;
+        const body = "Name: " + name + "\\nEmail: " + email + "\\nTopic: " + topic + "\\n\\nMessage:\\n" + messageText;
+        link.href = "mailto:rabhisek2030@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        link.textContent = " Open your email app instead.";
+        link.className = "contact-form-fallback-link";
+        status.appendChild(link);
+      }
+    }
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (submitting || !form.reportValidity()) return;
 
+      submitting = true;
       const originalButton = submitButton ? submitButton.innerHTML : "";
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.setAttribute("aria-busy", "true");
         submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i>Sending...';
       }
-      if (status) {
-        status.textContent = "Sending your message securely...";
-        status.classList.remove("is-error", "is-success");
-      }
+      showStatus("Connecting securely to the message service...", "pending", false);
+
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(function () {
+        controller.abort();
+      }, 15000);
 
       try {
         const payload = {};
         new FormData(form).forEach(function (value, key) {
           payload[key] = String(value);
         });
+        payload._replyto = payload.email || "";
+        if (payload.visitor_subject) {
+          payload._subject = "Portfolio enquiry: " + payload.visitor_subject;
+        }
 
-        const response = await fetch("https://formsubmit.co/ajax/rabhisek2030@gmail.com", {
+        const response = await fetch(endpoint, {
           method: "POST",
+          mode: "cors",
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
-        let result = null;
+        let result;
         try {
           result = await response.json();
         } catch (parseError) {
-          throw new Error("The email service returned an invalid response. Please try again.");
+          throw new Error("The message service returned an unreadable response. Please use the email option below.");
         }
 
-        const success = result && (
-          result.success === true ||
-          String(result.success).toLowerCase() === "true"
-        );
-
-        if (!response.ok || !success) {
-          throw new Error(
-            result && (result.message || result.error)
-              ? String(result.message || result.error)
-              : "Your message could not be accepted. Please try again or email rabhisek2030@gmail.com directly."
-          );
+        const accepted = result && String(result.success).toLowerCase() === "true";
+        if (!response.ok || !accepted) {
+          const serviceMessage = result && result.message ? String(result.message) : "";
+          if (/activat|confirm/i.test(serviceMessage)) {
+            showStatus(
+              "One-time setup is required: FormSubmit has sent an activation email to rabhisek2030@gmail.com. Open that inbox (and Spam), click its Activate Form link, then try sending again. Your message has not been confirmed yet.",
+              "error",
+              true
+            );
+          } else {
+            showStatus(
+              serviceMessage || "The message service did not accept this submission. Your message has not been confirmed.",
+              "error",
+              true
+            );
+          }
+          return;
         }
 
         form.reset();
-        if (status) {
-          status.textContent = "Your message has been received by the form service. First-time setup: check rabhisek2030@gmail.com for the FormSubmit activation email and click its confirmation link. After activation, new messages will be forwarded to your inbox.";
-          status.classList.remove("is-error");
-          status.classList.add("is-success");
-        }
+        showStatus(
+          "Your message was accepted by the form service. This confirms submission, not inbox delivery; please check your email for any first-time activation request.",
+          "success",
+          false
+        );
       } catch (error) {
-        if (status) {
-          status.textContent = error && error.message
-            ? error.message
-            : "Unable to submit your message. Please try again or email rabhisek2030@gmail.com directly.";
-          status.classList.remove("is-success");
-          status.classList.add("is-error");
+        if (error && error.name === "AbortError") {
+          showStatus(
+            "The request timed out after 15 seconds. We could not confirm that your message was sent. Please try again or use the email option.",
+            "error",
+            true
+          );
+        } else {
+          showStatus(
+            error && error.message
+              ? error.message
+              : "We could not connect to the message service. Your message has not been confirmed.",
+            "error",
+            true
+          );
         }
       } finally {
+        window.clearTimeout(timeoutId);
+        submitting = false;
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.removeAttribute("aria-busy");
