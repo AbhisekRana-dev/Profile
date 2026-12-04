@@ -69,6 +69,21 @@
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Replace failed project images with a calm in-card fallback instead of broken-image text.
+  document.querySelectorAll("#projects-section .portfolio-project-image img").forEach(function (image) {
+    image.addEventListener("error", function () {
+      const wrapper = image.closest(".portfolio-project-image");
+      if (!wrapper || wrapper.classList.contains("is-image-fallback")) return;
+      wrapper.classList.add("is-image-fallback");
+      const fallback = document.createElement("span");
+      fallback.className = "project-image-fallback-label";
+      fallback.textContent = image.alt || "Project preview";
+      wrapper.appendChild(fallback);
+      image.remove();
+    }, { once: true });
+  });
+
   const bubbleLayer = document.getElementById("bubble-background");
 
   if (!reduceMotion && bubbleLayer) {
