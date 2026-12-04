@@ -1,4 +1,4 @@
-/* Illustrated portfolio service cards. Five distinct services, three columns on desktop. */
+/* Illustrated portfolio service cards. Keep the responsive layout stable. */
 #services-section.services-showcase-section {
   background: #f5f7ff;
 }
@@ -12,16 +12,22 @@
   margin: 0 auto 35px;
 }
 #services-section .service-visual-card {
+  position: relative;
   grid-column: span 2;
   min-width: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid rgba(84, 106, 173, .13);
+  border: 1.5px solid transparent;
   border-radius: 23px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(125deg, #8b5cf6, #5b7cff, #b86bfa, #73d5ff, #8b5cf6) border-box;
+  background-size: 100% 100%, 260% 260%;
+  background-position: 0 0, 0% 50%;
   box-shadow: 0 14px 34px rgba(52, 70, 130, .12);
-  transition: transform .28s ease, box-shadow .28s ease;
+  transition: transform .42s cubic-bezier(.2,.7,.2,1), box-shadow .42s ease;
+  animation: services-gradient-flow 10s ease-in-out infinite;
 }
 #services-section .service-visual-card:nth-child(4) {
   grid-column: 2 / span 2;
@@ -31,17 +37,54 @@
 }
 #services-section .service-visual-card img {
   display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
   margin: 0;
   object-fit: contain;
+  transform: scale(1);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
 }
+
+/* Scroll reveal is enabled by the companion script only when supported. */
+#services-section.services-motion-enabled .service-visual-card {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(.99);
+  filter: blur(1.5px);
+  transition:
+    opacity .68s ease,
+    transform .68s cubic-bezier(.2,.7,.2,1),
+    filter .68s ease,
+    box-shadow .42s ease;
+  transition-delay: var(--service-reveal-delay, 0ms);
+}
+#services-section.services-motion-enabled .service-visual-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
+}
+
+/* Premium desktop hover: gentle lift, cool glow and an illustration zoom. */
 @media (hover: hover) and (pointer: fine) {
   #services-section .service-visual-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 21px 42px rgba(71, 68, 165, .2);
+    transform: translate3d(0, -7px, 0) scale(1.008);
+    box-shadow:
+      0 22px 46px rgba(74, 72, 174, .19),
+      0 0 22px rgba(126, 91, 245, .12);
+    transition-delay: 0s;
+  }
+  #services-section .service-visual-card:hover img {
+    transform: scale(1.045);
   }
 }
+
+/* Subtle moving gradient outline, not a bright flashing effect. */
+@keyframes services-gradient-flow {
+  0%, 100% { background-position: 0 0, 0% 50%; }
+  50% { background-position: 0 0, 100% 50%; }
+}
+
 /* Tablet: two comfortable cards per row; center the fifth card. */
 @media (max-width: 991.98px) and (min-width: 576px) {
   #services-section .services-showcase {
@@ -62,6 +105,7 @@
     justify-self: center;
   }
 }
+
 /* Phone: one full-width service card per row. */
 @media (max-width: 575.98px) {
   #services-section .services-showcase {
@@ -78,6 +122,19 @@
     justify-self: center;
   }
 }
+
+/* Accessibility: keep every card visible and remove motion on request. */
 @media (prefers-reduced-motion: reduce) {
-  #services-section .service-visual-card { transition: none; }
+  #services-section .service-visual-card,
+  #services-section.services-motion-enabled .service-visual-card {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+    transition: none;
+  }
+  #services-section .service-visual-card img {
+    transform: none;
+    transition: none;
+  }
 }
