@@ -200,8 +200,8 @@
     margin: 0 !important;
     order: initial !important;
   }
-  #contact-section .contact-message-layout > .contact-message-form-column { order: 1 !important; }
-  #contact-section .contact-message-layout > .contact-message-photo-column { order: 2 !important; }
+  #contact-section .contact-message-layout > .contact-message-photo-column { order: 1 !important; }
+  #contact-section .contact-message-layout > .contact-message-form-column { order: 2 !important; }
   #contact-section .contact-message-card {
     display: flex !important;
     flex-direction: column !important;
