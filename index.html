@@ -37,7 +37,7 @@
       <link rel="stylesheet" href="css/portfolio-refresh.css">
     <link rel="stylesheet" href="css/portfolio-professional.css">
     <link rel="stylesheet" href="css/portfolio-theme.css">
-    <link rel="stylesheet" href="css/portfolio-finish.css?v=20261204i">
+    <link rel="stylesheet" href="css/portfolio-finish.css?v=20261204j">
   </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="132">
     <div id="portfolio-navbar-top-white-space" aria-hidden="true"></div>
@@ -593,7 +593,350 @@
                 transform: none;
             }
         }
-    </style>
+    
+
+        /* ===== Technical Skills: match the supplied reference design ===== */
+        #page-3.skills-modern {
+            width: 100%;
+            max-width: 100%;
+            padding: 40px 5% 42px;
+            margin: 0 auto;
+            color: #152541;
+            background: #f9fbff;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        #page-3 .skills-heading {
+            margin: 0 auto 22px;
+            text-align: center;
+        }
+
+        #page-3 .skills-label {
+            margin: 0 0 7px;
+            color: #3768c8;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.4;
+        }
+
+        #page-3 .skills-heading .heading {
+            margin: 0 0 6px;
+            color: #111d36;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: clamp(23px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -.035em;
+            line-height: 1.2;
+        }
+
+        #page-3 .skills-heading p {
+            margin: 0;
+            color: #78859a;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 1.55;
+        }
+
+        #page-3 .skill-category {
+            margin: 0 0 13px;
+            overflow: hidden;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(36, 61, 103, .045);
+        }
+
+        #page-3 .skill-category > h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 34px;
+            margin: 0;
+            padding: 8px 12px;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        #page-3 .skill-category > h3 > i {
+            display: inline-flex;
+            width: 15px;
+            flex: 0 0 15px;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        #page-3 .frontend-category {
+            background: #fffaf0;
+            border-color: #f4e5bd;
+        }
+        #page-3 .frontend-category > h3 {
+            color: #9b650b !important;
+            background: #fff2d8;
+        }
+
+        #page-3 .backend-category {
+            background: #f5f9ff;
+            border-color: #dce9ff;
+        }
+        #page-3 .backend-category > h3 {
+            color: #1764cf !important;
+            background: #e9f2ff;
+        }
+
+        #page-3 .database-category {
+            background: #faf7ff;
+            border-color: #e8defb;
+        }
+        #page-3 .database-category > h3 {
+            color: #6539c5 !important;
+            background: #f1eaff;
+        }
+
+        #page-3 .tools-category {
+            background: #f3fbf8;
+            border-color: #d7f0e7;
+        }
+        #page-3 .tools-category > h3 {
+            color: #087d69 !important;
+            background: #e4f7f0;
+        }
+
+        #page-3 .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 8px 9px 9px;
+        }
+        #page-3 .skill-grid.two-columns {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #page-3 .skill-grid.four-columns {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        #page-3 .skill-card {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            min-height: 68px;
+            padding: 8px;
+            border: 1px solid #e7edf6;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 2px 7px rgba(35, 60, 102, .035);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        #page-3 .skill-card:hover {
+            transform: translateY(-2px);
+            border-color: #d8e3f4;
+            box-shadow: 0 7px 16px rgba(35, 60, 102, .075);
+        }
+
+        #page-3 .skill-icon {
+            display: flex;
+            flex: 0 0 38px;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* Preserve the distinct technology brand colours in Day mode. */
+        html[data-theme-resolved="light"] #page-3 .skill-icon.html-icon {
+            color: #e34f26 !important;
+            background: #fff0e9;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.css-icon {
+            color: #1572b6 !important;
+            background: #edf6ff;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.js-icon {
+            color: #171717 !important;
+            background: #fff8d9;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.react-icon {
+            color: #13bddd !important;
+            background: #eafaff;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.java-icon {
+            color: #df4b43 !important;
+            background: #fff0ed;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.spring-icon {
+            color: #27a95c !important;
+            background: #edfaf2;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.hibernate-icon {
+            color: #62748b !important;
+            background: #f0f4fa;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.sql-icon {
+            color: #e43d35 !important;
+            background: #fff0ef;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.dsa-icon {
+            color: #6347c5 !important;
+            background: #f2efff;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.network-icon {
+            color: #0786bd !important;
+            background: #eaf8ff;
+        }
+        html[data-theme-resolved="light"] #page-3 .skill-icon.github-icon {
+            color: #171717 !important;
+            background: #f0f2f8;
+        }
+
+        #page-3 .skill-card > div:last-child {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        #page-3 .skill-card h4 {
+            margin: 0 0 4px;
+            color: #172641 !important;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1.2;
+            overflow-wrap: normal;
+        }
+        #page-3 .skill-card p {
+            margin: 0;
+            color: #78859a !important;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 8px;
+            font-weight: 400;
+            line-height: 1.35;
+        }
+
+        /* Four compact, equal frontend cards like the target screenshot. */
+        #page-3 .four-columns .skill-card {
+            gap: 6px;
+            min-height: 59px;
+            padding: 6px;
+        }
+        #page-3 .four-columns .skill-icon {
+            flex: 0 0 29px;
+            width: 29px;
+            height: 32px;
+            border-radius: 7px;
+            font-size: 18px;
+        }
+        #page-3 .four-columns .skill-card h4 {
+            margin-bottom: 3px;
+            font-size: 8px;
+            line-height: 1.1;
+            white-space: nowrap;
+            letter-spacing: -.02em;
+        }
+        #page-3 .four-columns .skill-card p {
+            font-size: 7px;
+            line-height: 1.25;
+        }
+
+        @media (min-width: 1100px) {
+            #page-3.skills-modern {
+                padding: 48px 4% 48px;
+            }
+            #page-3 .skill-card h4 { font-size: 13px; }
+            #page-3 .skill-card p { font-size: 10px; }
+            #page-3 .four-columns .skill-card h4 { font-size: 11px; }
+            #page-3 .four-columns .skill-card p { font-size: 8px; }
+            #page-3 .skill-category > h3 { font-size: 13px; min-height: 40px; }
+            #page-3 .skill-card { min-height: 82px; padding: 10px; }
+            #page-3 .four-columns .skill-card { min-height: 70px; }
+        }
+
+        @media (min-width: 701px) and (max-width: 1099px) {
+            #page-3.skills-modern { padding: 34px 4% 36px; }
+            #page-3 .skill-card { gap: 7px; padding: 7px; min-height: 68px; }
+            #page-3 .skill-icon { flex-basis: 34px; width: 34px; height: 36px; font-size: 19px; }
+            #page-3 .skill-card h4 { font-size: 9px; }
+            #page-3 .skill-card p { font-size: 7px; }
+            #page-3 .four-columns .skill-icon { flex-basis: 27px; width: 27px; height: 30px; font-size: 16px; }
+            #page-3 .four-columns .skill-card { gap: 5px; padding: 5px; }
+            #page-3 .four-columns .skill-card h4 { font-size: 7px; }
+        }
+
+        @media (max-width: 700px) {
+            #page-3.skills-modern {
+                padding: 30px 5% 34px;
+            }
+            #page-3 .skills-heading { margin-bottom: 18px; }
+            #page-3 .skills-label { font-size: 7px; letter-spacing: 2.5px; }
+            #page-3 .skills-heading .heading { font-size: clamp(21px, 6vw, 27px); }
+            #page-3 .skills-heading p { font-size: 9px; }
+            #page-3 .skill-category { margin-bottom: 11px; border-radius: 11px; }
+            #page-3 .skill-category > h3 {
+                min-height: 30px;
+                padding: 7px 10px;
+                gap: 7px;
+                font-size: 10px;
+            }
+            #page-3 .skill-category > h3 > i { width: 13px; flex-basis: 13px; font-size: 11px; }
+            #page-3 .skill-grid,
+            #page-3 .skill-grid.two-columns,
+            #page-3 .skill-grid.four-columns {
+                gap: 6px;
+                padding: 7px;
+            }
+            /* Keep the same 4 / 3 / 2 / 2 card arrangement on mobile. */
+            #page-3 .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            #page-3 .skill-grid.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #page-3 .skill-grid.four-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            #page-3 .skill-card {
+                gap: 6px;
+                min-height: 62px;
+                padding: 6px;
+                border-radius: 9px;
+            }
+            #page-3 .skill-icon {
+                flex: 0 0 31px;
+                width: 31px;
+                height: 33px;
+                border-radius: 7px;
+                font-size: 18px;
+            }
+            #page-3 .skill-card h4 { font-size: 8px; margin-bottom: 3px; }
+            #page-3 .skill-card p { font-size: 7px; line-height: 1.25; }
+            #page-3 .four-columns .skill-card {
+                gap: 4px;
+                min-height: 54px;
+                padding: 5px 4px;
+            }
+            #page-3 .four-columns .skill-icon {
+                flex: 0 0 25px;
+                width: 25px;
+                height: 29px;
+                font-size: 15px;
+            }
+            #page-3 .four-columns .skill-card h4 {
+                font-size: 6.8px;
+                white-space: nowrap;
+                letter-spacing: -.035em;
+            }
+            #page-3 .four-columns .skill-card p { font-size: 6.2px; }
+        }
+
+        @media (max-width: 380px) {
+            #page-3.skills-modern { padding-left: 4%; padding-right: 4%; }
+            #page-3 .skill-grid { gap: 5px; padding: 6px; }
+            #page-3 .skill-card { gap: 4px; padding: 5px; }
+            #page-3 .skill-icon { flex-basis: 27px; width: 27px; height: 29px; font-size: 16px; }
+            #page-3 .four-columns .skill-icon { flex-basis: 22px; width: 22px; height: 25px; font-size: 13px; }
+            #page-3 .four-columns .skill-card h4 { font-size: 6.3px; }
+            #page-3 .four-columns .skill-card p { font-size: 5.8px; }
+        }
+
+</style>
 
 
     
