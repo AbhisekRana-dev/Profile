@@ -397,3 +397,74 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* HARD OVERRIDE: mobile/tablet contact panels must never share a row.
+   Grid is used here so Bootstrap's .col-md-6 widths cannot keep two columns. */
+@media screen and (max-width: 1199px) {
+  #contact-section .contact-message-layout,
+  #contact-section .contact-message-layout.row,
+  #contact-section .contact-message-layout.block-9 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    gap: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+  }
+
+  #contact-section .contact-message-layout > .contact-message-photo-column,
+  #contact-section .contact-message-layout > .contact-message-form-column {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    position: static !important;
+    float: none !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: initial !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #contact-section .contact-message-layout > .contact-message-photo-column {
+    grid-row: 1 !important;
+  }
+  #contact-section .contact-message-layout > .contact-message-form-column {
+    grid-row: 2 !important;
+  }
+
+  #contact-section .contact-message-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    height: auto !important;
+    aspect-ratio: 0.82 / 1 !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: #f4f6fb !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+
+  #contact-section .contact-message-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
