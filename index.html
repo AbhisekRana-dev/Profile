@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-theme-resolved="light">
   <head>
     <title>Abhisek Portfolio</title>
     <meta charset="utf-8">
@@ -34,6 +34,7 @@
 />
       <link rel="stylesheet" href="css/portfolio-refresh.css">
     <link rel="stylesheet" href="css/portfolio-professional.css">
+    <link rel="stylesheet" href="css/portfolio-theme.css">
   </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     
@@ -63,11 +64,12 @@
 	          <li class="nav-item"><a href="#projects-section" class="nav-link"><span>Projects</span></a></li>
 	          <li class="nav-item"><a href="#blog-section" class="nav-link"><span>Skills</span></a></li>
 	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-			  <!-- <li class="nav-item theme-item"> -->
-    <!-- <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"> -->
-        <!-- <i class="fas fa-moon" id="theme-icon"></i> -->
-    <!-- </button> -->
-</li>
+          <li class="nav-item theme-nav-item">
+            <button class="portfolio-theme-toggle" id="portfolio-theme-toggle" type="button" aria-label="Theme: Day" title="Change colour theme">
+              <i class="fas fa-sun" id="portfolio-theme-icon" aria-hidden="true"></i>
+              <span id="portfolio-theme-label">Day</span>
+            </button>
+          </li>
 
 	        </ul>
 	      </div>
@@ -107,12 +109,7 @@
           </div>
         </div>
       </div>
-      <div class="mouse">
-				<a href="#" class="mouse-icon">
-					<div class="mouse-wheel"><span class="ion-ios-arrow-round-down"></span></div>
-				</a>
-			</div>
-    </section>
+      </section>
 
     <section class="ftco-about img ftco-section ftco-no-pt ftco-no-pb" id="about-section">
     	<div class="container">
@@ -1294,8 +1291,7 @@
     
   
 
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+  
 
 
   <script src="js/jquery.min.js"></script>
