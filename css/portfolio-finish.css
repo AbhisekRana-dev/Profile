@@ -631,3 +631,14 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
   color: #bd3d45 !important;
   font-weight: 650;
 }
+
+
+/* Keep the fixed site navbar above the Resume menu while it exits at the
+   bottom of the four-page Resume section. */
+#ftco-navbar {
+  position: fixed !important;
+  z-index: 1030 !important;
+}
+#navi.resume-nav-portal {
+  z-index: 1020 !important;
+}
