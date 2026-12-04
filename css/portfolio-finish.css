@@ -4005,3 +4005,97 @@ html[data-theme-resolved="light"] body footer.ftco-footer::before {
     max-height: none !important;
   }
 }
+
+
+/* ABOUT SECTION — restore the wide portrait composition from reference image 1.
+   Scoped to desktop only; mobile/tablet stacking remains unchanged. */
+@media (min-width: 992px) {
+  html[data-theme-resolved="light"] body #about-section {
+    padding-top: 0 !important;
+    padding-bottom: 4.8rem !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section > .container {
+    width: min(calc(100% - 64px), 1200px) !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section > .container > .row {
+    align-items: flex-start !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section > .container > .row > .col-md-6.col-lg-6:first-child {
+    align-self: flex-start !important;
+    padding-top: 0 !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .img-about {
+    width: 100% !important;
+    max-width: none !important;
+    height: clamp(660px, 94vh, 800px) !important;
+    min-height: 660px !important;
+    margin: 0 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .img-about .img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 660px !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section > .container > .row > .col-md-6.col-lg-6.pl-md-5 {
+    padding-top: 2.5rem !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .heading-section h2 {
+    color: #080b12 !important;
+    font-size: clamp(36px, 3.15vw, 49px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    margin-bottom: 24px !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .heading-section p {
+    color: #777f8c !important;
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .about-info {
+    margin-top: 28px !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .about-info li {
+    padding: 9px 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .about-info li span:first-child {
+    color: #111827 !important;
+    font-weight: 700 !important;
+  }
+
+  html[data-theme-resolved="light"] body #about-section .about-info li span:last-child {
+    color: #858b96 !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  html[data-theme-resolved="light"] body #about-section .img-about {
+    height: 660px !important;
+    min-height: 660px !important;
+  }
+  html[data-theme-resolved="light"] body #about-section .img-about .img {
+    min-height: 660px !important;
+  }
+}
