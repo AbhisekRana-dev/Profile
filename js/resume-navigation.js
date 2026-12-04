@@ -85,7 +85,6 @@
 
       const sectionRect = resume.getBoundingClientRect();
       const navColumnRect = navColumn.getBoundingClientRect();
-      const navHeight = Math.ceil(nav.getBoundingClientRect().height || 280);
 
       // Before Resume reaches the fixed line, keep the original in-column box.
       if (sectionRect.top > fixedTop) {
@@ -96,6 +95,9 @@
 
       // Once Resume has entered, portal the actual menu to the viewport layer.
       moveToBody();
+      // Measure after applying portal styles so the boundary calculation uses
+      // the final card height, not the smaller inline-navigation height.
+      const navHeight = Math.ceil(nav.getBoundingClientRect().height || 280);
 
       const left = Math.round(navColumnRect.left);
       const width = Math.round(navColumnRect.width);
