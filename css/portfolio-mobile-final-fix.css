@@ -617,59 +617,156 @@
 }
 
 
-/* STRUCTURAL STACK OVERRIDE — each contact panel occupies its own row. */
-#contact-section .contact-message-panels {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
-  gap: 28px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* FINAL CONTACT LAYOUT
+   Tablet and desktop: portrait + form side by side.
+   Mobile: one panel per row. */
+@media screen and (min-width: 768px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    display: grid !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    gap: clamp(18px, 2.2vw, 30px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body #contact-section .contact-message-layout.contact-message-panels > .contact-message-panel.contact-message-photo-panel {
+    display: flex !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    float: none !important;
+    flex: 1 1 0 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: 0 !important;
+    clear: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #contact-section .contact-message-layout.contact-message-panels > .contact-message-panel.contact-message-form-panel {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    float: none !important;
+    flex: 1 1 0 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: 0 !important;
+    clear: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #contact-section .contact-message-photo-panel .contact-message-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 560px !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    background-size: cover !important;
+    background-position: center 14% !important;
+    background-repeat: no-repeat !important;
+    border-radius: 22px !important;
+  }
+
+  html body #contact-section .contact-message-form-panel .contact-message-card {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 560px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
 }
-#contact-section .contact-message-panels > .contact-message-photo-panel,
-#contact-section .contact-message-panels > .contact-message-form-panel {
-  display: block !important;
-  position: relative !important;
-  flex: 0 0 auto !important;
-  align-self: stretch !important;
-  order: initial !important;
-  float: none !important;
-  clear: both !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  box-sizing: border-box !important;
+
+/* Tablet tuning: two columns remain, with narrower gaps and padding. */
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+    gap: 16px !important;
+  }
+
+  html body #contact-section .contact-message-photo-panel .contact-message-photo {
+    min-height: 520px !important;
+    background-position: center 12% !important;
+  }
+
+  html body #contact-section .contact-message-form-panel .contact-message-card {
+    min-height: 520px !important;
+    padding: 20px 16px !important;
+    gap: 12px !important;
+  }
 }
-#contact-section .contact-message-panels > .contact-message-photo-panel { order: 1 !important; }
-#contact-section .contact-message-panels > .contact-message-form-panel { order: 2 !important; }
-#contact-section .contact-message-photo-panel .contact-message-photo {
-  display: block !important;
-  width: 100% !important;
-  max-width: 560px !important;
-  height: auto !important;
-  aspect-ratio: 0.82 / 1 !important;
-  min-height: 0 !important;
-  margin: 0 auto !important;
-  background-size: contain !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-color: #f4f6fb !important;
-}
-#contact-section .contact-message-form-panel .contact-message-card {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
+
+/* Phone widths only: keep the familiar vertical stack. */
+@media screen and (max-width: 767.98px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    grid-auto-flow: row !important;
+    gap: 20px !important;
+  }
+
+  html body #contact-section .contact-message-layout.contact-message-panels > .contact-message-panel.contact-message-photo-panel {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    order: 1 !important;
+  }
+
+  html body #contact-section .contact-message-layout.contact-message-panels > .contact-message-panel.contact-message-form-panel {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    order: 2 !important;
+  }
+
+  html body #contact-section .contact-message-photo-panel .contact-message-photo {
+    display: block !important;
+    width: min(100%, 430px) !important;
+    max-width: 430px !important;
+    height: clamp(340px, 108vw, 470px) !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    background-size: cover !important;
+    background-position: center 14% !important;
+  }
+
+  html body #contact-section .contact-message-form-panel .contact-message-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
 }
