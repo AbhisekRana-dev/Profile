@@ -1,4 +1,4 @@
-/* Illustrated portfolio service cards — separate cards for all five services. */
+/* Illustrated portfolio service cards. Five distinct services, three columns on desktop. */
 #services-section.services-showcase-section {
   background: #f5f7ff;
 }
@@ -34,6 +34,7 @@
   width: 100%;
   height: auto;
   margin: 0;
+  object-fit: contain;
 }
 @media (hover: hover) and (pointer: fine) {
   #services-section .service-visual-card:hover {
@@ -41,7 +42,8 @@
     box-shadow: 0 21px 42px rgba(71, 68, 165, .2);
   }
 }
-@media (max-width: 991.98px) {
+/* Tablet: two comfortable cards per row; center the fifth card. */
+@media (max-width: 991.98px) and (min-width: 576px) {
   #services-section .services-showcase {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -50,6 +52,9 @@
   #services-section .service-visual-card:nth-child(4),
   #services-section .service-visual-card:nth-child(5) {
     grid-column: auto;
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
   }
   #services-section .service-visual-card:nth-child(5) {
     grid-column: 1 / -1;
@@ -57,6 +62,7 @@
     justify-self: center;
   }
 }
+/* Phone: one full-width service card per row. */
 @media (max-width: 575.98px) {
   #services-section .services-showcase {
     grid-template-columns: minmax(0, 1fr);
