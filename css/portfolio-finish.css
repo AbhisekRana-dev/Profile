@@ -224,3 +224,53 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
   #resume-section #navi ul li a,
   html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget a { transition: none !important; }
 }
+
+
+/* Resume navigation: card follows the entire Resume section, not a short sidebar column. */
+#resume-section #navi.resume-nav-floating {
+  position: fixed !important;
+  top: 112px !important;
+  z-index: 1040 !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  will-change: left, width;
+}
+#resume-section #navi.resume-nav-floating ul { display:flex; flex-direction:column; gap:10px; }
+#resume-section #navi.resume-nav-floating ul li { margin:0; }
+#resume-section #navi.resume-nav-floating ul li a { min-height:46px; }
+@media (max-width: 991px) {
+  #resume-section #navi.resume-nav-floating {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+  }
+}
+@media (max-width: 767px) {
+  /* Keep the Resume navigation available on phones instead of hiding it. */
+  #resume-section #navi {
+    display: block !important;
+    position: sticky !important;
+    top: 82px !important;
+    z-index: 20;
+    padding: 12px !important;
+    margin-bottom: 22px !important;
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(65,112,190,.15);
+    border-radius: 15px;
+    box-shadow: 0 10px 28px rgba(39,72,128,.09);
+  }
+  #resume-section #navi ul {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px !important;
+  }
+  #resume-section #navi ul li a {
+    min-height:40px !important;
+    padding:8px 9px !important;
+    font-size:13px !important;
+  }
+}
