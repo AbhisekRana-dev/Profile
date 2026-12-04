@@ -1,0 +1,226 @@
+/* Final polish: fixed Day theme, improved resume sidebar, and high-contrast footer. */
+
+/* Keep the site permanently in its bright Day appearance. */
+:root { color-scheme: light; }
+html, html[data-theme], html[data-theme-resolved] { color-scheme: light !important; }
+html[data-theme-resolved="dark"] { color-scheme: light !important; }
+html[data-theme-resolved="dark"] body,
+html[data-theme-resolved="dark"] .ftco-section,
+html[data-theme-resolved="dark"] .ftco-about {
+  background: #f5f8ff !important;
+  color: #586984 !important;
+}
+
+/* Resume section: give the four navigation items a real left-side panel. */
+#resume-section #navi {
+  position: sticky !important;
+  top: 112px !important;
+  width: 100%;
+  padding: 24px 20px 22px;
+  margin: 0 0 28px;
+  border: 1px solid rgba(65, 112, 190, .15);
+  border-radius: 18px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 14px 36px rgba(39,72,128,.09);
+  backdrop-filter: blur(12px);
+}
+#resume-section #navi ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#resume-section #navi ul li { margin: 0; padding: 0; }
+#resume-section #navi ul li a {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 13px 10px 17px !important;
+  border-radius: 11px;
+  color: #63748e !important;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+#resume-section #navi ul li a::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: #b7c8e3;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+#resume-section #navi ul li a.current,
+#resume-section #navi ul li a:hover {
+  color: #2465c5 !important;
+  background: #edf4ff;
+  transform: translateX(2px);
+}
+#resume-section #navi ul li a.current::before,
+#resume-section #navi ul li a:hover::before {
+  background: #3476dc;
+  box-shadow: 0 0 0 4px rgba(52,118,220,.12);
+}
+
+/* Rich black footer with readable text, clear columns and blue accents. */
+html[data-theme-resolved="light"] footer.ftco-footer,
+html[data-theme-resolved="light"] .ftco-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 28px;
+  color: #dce6f5 !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(26,105,210,.20), transparent 34%),
+    radial-gradient(ellipse at 100% 100%, rgba(25,87,175,.16), transparent 34%),
+    linear-gradient(135deg, #05080e 0%, #080d17 55%, #05080e 100%) !important;
+  border-top: 1px solid rgba(83,153,255,.25) !important;
+}
+html[data-theme-resolved="light"] .ftco-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(66,151,255,.75), transparent);
+  pointer-events: none;
+}
+html[data-theme-resolved="light"] .ftco-footer .container {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme-resolved="light"] .ftco-footer .row.mb-5 {
+  display: grid;
+  grid-template-columns: 1.2fr .78fr 1fr 1.2fr;
+  gap: 42px;
+  margin: 0 0 48px !important;
+}
+html[data-theme-resolved="light"] .ftco-footer .row.mb-5 > .col-md {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+  flex: initial;
+}
+html[data-theme-resolved="light"] .ftco-footer-widget { margin: 0 !important; }
+html[data-theme-resolved="light"] .ftco-footer .ftco-heading-2 {
+  position: relative;
+  margin: 0 0 25px !important;
+  padding-left: 18px;
+  color: #f5f8ff !important;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-heading-2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .22em;
+  width: 5px;
+  height: 1.05em;
+  border-radius: 5px;
+  background: linear-gradient(#46a5ff, #3476dc);
+  box-shadow: 0 0 16px rgba(52,118,220,.35);
+}
+html[data-theme-resolved="light"] .ftco-footer p,
+html[data-theme-resolved="light"] .ftco-footer .text,
+html[data-theme-resolved="light"] .ftco-footer .block-23 li,
+html[data-theme-resolved="light"] .ftco-footer .block-23 li .text {
+  color: #aebdd2 !important;
+  font-size: 14px;
+  line-height: 1.85;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget > p {
+  max-width: 300px;
+  margin-bottom: 22px;
+}
+html[data-theme-resolved="light"] .ftco-footer .list-unstyled li { margin-bottom: 11px; }
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget a {
+  color: #b8c7dc !important;
+  transition: color .2s ease, transform .2s ease;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget a:hover {
+  color: #62b5ff !important;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget a .icon-long-arrow-right {
+  color: #398fe9;
+}
+html[data-theme-resolved="light"] .ftco-footer .block-23 ul { padding: 0; margin: 0; }
+html[data-theme-resolved="light"] .ftco-footer .block-23 li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+html[data-theme-resolved="light"] .ftco-footer .block-23 li .icon {
+  flex: 0 0 18px;
+  margin-top: 5px;
+  color: #4aa5ff !important;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0 !important;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-social li { margin: 0; }
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-social a {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(76,163,255,.48);
+  border-radius: 50%;
+  background: rgba(32,111,202,.10);
+  color: #eaf4ff !important;
+  font-size: 17px;
+}
+html[data-theme-resolved="light"] .ftco-footer .ftco-footer-social a:hover {
+  transform: translateY(-4px);
+  background: #176bc7;
+  border-color: #5bb3ff;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(16,103,200,.25);
+}
+html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
+  margin: 0 !important;
+  padding: 24px 12px 0;
+  border-top: 1px solid rgba(155,181,218,.18);
+  color: #91a3bd !important;
+  font-size: 13px;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+/* Tablet and mobile: preserve legibility without squeezing the four columns. */
+@media (max-width: 991px) {
+  #resume-section #navi { position: static !important; margin-bottom: 28px; }
+  #resume-section #navi ul { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  #resume-section #navi ul li a { min-height: 40px; padding: 9px 12px !important; }
+  html[data-theme-resolved="light"] .ftco-footer .row.mb-5 {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 34px 28px;
+  }
+}
+@media (max-width: 575px) {
+  #resume-section #navi { padding: 17px 14px; }
+  #resume-section #navi ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #resume-section #navi ul li a { font-size: 13px; }
+  html[data-theme-resolved="light"] .ftco-footer { padding: 54px 0 22px; }
+  html[data-theme-resolved="light"] .ftco-footer .row.mb-5 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  html[data-theme-resolved="light"] .ftco-footer .ftco-heading-2 { margin-bottom: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #resume-section #navi ul li a,
+  html[data-theme-resolved="light"] .ftco-footer .ftco-footer-widget a { transition: none !important; }
+}
