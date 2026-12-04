@@ -274,3 +274,59 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
     font-size:13px !important;
   }
 }
+
+
+/* Correct Resume sidebar behaviour: native sticky inside the full four-page row.
+   This keeps the original left-side panel aligned beside Education, Experience,
+   Skills and Achievements, then naturally releases it at the end of Achievements. */
+#resume-section > .container > .row {
+  align-items: stretch !important;
+}
+#resume-section > .container > .row > .col-md-3 {
+  align-self: stretch !important;
+  min-height: 100%;
+}
+#resume-section #navi {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 118px !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: max-content;
+  align-self: flex-start;
+  display: block !important;
+  margin: 0 0 28px !important;
+}
+#resume-section #navi.resume-nav-floating {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  left: auto !important;
+}
+
+/* Tablet keeps the menu beside the content; phones use a compact sticky grid. */
+@media (max-width: 991px) {
+  #resume-section #navi {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 88px !important;
+    margin-bottom: 22px !important;
+  }
+  #resume-section #navi ul {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+@media (max-width: 767px) {
+  #resume-section #navi {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 76px !important;
+    padding: 12px !important;
+  }
+  #resume-section #navi ul {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 6px !important;
+  }
+}
