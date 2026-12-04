@@ -33,6 +33,7 @@
   href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
 />
       <link rel="stylesheet" href="css/portfolio-refresh.css">
+    <link rel="stylesheet" href="css/portfolio-professional.css">
   </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     
@@ -97,7 +98,7 @@
 								  <span
 								     class="txt-rotate"
 								     data-period="2000"
-								     data-rotate='[ "Frontend-Deveoper", "Full-Stack-java-devloper" ]'></span>
+								     data-rotate='[ "Frontend Developer", "Full-Stack Java Developer" ]'></span>
 								</h2>
 								<x>Welcome to my portfolio! Here, you can discover my work in web development and  where innovation thrives!, design, and writing.
 									 I'm passionate about creating engaging experiences. Let's connect and collaborate on something exciting together.</x>
@@ -964,34 +965,38 @@
             <p>Selected full-stack projects focused on practical business workflows and user-friendly web experiences.</p>
           </div>
         </div>
-        <div class="row no-gutters project-grid">
-          <div class="col-md-6 p-3">
-            <a class="project img ftco-animate d-flex justify-content-center align-items-center"
-               href="https://github.com/AbhisekRana-dev/NKJ-Jewellery-Works-ERP"
-               target="_blank" rel="noopener noreferrer"
-               style="background-image: url(images/image_1.jpeg); min-height: 360px;">
-              <div class="overlay"></div>
-              <div class="text text-center p-4">
+        <div class="row project-grid portfolio-project-grid">
+          <div class="col-lg-6 col-md-6 p-3">
+            <article class="portfolio-project-card">
+              <a class="portfolio-project-image" href="https://github.com/AbhisekRana-dev/NKJ-Jewellery-Works-ERP" target="_blank" rel="noopener noreferrer" aria-label="View NKJ Jewellery ERP source code">
+                <img src="images/image_1.jpeg" alt="NKJ Jewellery Works ERP project preview" loading="lazy">
+                <span class="project-image-badge"><i class="fas fa-gem"></i> Business ERP</span>
+                <span class="project-image-action"><i class="fas fa-arrow-up-right-from-square"></i></span>
+              </a>
+              <div class="portfolio-project-content">
+                <div class="project-kicker">01 / FULL-STACK APPLICATION</div>
                 <h3>NKJ – Jewellery Business Management &amp; Billing ERP</h3>
-                <span>React.js · Java · Spring Boot · PostgreSQL · Spring Security</span>
-                <p class="mt-3">Billing, invoice generation, jewellery calculators, gold and silver rate management, inventory, customer and staff operations.</p>
-                <span class="project-link-label">View GitHub project ↗</span>
+                <p>Business management platform for jewellery billing, invoice generation, gold and silver rates, inventory, customers, staff and financial operations.</p>
+                <div class="project-tech-list"><span>React.js</span><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Spring Security</span></div>
+                <a class="project-visit-link" href="https://github.com/AbhisekRana-dev/NKJ-Jewellery-Works-ERP" target="_blank" rel="noopener noreferrer">Explore source code <i class="fas fa-arrow-right"></i></a>
               </div>
-            </a>
+            </article>
           </div>
-          <div class="col-md-6 p-3">
-            <a class="project img ftco-animate d-flex justify-content-center align-items-center"
-               href="https://hoop-heart-proj.vercel.app/"
-               target="_blank" rel="noopener noreferrer"
-               style="background-image: url(images/image_2.jpg); min-height: 360px;">
-              <div class="overlay"></div>
-              <div class="text text-center p-4">
+          <div class="col-lg-6 col-md-6 p-3">
+            <article class="portfolio-project-card">
+              <a class="portfolio-project-image" href="https://hoop-heart-proj.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Hoop and Heart live application">
+                <img src="images/image_2.jpg" alt="Hoop and Heart e-commerce project preview" loading="lazy">
+                <span class="project-image-badge"><i class="fas fa-basket-shopping"></i> E-Commerce</span>
+                <span class="project-image-action"><i class="fas fa-arrow-up-right-from-square"></i></span>
+              </a>
+              <div class="portfolio-project-content">
+                <div class="project-kicker">02 / WEB APPLICATION</div>
                 <h3>Hoop &amp; Heart – E-Commerce Web Application</h3>
-                <span>React.js · JavaScript · HTML5 · CSS3 · Tailwind CSS · REST APIs</span>
-                <p class="mt-3">Responsive shopping experience with product browsing, cart, checkout, product data management and reusable React components.</p>
-                <span class="project-link-label">View live application ↗</span>
+                <p>Responsive shopping experience with product discovery, cart and checkout flows, product data management and reusable React components.</p>
+                <div class="project-tech-list"><span>React.js</span><span>JavaScript</span><span>Tailwind CSS</span><span>REST APIs</span><span>JSON Server</span></div>
+                <a class="project-visit-link" href="https://hoop-heart-proj.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live application <i class="fas fa-arrow-right"></i></a>
               </div>
-            </a>
+            </article>
           </div>
         </div>
     </section>
@@ -1175,22 +1180,27 @@
 
         <div class="row no-gutters block-9">
           <div class="col-md-6 order-md-last d-flex">
-            <form action="#" class="bg-light p-4 p-md-5 contact-form">
+            <form id="portfolio-contact-form" class="bg-light p-4 p-md-5 contact-form">
               <div class="form-group">
-                <input type="text" class="form-control" placeholder="Your Name">
+                <label class="contact-field-label" for="contact-name">Your name</label>
+                <input id="contact-name" name="name" type="text" class="form-control" placeholder="Enter your name" autocomplete="name" required>
               </div>
               <div class="form-group">
-                <input type="text" class="form-control" placeholder="Your Email">
+                <label class="contact-field-label" for="contact-email">Email address</label>
+                <input id="contact-email" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
               </div>
               <div class="form-group">
-                <input type="text" class="form-control" placeholder="Subject">
+                <label class="contact-field-label" for="contact-subject">Subject</label>
+                <input id="contact-subject" name="subject" type="text" class="form-control" placeholder="What would you like to discuss?" required>
               </div>
               <div class="form-group">
-                <textarea name="" id="" cols="30" rows="7" class="form-control" placeholder="Message"></textarea>
+                <label class="contact-field-label" for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" cols="30" rows="6" class="form-control" placeholder="Write your message here..." required></textarea>
               </div>
-              <div class="form-group">
-                <input type="submit" value="Send Message" class="btn btn-primary py-3 px-5">
+              <div class="form-group mb-2">
+                <button type="submit" class="btn btn-primary py-3 px-5"><i class="fas fa-paper-plane mr-2"></i>Send Message</button>
               </div>
+              <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite">Your email app will open with your message ready to send.</p>
             </form>
           
           </div>
@@ -1297,5 +1307,6 @@
   <script src="js/main.js"></script>
 
   <script src="js/portfolio-motion.js" defer></script>
+  <script src="js/portfolio-professional.js" defer></script>
 </body>
 </html>
