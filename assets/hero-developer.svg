@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+<title id="title">Full-stack Java developer illustration</title>
+<desc id="desc">A glowing laptop with code, surrounded by Java, Spring Boot, React and SQL technology tiles, neon orbit lines and a small green plant.</desc>
+<defs>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#192b65"/><stop offset=".55" stop-color="#111d49"/><stop offset="1" stop-color="#09142f"/></linearGradient>
+  <linearGradient id="laptop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#cbd9ff"/><stop offset=".72" stop-color="#eff4ff"/><stop offset="1" stop-color="#aabce9"/></linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e34cff"/><stop offset=".5" stop-color="#963bff"/><stop offset="1" stop-color="#3ca8ff"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#26d8ef"/><stop offset="1" stop-color="#3269f5"/></linearGradient>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#f4f5ff" stop-opacity=".92"/></linearGradient>
+  <linearGradient id="java" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8c31"/><stop offset="1" stop-color="#d94431"/></linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7ff32"/><stop offset="1" stop-color="#1aa84e"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="15"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+
+<!-- luminous orbit network -->
+<g fill="none" stroke-linecap="round" filter="url(#glow)" opacity=".9">
+  <path d="M80 465 C210 260 360 155 560 150 S850 150 925 285" stroke="#bc55ff" stroke-width="4"/>
+  <path d="M60 575 C230 640 335 580 445 480 S760 275 940 385" stroke="#4ccfff" stroke-width="3.5"/>
+  <path d="M175 115 C325 45 505 70 650 145 S815 270 925 310" stroke="#e071ff" stroke-width="3"/>
+  <path d="M85 490 C220 405 320 370 465 390 S735 560 900 510" stroke="#7e62ff" stroke-width="2.5" opacity=".75"/>
+</g>
+<g fill="#fff" filter="url(#glow)">
+  <circle cx="200" cy="345" r="7"/><circle cx="395" cy="210" r="6"/><circle cx="615" cy="150" r="7"/>
+  <circle cx="850" cy="220" r="7"/><circle cx="110" cy="550" r="6"/><circle cx="785" cy="480" r="7"/>
+  <circle cx="925" cy="365" r="6"/><circle cx="530" cy="595" r="6"/>
+</g>
+
+<!-- Java technology tile -->
+<g filter="url(#shadow)">
+  <rect x="70" y="92" width="214" height="132" rx="27" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <rect x="74" y="96" width="206" height="124" rx="23" fill="none" stroke="#e6c8ff" stroke-width="2" opacity=".9"/>
+  <path d="M157 132 C138 111 171 104 163 88 M168 140 C184 119 149 117 177 95 M149 145 C143 160 180 161 183 148" fill="none" stroke="url(#java)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M127 158 Q170 174 212 158 M135 170 Q170 184 204 170 M147 182 Q170 190 193 182" fill="none" stroke="#2675cb" stroke-width="5" stroke-linecap="round"/>
+  <text x="220" y="164" fill="#172c59" font-size="27" font-family="Arial,sans-serif" font-weight="800">Java</text>
+</g>
+
+<!-- Spring Boot tile -->
+<g filter="url(#shadow)">
+  <rect x="708" y="28" width="218" height="143" rx="28" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <rect x="712" y="32" width="210" height="135" rx="24" fill="none" stroke="#d9c4ff" stroke-width="2"/>
+  <path d="M798 65 C770 75 770 107 791 119 C813 130 844 110 847 77 C830 86 821 79 818 60 C811 66 804 68 798 65Z" fill="url(#leaf)"/>
+  <path d="M790 117 Q812 92 839 78" fill="none" stroke="#e9ffcf" stroke-width="3"/>
+  <text x="817" y="145" fill="#162b57" font-size="20" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle">Spring Boot</text>
+</g>
+
+<!-- React tile -->
+<g filter="url(#shadow)">
+  <rect x="20" y="355" width="225" height="145" rx="28" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <rect x="24" y="359" width="217" height="137" rx="24" fill="none" stroke="#c8f4ff" stroke-width="2"/>
+  <g transform="translate(115 425)" fill="none" stroke="#18c4e8" stroke-width="4">
+    <ellipse rx="47" ry="18"/><ellipse rx="47" ry="18" transform="rotate(60)"/><ellipse rx="47" ry="18" transform="rotate(120)"/>
+    <circle r="7" fill="#18c4e8" stroke="none"/>
+  </g>
+  <text x="172" y="435" fill="#172d58" font-size="21" font-family="Arial,sans-serif" font-weight="800">React.js</text>
+</g>
+
+<!-- SQL tile -->
+<g filter="url(#shadow)">
+  <rect x="790" y="340" width="190" height="139" rx="27" fill="url(#tile)" stroke="#fff" stroke-width="3"/>
+  <rect x="794" y="344" width="182" height="131" rx="23" fill="none" stroke="#d1e8ff" stroke-width="2"/>
+  <g transform="translate(850 408)">
+    <ellipse cx="0" cy="-25" rx="33" ry="12" fill="#1d9fe6"/>
+    <path d="M-33 -25 V24 C-33 40 33 40 33 24 V-25" fill="#1689d8"/>
+    <path d="M-33 -3 C-33 13 33 13 33 -3 M-33 12 C-33 28 33 28 33 12" fill="none" stroke="#c8f3ff" stroke-width="3"/>
+    <ellipse cx="0" cy="-25" rx="33" ry="12" fill="#24b9f5"/>
+  </g>
+  <text x="901" y="416" fill="#172d58" font-size="25" font-family="Arial,sans-serif" font-weight="800">SQL</text>
+</g>
+
+<!-- Laptop body and screen -->
+<g filter="url(#shadow)">
+  <path d="M285 220 Q287 204 308 200 L725 170 Q748 168 751 190 L695 508 Q691 526 674 529 L242 557 Q224 558 229 540Z" fill="#b4c3ef" opacity=".55" filter="url(#soft)"/>
+  <path d="M285 217 Q289 198 309 196 L722 167 Q744 166 747 187 L688 497 Q685 514 669 517 L248 544 Q230 545 235 526Z" fill="#101b3d" stroke="#a8b7fb" stroke-width="5"/>
+  <path d="M303 216 L715 187 L660 481 L265 508Z" fill="url(#screen)"/>
+  <path d="M303 216 L715 187 L711 211 L298 240Z" fill="#302264" opacity=".95"/>
+  <circle cx="516" cy="202" r="4" fill="#7b8cca"/>
+  <!-- code window -->
+  <g opacity=".94">
+    <g fill="#ff63d5"><rect x="334" y="261" width="74" height="5" rx="2"/><rect x="334" y="291" width="115" height="5" rx="2"/><rect x="334" y="320" width="84" height="5" rx="2"/><rect x="334" y="349" width="120" height="5" rx="2"/><rect x="334" y="378" width="96" height="5" rx="2"/><rect x="334" y="407" width="130" height="5" rx="2"/></g>
+    <g fill="#42d4f5"><rect x="420" y="261" width="45" height="5" rx="2"/><rect x="462" y="291" width="50" height="5" rx="2"/><rect x="420" y="320" width="56" height="5" rx="2"/><rect x="461" y="349" width="65" height="5" rx="2"/><rect x="438" y="378" width="53" height="5" rx="2"/><rect x="475" y="407" width="48" height="5" rx="2"/></g>
+    <g fill="#8c75f7"><rect x="334" y="276" width="40" height="4" rx="2"/><rect x="334" y="305" width="54" height="4" rx="2"/><rect x="334" y="334" width="38" height="4" rx="2"/><rect x="334" y="363" width="46" height="4" rx="2"/><rect x="334" y="392" width="65" height="4" rx="2"/></g>
+  </g>
+  <text x="548" y="375" fill="url(#purple)" font-size="95" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle" filter="url(#glow)">&lt;/&gt;</text>
+  <!-- keyboard deck -->
+  <path d="M248 544 L688 515 L819 566 Q829 574 810 583 L375 644 Q351 648 330 635 L205 568 Q194 560 208 554Z" fill="url(#laptop)" stroke="#a9b8e9" stroke-width="3"/>
+  <path d="M260 552 L676 526 L760 563 L365 618Z" fill="#7f91c8" opacity=".55"/>
+  <path d="M275 555 L674 531 L738 559 L366 607Z" fill="#17264a" opacity=".92"/>
+  <g stroke="#98a8d8" stroke-width="2" opacity=".8">
+    <path d="M297 565 L679 542 M314 575 L698 550 M333 585 L717 558 M351 595 L732 566"/>
+    <path d="M340 549 L355 601 M383 547 L399 595 M426 545 L440 591 M470 543 L484 586 M514 541 L527 582 M558 539 L570 578 M602 536 L613 574 M645 534 L655 570"/>
+  </g>
+  <path d="M456 604 L604 587 Q623 585 632 594 L622 601 L470 623 Q451 623 446 615Z" fill="#dbe5ff" stroke="#8f9fce" stroke-width="2"/>
+  <path d="M208 568 L331 635 Q352 648 375 644 L810 583 Q827 576 819 566 L805 578 L373 638 Q351 641 334 630 L220 565Z" fill="#f8fbff" opacity=".75"/>
+</g>
+
+<!-- small plant beside laptop -->
+<g filter="url(#shadow)">
+  <path d="M725 562 C690 490 681 448 707 414 C740 452 747 505 735 562Z" fill="url(#leaf)"/>
+  <path d="M730 565 C738 475 774 431 812 431 C807 481 777 531 730 565Z" fill="#48d853"/>
+  <path d="M721 560 C676 501 637 487 610 509 C633 548 678 566 721 560Z" fill="#74e83b"/>
+  <path d="M732 563 C762 500 797 480 830 494 C812 534 771 559 732 563Z" fill="#1fab54"/>
+  <path d="M681 548 C673 503 694 469 725 452 C730 493 716 527 681 548Z" fill="#8cf037"/>
+  <path d="M703 560 Q729 513 777 469" fill="none" stroke="#d5ff9e" stroke-width="3"/>
+  <path d="M691 560 L699 614 Q735 632 775 612 L785 558Z" fill="url(#laptop)" stroke="#c8d3ed" stroke-width="3"/>
+  <ellipse cx="738" cy="558" rx="47" ry="11" fill="#fff" opacity=".65"/>
+</g>
+</svg>
