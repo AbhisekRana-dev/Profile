@@ -330,3 +330,54 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
     gap: 6px !important;
   }
 }
+
+
+/* Desktop Resume navigation: fixed while reading the four pages, then anchored
+   to the bottom of Resume so it scrolls away exactly with the Achievements end. */
+#resume-section {
+  position: relative !important;
+}
+#resume-section > .container,
+#resume-section > .container > .row,
+#resume-section > .container > .row > .col-md-3 {
+  position: static !important;
+}
+#resume-section #navi {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+#resume-section #navi.resume-nav-fixed {
+  position: fixed !important;
+  top: 118px !important;
+  z-index: 1020 !important;
+  margin: 0 !important;
+}
+#resume-section #navi.resume-nav-at-end {
+  position: absolute !important;
+  z-index: 1020 !important;
+  margin: 0 !important;
+}
+#resume-section #navi.resume-nav-hidden {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+@media (max-width: 767px) {
+  #resume-section > .container,
+  #resume-section > .container > .row,
+  #resume-section > .container > .row > .col-md-3 {
+    position: relative !important;
+  }
+  #resume-section #navi,
+  #resume-section #navi.resume-nav-fixed,
+  #resume-section #navi.resume-nav-at-end {
+    position: sticky !important;
+    top: 76px !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    z-index: 20 !important;
+  }
+}
