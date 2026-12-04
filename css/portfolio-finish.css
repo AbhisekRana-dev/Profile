@@ -1411,3 +1411,332 @@ html[data-theme-resolved="light"] #page-3.skills-modern .skill-icon.github-icon 
     font-size: 7px !important;
   }
 }
+
+
+/* ===================================================================
+   HOMEPAGE HERO — composition based on the supplied visual reference
+   =================================================================== */
+html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100%;
+  min-height: 100vh !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 148px 0 66px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 70% 35%, rgba(206,174,255,.38), transparent 38%),
+    radial-gradient(ellipse at 16% 30%, rgba(190,221,255,.66), transparent 45%),
+    linear-gradient(115deg, #f2f7ff 0%, #f8f3ff 52%, #edf5ff 100%) !important;
+}
+#home-section.portfolio-home-hero .portfolio-home-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1640px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+#home-section.portfolio-home-hero .portfolio-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 54px);
+  width: 100%;
+}
+#home-section.portfolio-home-hero .portfolio-hero-copy {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  padding: 8px 0 10px;
+  text-align: left !important;
+  animation: portfolioHeroEnter .85s cubic-bezier(.2,.7,.2,1) both;
+}
+#home-section.portfolio-home-hero .portfolio-hero-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 0 24px;
+  padding: 8px 17px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#f8f7ff,#f8f7ff) padding-box,
+    linear-gradient(105deg,#e45ce9,#9a56fa,#259eea) border-box;
+  color: #152b56;
+  font-family: "Poppins",Arial,sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(148,89,240,.08);
+}
+#home-section.portfolio-home-hero .portfolio-hero-welcome i {
+  color: #8a2eea;
+  font-size: 18px;
+}
+#home-section.portfolio-home-hero .portfolio-hero-kicker {
+  margin: 0 0 3px !important;
+  color: #173568 !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(26px,2.6vw,42px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 24px !important;
+  color: #112b5a !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(54px,5.35vw,94px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.065em !important;
+  line-height: 1.03 !important;
+  white-space: nowrap;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name span {
+  position: relative;
+  display: inline-block;
+  color: #7136e7 !important;
+  background: linear-gradient(100deg,#9c13ec 0%,#7637ed 48%,#3478ed 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name span::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -3%;
+  bottom: -13px;
+  height: 13px;
+  border-top: 4px solid #a340e9;
+  border-radius: 50%;
+  transform: rotate(-1.5deg);
+  opacity: .95;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 47px;
+  margin: 3px 0 20px;
+  color: #182e5b;
+  font-family: "Poppins",Arial,sans-serif;
+  font-size: clamp(24px,2.45vw,43px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role-bar {
+  display: block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 44px;
+  border-radius: 6px;
+  background: linear-gradient(180deg,#a31aeb,#5371f4);
+  box-shadow: 0 0 14px rgba(136,70,239,.18);
+}
+#home-section.portfolio-home-hero .portfolio-hero-role .txt-rotate {
+  display: inline-block;
+  color: #503ee8 !important;
+  background: linear-gradient(100deg,#9c19e8,#315ce7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#home-section.portfolio-home-hero .portfolio-hero-description {
+  max-width: 690px;
+  margin: 0 !important;
+  color: #182f5d !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(15px,1.2vw,20px) !important;
+  font-weight: 500 !important;
+  line-height: 1.72 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-art {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  animation: portfolioArtEnter 1s .08s cubic-bezier(.2,.7,.2,1) both;
+}
+#home-section.portfolio-home-hero .portfolio-hero-art img {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  max-height: min(68vh,680px);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 22px 35px rgba(98,77,190,.13));
+  transform: translateY(2px);
+  animation: portfolioArtFloat 6s ease-in-out 1.2s infinite;
+}
+
+/* Soft, flowing corner shapes echo the purple/blue ribbon background. */
+#home-section.portfolio-home-hero .portfolio-home-wave {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .9;
+}
+#home-section.portfolio-home-hero .portfolio-wave-left {
+  top: -135px;
+  left: -140px;
+  width: 410px;
+  height: 330px;
+  border-radius: 32% 68% 63% 37% / 35% 30% 70% 65%;
+  background: linear-gradient(140deg,rgba(215,73,255,.48),rgba(151,104,255,.24) 56%,rgba(255,255,255,0));
+  transform: rotate(-12deg);
+  filter: blur(1px);
+}
+#home-section.portfolio-home-hero .portfolio-wave-left::after {
+  content: "";
+  position: absolute;
+  left: 25px;
+  bottom: -28px;
+  width: 370px;
+  height: 240px;
+  border-radius: 42% 58% 22% 78% / 34% 32% 68% 66%;
+  background: linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,0));
+}
+#home-section.portfolio-home-hero .portfolio-wave-right {
+  right: -155px;
+  bottom: -190px;
+  width: 630px;
+  height: 330px;
+  border-radius: 60% 40% 0 0 / 65% 60% 0 0;
+  background: linear-gradient(145deg,rgba(65,157,255,.25),rgba(132,78,249,.24) 60%,rgba(213,74,246,.55));
+  transform: rotate(-12deg);
+}
+#home-section.portfolio-home-hero .portfolio-wave-right::before {
+  content: "";
+  position: absolute;
+  inset: 45px 0 0 0;
+  border-radius: 60% 40% 0 0 / 65% 60% 0 0;
+  background: linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,0));
+}
+@keyframes portfolioHeroEnter {
+  from { opacity: 0; transform: translate3d(0,22px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes portfolioArtEnter {
+  from { opacity: 0; transform: translate3d(26px,0,0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes portfolioArtFloat {
+  0%,100% { transform: translateY(2px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Desktop/laptop adaptations */
+@media (max-width: 1199px) {
+  #home-section.portfolio-home-hero {
+    padding-top: 132px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-grid {
+    gap: 15px;
+    grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr);
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    font-size: clamp(50px,5.5vw,70px) !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-role {
+    font-size: clamp(23px,2.7vw,32px);
+  }
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
+    min-height: auto !important;
+    padding: 122px 0 44px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+    text-align: center;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-copy {
+    padding: 0;
+    text-align: center !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-welcome {
+    min-height: 38px;
+    margin-bottom: 17px;
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-kicker {
+    font-size: 25px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    margin-bottom: 18px !important;
+    font-size: clamp(43px,10.8vw,66px) !important;
+    white-space: normal;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name span::after {
+    bottom: -8px;
+    border-top-width: 3px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-role {
+    justify-content: center;
+    gap: 10px;
+    min-height: 34px;
+    margin: 6px 0 13px;
+    font-size: clamp(18px,5.3vw,27px);
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-role-bar {
+    flex-basis: 4px;
+    width: 4px;
+    height: 30px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-description {
+    max-width: 590px;
+    margin: 0 auto !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-art {
+    margin-top: 4px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-art img {
+    width: 100%;
+    max-width: 560px;
+    max-height: none;
+    animation-duration: 7s;
+  }
+  #home-section.portfolio-home-hero .portfolio-wave-left {
+    width: 260px;
+    height: 210px;
+    top: -115px;
+    left: -120px;
+  }
+  #home-section.portfolio-home-hero .portfolio-wave-right {
+    width: 330px;
+    height: 180px;
+    right: -120px;
+    bottom: -100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home-section.portfolio-home-hero .portfolio-hero-copy,
+  #home-section.portfolio-home-hero .portfolio-hero-art,
+  #home-section.portfolio-home-hero .portfolio-hero-art img {
+    animation: none !important;
+  }
+}
