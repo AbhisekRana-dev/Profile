@@ -468,3 +468,91 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* Two actual contact panels: desktop side-by-side; phone/tablet stacked.
+   This layout no longer relies on Bootstrap .row / .col-md-6 sizing. */
+#contact-section .contact-message-panels {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#contact-section .contact-message-panel {
+  display: flex !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+#contact-section .contact-message-form-panel { grid-column: 1 !important; }
+#contact-section .contact-message-photo-panel { grid-column: 2 !important; }
+#contact-section .contact-message-form-panel .contact-message-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+#contact-section .contact-message-photo-panel .contact-message-photo {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 510px !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  border-radius: 18px !important;
+}
+
+@media screen and (max-width: 991.98px) {
+  #contact-section .contact-message-panels {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    grid-auto-flow: row !important;
+    gap: 24px !important;
+  }
+  #contact-section .contact-message-photo-panel {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  #contact-section .contact-message-form-panel {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #contact-section .contact-message-panel {
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #contact-section .contact-message-photo-panel .contact-message-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    height: auto !important;
+    aspect-ratio: 0.82 / 1 !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-color: #f4f6fb !important;
+  }
+  #contact-section .contact-message-form-panel .contact-message-card {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+}
