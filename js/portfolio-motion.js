@@ -9,6 +9,21 @@
   progress.setAttribute("aria-hidden", "true");
   document.body.appendChild(progress);
 
+  // Lightweight floating bubble field. Decorative only; never blocks clicks.
+  const bubbleField = document.getElementById("bubble-background");
+  if (bubbleField && !reduceMotion) {
+    bubbleField.setAttribute("aria-hidden", "true");
+    bubbleField.innerHTML = "";
+    for (let i = 0; i < 18; i += 1) {
+      const bubble = document.createElement("span");
+      bubble.className = "portfolio-bubble";
+      bubble.style.setProperty("--bubble-left", (i * 47 + 11) % 100 + "%");
+      bubble.style.setProperty("--bubble-delay", (i % 7) * -1.7 + "s");
+      bubble.style.setProperty("--bubble-size", 7 + (i % 5) * 8 + "px");
+      bubbleField.appendChild(bubble);
+    }
+  }
+
   const backTop = document.createElement("button");
   backTop.id = "portfolio-back-top";
   backTop.type = "button";
