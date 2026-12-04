@@ -1,0 +1,136 @@
+/*
+ * Contact layout final responsive override.
+ * Desktop/tablet: portrait and form side by side.
+ * Mobile: preserve the existing vertically stacked layout.
+ * Scoped only to the two Contact panels.
+ */
+
+@media screen and (min-width: 768px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    display: grid !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: clamp(18px, 2.2vw, 30px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body #contact-section .contact-message-panels > .contact-message-photo-panel,
+  html body #contact-section .contact-message-panels > .contact-message-form-panel {
+    display: flex !important;
+    position: relative !important;
+    grid-row: 1 !important;
+    float: none !important;
+    clear: none !important;
+    flex: 1 1 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: initial !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Keep the portrait on the left and the message form on the right. */
+  html body #contact-section .contact-message-panels > .contact-message-photo-panel {
+    grid-column: 1 !important;
+  }
+
+  html body #contact-section .contact-message-panels > .contact-message-form-panel {
+    grid-column: 2 !important;
+  }
+
+  html body #contact-section .contact-message-photo-panel .contact-message-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 560px !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    background-size: cover !important;
+    background-position: center 14% !important;
+    background-repeat: no-repeat !important;
+    border-radius: 22px !important;
+  }
+
+  html body #contact-section .contact-message-form-panel .contact-message-card {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 560px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Tablet tuning: keep the two columns, but tighten spacing and form padding. */
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+    gap: 16px !important;
+  }
+
+  html body #contact-section .contact-message-photo-panel .contact-message-photo {
+    min-height: 540px !important;
+    background-position: center 12% !important;
+  }
+
+  html body #contact-section .contact-message-form-panel .contact-message-card {
+    min-height: 540px !important;
+    padding: 22px 18px !important;
+    gap: 12px !important;
+  }
+
+  html body #contact-section .contact-message-heading {
+    gap: 10px !important;
+  }
+
+  html body #contact-section .contact-message-heading-icon {
+    flex-basis: 54px !important;
+    width: 54px !important;
+    height: 54px !important;
+  }
+
+  html body #contact-section .contact-message-submit-button {
+    min-height: 58px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* Phones stay stacked exactly as intended. */
+@media screen and (max-width: 767.98px) {
+  html body #contact-section .contact-message-layout.contact-message-panels {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+
+  html body #contact-section .contact-message-panels > .contact-message-photo-panel,
+  html body #contact-section .contact-message-panels > .contact-message-form-panel {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body #contact-section .contact-message-panels > .contact-message-photo-panel {
+    order: 1 !important;
+  }
+
+  html body #contact-section .contact-message-panels > .contact-message-form-panel {
+    order: 2 !important;
+  }
+}
