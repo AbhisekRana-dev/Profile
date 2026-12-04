@@ -355,7 +355,7 @@ h1, h2, h3, h4, h5, h6, p, li, a, span {
   75% { opacity:.32; }
   100% { transform:translate3d(28px,-110vh,0) scale(1.15); opacity:0; }
 }
-body > *:not(#bubble-background) { position:relative; }
+/* Keep the fixed/absolute navigation positioning from the original template. */
 #portfolio-back-top { z-index:1100; }
 @media(prefers-reduced-motion:reduce) {
   #bubble-background .portfolio-bubble { animation:none !important; display:none; }
