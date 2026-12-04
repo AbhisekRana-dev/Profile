@@ -314,3 +314,28 @@ img, svg, video { max-width: 100%; }
   #section-counter .block-18,
   #blog-section .skill-showcase-card { transition: none !important; }
 }
+
+
+/* Fallback treatment when a remote project preview cannot be loaded */
+#projects-section .portfolio-project-image.is-image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,255,255,.72), transparent 30%),
+    linear-gradient(135deg, #e8f1ff, #cddfff 58%, #e8eaff);
+}
+#projects-section .project-image-fallback-label {
+  position: absolute;
+  z-index: 1;
+  inset: 24% 12% auto;
+  display: grid;
+  place-items: center;
+  color: #294c7d;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.4;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
