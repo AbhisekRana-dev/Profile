@@ -30,7 +30,7 @@
   updateScrollUI();
 
   const revealTargets = document.querySelectorAll(
-    ".heading-section, .resume-wrap, .services-1, .skill-card, .project, .img-about, #contact-section .form-group"
+    ".heading-section, .resume-wrap, .services-1, .skill-card, .skill-showcase-card, .portfolio-project-card, .counter-wrap, .contact-info .box, .img-about, #contact-section .form-group"
   );
 
   if (!reduceMotion && "IntersectionObserver" in window) {
