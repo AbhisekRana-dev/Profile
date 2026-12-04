@@ -3500,3 +3500,143 @@ html[data-theme-resolved="light"] body footer.ftco-footer::before {
     max-width: 620px !important;
   }
 }
+
+
+/* =====================================================================
+   CONTACT SECTION — match the supplied 75%-zoom reference at 100% zoom
+   Scale the desktop photo/form composition together; keep mobile usable.
+   ===================================================================== */
+@media (min-width: 992px) {
+  html[data-theme-resolved="light"] body #contact-section > .container {
+    width: min(calc(100% - 64px), 1120px) !important;
+    max-width: 1120px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-layout {
+    grid-template-columns: minmax(0,.78fr) minmax(0,1.04fr) !important;
+    gap: 26px !important;
+    align-items: stretch !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-photo {
+    min-height: 525px !important;
+    height: 100% !important;
+    border-radius: 21px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-card {
+    min-height: 525px !important;
+    padding: 25px 25px 23px !important;
+    gap: 13px !important;
+    border-radius: 21px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading {
+    gap: 15px !important;
+    margin-bottom: 5px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading-icon {
+    flex-basis: 57px !important;
+    width: 57px !important;
+    height: 57px !important;
+    border-radius: 15px !important;
+    font-size: 24px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading h3 {
+    font-size: 29px !important;
+    margin-bottom: 4px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading-copy p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading-line {
+    width: 68px !important;
+    height: 4px !important;
+    margin-top: 12px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field {
+    min-height: 45px !important;
+    gap: 12px !important;
+    padding: 0 13px !important;
+    border-radius: 12px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field-icon {
+    flex-basis: 27px !important;
+    width: 27px !important;
+    font-size: 18px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field .form-control {
+    min-height: 43px !important;
+    padding: 9px 2px !important;
+    font-size: 12px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field-textarea {
+    min-height: 132px !important;
+    padding-top: 12px !important;
+    padding-bottom: 9px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field textarea.form-control {
+    min-height: 108px !important;
+    height: 108px !important;
+    padding-top: 1px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-submit-button {
+    min-height: 57px !important;
+    padding: 13px 19px !important;
+    border-radius: 12px !important;
+    gap: 12px !important;
+    font-size: 15px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-submit-button i {
+    font-size: 18px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-status {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+}
+
+/* Tablets: preserve two columns, but let the form breathe. */
+@media (min-width: 768px) and (max-width: 991px) {
+  html[data-theme-resolved="light"] body #contact-section > .container {
+    width: calc(100% - 48px) !important;
+    max-width: 900px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-layout {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) !important;
+    gap: 18px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-photo {
+    min-height: 570px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-card {
+    min-height: 570px !important;
+    padding: 24px 20px !important;
+    gap: 13px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-heading h3 {
+    font-size: 26px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-submit-button {
+    min-height: 60px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* Mobile: keep the current stacked layout and comfortable touch targets. */
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body #contact-section .contact-message-layout {
+    gap: 18px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-card {
+    min-height: 0 !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field {
+    min-height: 54px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-field .form-control {
+    min-height: 50px !important;
+    font-size: 14px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-message-submit-button {
+    min-height: 62px !important;
+    font-size: 17px !important;
+  }
+}
