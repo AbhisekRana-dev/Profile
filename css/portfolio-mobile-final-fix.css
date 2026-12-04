@@ -615,3 +615,61 @@
   margin: 0 !important;
   box-sizing: border-box !important;
 }
+
+
+/* STRUCTURAL STACK OVERRIDE — each contact panel occupies its own row. */
+#contact-section .contact-message-panels {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 28px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#contact-section .contact-message-panels > .contact-message-photo-panel,
+#contact-section .contact-message-panels > .contact-message-form-panel {
+  display: block !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  order: initial !important;
+  float: none !important;
+  clear: both !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+#contact-section .contact-message-panels > .contact-message-photo-panel { order: 1 !important; }
+#contact-section .contact-message-panels > .contact-message-form-panel { order: 2 !important; }
+#contact-section .contact-message-photo-panel .contact-message-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: auto !important;
+  aspect-ratio: 0.82 / 1 !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: #f4f6fb !important;
+}
+#contact-section .contact-message-form-panel .contact-message-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
