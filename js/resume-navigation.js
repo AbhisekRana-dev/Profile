@@ -1,117 +1,150 @@
-/* Resume sidebar controller: fixed beside all four Resume pages, then
-   attached to the Resume section's bottom edge so it exits before Services. */
+/* Robust Resume sidebar portal.
+   It is fixed in the viewport throughout Education, Experience, Skills and
+   Achievements; near the Resume boundary it follows the boundary upward and
+   disappears after the section ends. Moving the node to body avoids sticky
+   clipping/scrolling caused by the short Bootstrap sidebar column. */
 (function () {
   "use strict";
 
-  const resume = document.getElementById("resume-section");
-  const nav = document.getElementById("navi");
-  if (!resume || !nav) return;
+  function initResumeSidebar() {
+    const resume = document.getElementById("resume-section");
+    const nav = document.getElementById("navi");
+    if (!resume || !nav || !nav.parentElement) return;
 
-  const navColumn = nav.parentElement;
-  const links = Array.from(nav.querySelectorAll("a[href^='#page-']"));
-  const pages = links.map(function (link) {
-    return document.querySelector(link.getAttribute("href"));
-  }).filter(Boolean);
-  const desktop = window.matchMedia("(min-width: 768px)");
-  const fixedTop = 118;
-  let scheduled = false;
+    const navColumn = nav.parentElement;
+    const links = Array.from(nav.querySelectorAll("a[href^='#page-']"));
+    const pages = links.map(function (link) {
+      return document.querySelector(link.getAttribute("href"));
+    }).filter(Boolean);
 
-  function resetPosition() {
-    nav.classList.remove("resume-nav-fixed", "resume-nav-at-end", "resume-nav-hidden");
-    ["left", "top", "width", "max-width"].forEach(function (property) {
-      nav.style.removeProperty(property);
-    });
-  }
+    const desktop = window.matchMedia("(min-width: 992px)");
+    const fixedTop = 118;
+    const placeholder = document.createElement("div");
+    placeholder.className = "resume-nav-placeholder";
+    placeholder.setAttribute("aria-hidden", "true");
 
-  function updateActiveLink() {
-    if (!pages.length) return;
-    const referenceY = window.scrollY + fixedTop + 90;
-    let activeIndex = 0;
+    nav.parentNode.insertBefore(placeholder, nav);
+    let isPortaled = false;
+    let framePending = false;
 
-    for (let i = 0; i < pages.length; i += 1) {
-      const pageTop = pages[i].getBoundingClientRect().top + window.scrollY;
-      const pageBottom = pageTop + pages[i].offsetHeight;
-      if (referenceY >= pageTop && referenceY < pageBottom) {
-        activeIndex = i;
-        break;
+    function setActiveLink() {
+      if (!pages.length) return;
+
+      const marker = window.scrollY + fixedTop + 86;
+      let active = 0;
+
+      pages.forEach(function (page, index) {
+        const pageTop = page.getBoundingClientRect().top + window.scrollY;
+        if (marker >= pageTop) active = index;
+      });
+
+      links.forEach(function (link, index) {
+        const selected = index === active;
+        link.classList.toggle("current", selected);
+        if (selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function restoreToColumn() {
+      if (isPortaled) {
+        navColumn.insertBefore(nav, placeholder.nextSibling);
+        isPortaled = false;
       }
-      if (referenceY >= pageBottom) activeIndex = i;
+      nav.classList.remove("resume-nav-portal", "resume-nav-hidden");
+      nav.removeAttribute("style");
+      placeholder.style.height = "0px";
+      placeholder.style.margin = "0";
+      placeholder.style.padding = "0";
     }
 
-    links.forEach(function (link, index) {
-      const active = index === activeIndex;
-      link.classList.toggle("current", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }
-
-  function update() {
-    scheduled = false;
-
-    if (!desktop.matches) {
-      resetPosition();
-      updateActiveLink();
-      return;
+    function moveToBody() {
+      if (isPortaled) return;
+      const measuredHeight = Math.ceil(nav.getBoundingClientRect().height);
+      placeholder.style.height = measuredHeight + "px";
+      placeholder.style.width = "100%";
+      placeholder.style.display = "block";
+      placeholder.style.visibility = "hidden";
+      document.body.appendChild(nav);
+      isPortaled = true;
+      nav.classList.add("resume-nav-portal");
     }
 
-    const sectionRect = resume.getBoundingClientRect();
-    const navHeight = nav.offsetHeight;
-    const columnRect = navColumn.getBoundingClientRect();
+    function update() {
+      framePending = false;
 
-    // Before Resume reaches the sticky line, leave the card in its normal
-    // left column. Once it reaches the line, keep it fixed while scrolling.
-    if (sectionRect.top > fixedTop) {
-      resetPosition();
-      updateActiveLink();
-      return;
+      if (!desktop.matches) {
+        restoreToColumn();
+        setActiveLink();
+        return;
+      }
+
+      const sectionRect = resume.getBoundingClientRect();
+      const navColumnRect = navColumn.getBoundingClientRect();
+      const navHeight = Math.ceil(nav.getBoundingClientRect().height || 280);
+
+      // Before Resume reaches the fixed line, keep the original in-column box.
+      if (sectionRect.top > fixedTop) {
+        restoreToColumn();
+        setActiveLink();
+        return;
+      }
+
+      // Once Resume has entered, portal the actual menu to the viewport layer.
+      moveToBody();
+
+      const left = Math.round(navColumnRect.left);
+      const width = Math.round(navColumnRect.width);
+      nav.style.position = "fixed";
+      nav.style.left = left + "px";
+      nav.style.width = width + "px";
+      nav.style.maxWidth = width + "px";
+      nav.style.right = "auto";
+      nav.style.zIndex = "1040";
+
+      // Let the box track the bottom edge of Resume, so it never overlaps Services.
+      const endTop = Math.min(fixedTop, Math.floor(sectionRect.bottom - navHeight - 10));
+      if (sectionRect.bottom <= -10 || endTop <= -navHeight) {
+        nav.classList.add("resume-nav-hidden");
+        nav.style.top = (-navHeight - 20) + "px";
+      } else {
+        nav.classList.remove("resume-nav-hidden");
+        nav.style.top = Math.max(-navHeight - 20, endTop) + "px";
+      }
+
+      setActiveLink();
     }
 
-    // Once the fixed card would cross the Resume section's lower edge,
-    // anchor it to the bottom of Resume. It then scrolls out naturally
-    // instead of overlapping Services or Projects.
-    if (sectionRect.bottom <= 0) {
-      resetPosition();
-      nav.classList.add("resume-nav-hidden");
-    } else if (sectionRect.bottom < fixedTop + navHeight) {
-      nav.classList.remove("resume-nav-fixed", "resume-nav-hidden");
-      nav.classList.add("resume-nav-at-end");
-      nav.style.left = Math.round(columnRect.left - sectionRect.left) + "px";
-      nav.style.top = Math.max(0, Math.round(resume.offsetHeight - navHeight - 8)) + "px";
-      nav.style.width = Math.round(columnRect.width) + "px";
-      nav.style.maxWidth = Math.round(columnRect.width) + "px";
-    } else {
-      nav.classList.remove("resume-nav-at-end", "resume-nav-hidden");
-      nav.classList.add("resume-nav-fixed");
-      nav.style.left = Math.round(columnRect.left) + "px";
-      nav.style.top = fixedTop + "px";
-      nav.style.width = Math.round(columnRect.width) + "px";
-      nav.style.maxWidth = Math.round(columnRect.width) + "px";
+    function scheduleUpdate() {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(update);
     }
 
-    updateActiveLink();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("load", scheduleUpdate);
+
+    if (typeof desktop.addEventListener === "function") {
+      desktop.addEventListener("change", scheduleUpdate);
+    } else if (typeof desktop.addListener === "function") {
+      desktop.addListener(scheduleUpdate);
+    }
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(scheduleUpdate);
+      observer.observe(resume);
+    }
+
+    // Re-measure once fonts and layout have finished settling.
+    scheduleUpdate();
+    window.setTimeout(scheduleUpdate, 250);
+    window.setTimeout(scheduleUpdate, 900);
   }
 
-  function scheduleUpdate() {
-    if (scheduled) return;
-    scheduled = true;
-    window.requestAnimationFrame(update);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initResumeSidebar, { once: true });
+  } else {
+    initResumeSidebar();
   }
-
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate);
-  window.addEventListener("load", scheduleUpdate);
-
-  if (typeof desktop.addEventListener === "function") {
-    desktop.addEventListener("change", scheduleUpdate);
-  } else if (typeof desktop.addListener === "function") {
-    desktop.addListener(scheduleUpdate);
-  }
-
-  if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(scheduleUpdate);
-    observer.observe(resume);
-  }
-
-  scheduleUpdate();
 })();
