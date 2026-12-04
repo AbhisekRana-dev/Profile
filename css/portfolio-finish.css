@@ -2349,3 +2349,87 @@ html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
     font-size: clamp(43px, 10.8vw, 66px) !important;
   }
 }
+
+
+/* ===================================================================
+   CONSISTENT SITE CONTENT WIDTH
+   Match the centered 1280px Home content width across the remaining
+   sections. Backgrounds/navbar remain full width; inner content and
+   side-by-side layouts receive balanced left/right gutters.
+   =================================================================== */
+#about-section > .container,
+#resume-section > .container,
+#services-section > .container-fluid,
+#projects-section > .container-fluid,
+#section-counter > .container-fluid,
+#blog-section > .container,
+.portfolio-hireme > .container,
+#contact-section > .container,
+footer.ftco-footer > .container {
+  width: min(calc(100% - 64px), 1280px) !important;
+  max-width: 1280px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Prevent fluid project/service grids and their cards from overflowing. */
+#services-section .services-grid,
+#projects-section .portfolio-project-grid,
+#section-counter .row {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#projects-section .portfolio-project-grid > [class*="col-"],
+#services-section .services-grid > [class*="col-"] {
+  min-width: 0;
+}
+
+/* Keep the resume's left navigation and right-hand content as one
+   balanced, centered two-column layout. */
+#resume-section > .container > .row {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#resume-section > .container > .row > .col-md-3,
+#resume-section > .container > .row > .col-md-9 {
+  min-width: 0;
+}
+
+/* Footer columns sit inside the same centered content boundary. */
+footer.ftco-footer > .container > .row {
+  max-width: 100%;
+}
+
+@media (max-width: 1199px) {
+  #about-section > .container,
+  #resume-section > .container,
+  #services-section > .container-fluid,
+  #projects-section > .container-fluid,
+  #section-counter > .container-fluid,
+  #blog-section > .container,
+  .portfolio-hireme > .container,
+  #contact-section > .container,
+  footer.ftco-footer > .container {
+    width: calc(100% - 48px) !important;
+    max-width: 1100px !important;
+  }
+}
+@media (max-width: 767px) {
+  #about-section > .container,
+  #resume-section > .container,
+  #services-section > .container-fluid,
+  #projects-section > .container-fluid,
+  #section-counter > .container-fluid,
+  #blog-section > .container,
+  .portfolio-hireme > .container,
+  #contact-section > .container,
+  footer.ftco-footer > .container {
+    width: calc(100% - 32px) !important;
+    max-width: 620px !important;
+  }
+}
