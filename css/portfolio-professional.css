@@ -84,3 +84,29 @@ footer,.ftco-footer{background:#101d38!important;border-top:1px solid rgba(174,1
  #bubble-background,.portfolio-cursor-bubble{display:none!important}
  .portfolio-project-card,.portfolio-project-image img{transition:none!important}
 }
+
+
+/* Restored machine-learning project visual */
+.portfolio-project-placeholder{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:
+    radial-gradient(circle at 22% 24%,rgba(255,255,255,.88),transparent 27%),
+    radial-gradient(circle at 78% 75%,rgba(102,165,235,.28),transparent 32%),
+    linear-gradient(135deg,#dcecff 0%,#c7ddfa 52%,#e8f3ff 100%);
+  color:#234b7d;
+}
+.project-placeholder-content{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+  gap:10px;padding:24px;max-width:340px;
+}
+.project-placeholder-icon{
+  width:82px;height:82px;display:grid;place-items:center;border-radius:24px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(77,127,190,.2);
+  box-shadow:0 14px 34px rgba(47,91,151,.14);font-size:38px;color:#3476dc;
+}
+.project-placeholder-content strong{font-size:1.15rem;line-height:1.3;color:#1e3e6b}
+.project-placeholder-content span{font-size:.86rem;color:#4e6990}
+@media(max-width:767px){
+  .portfolio-project-image{height:220px}
+  .portfolio-project-content{padding:22px 20px 24px}
+}
