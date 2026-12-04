@@ -18,8 +18,16 @@
     }).filter(Boolean);
 
     const desktop = window.matchMedia("(min-width: 992px)");
+    const getNavbarBottom = function () {
+      const navbar = document.getElementById("ftco-navbar");
+      if (!navbar) return 0;
+      const rect = navbar.getBoundingClientRect();
+      return rect.bottom > 0 ? Math.ceil(rect.bottom) : 0;
+    };
     const viewportCenterTop = function (height) {
-      return Math.max(20, Math.round((window.innerHeight - height) / 2));
+      const navbarBottom = getNavbarBottom();
+      const availableHeight = Math.max(160, window.innerHeight - navbarBottom - 18);
+      return navbarBottom + 18 + Math.max(12, Math.round((availableHeight - height) / 2));
     };
     const placeholder = document.createElement("div");
     placeholder.className = "resume-nav-placeholder";
@@ -113,7 +121,8 @@
       nav.style.width = width + "px";
       nav.style.maxWidth = width + "px";
       nav.style.right = "auto";
-      nav.style.zIndex = "1040";
+      // Keep the fixed header above the menu when the Resume panel exits upward.
+      nav.style.zIndex = "1020";
 
       // Let the box track the bottom edge of Resume, so it never overlaps Services.
       const endTop = Math.min(centeredTop, Math.floor(sectionRect.bottom - navHeight - 10));
