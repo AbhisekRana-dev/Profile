@@ -812,3 +812,267 @@ html[data-theme-resolved="light"] #about-section .btn--dowwnload {
     min-height: 420px !important;
   }
 }
+
+
+/* ===== Always-visible floating gradient navbar (reference image 2) ===== */
+#ftco-navbar,
+#ftco-navbar.ftco-navbar-light,
+#ftco-navbar.ftco-navbar-light.scrolled,
+#ftco-navbar.ftco-navbar-light.scrolled.sleep,
+#ftco-navbar.ftco-navbar-light.scrolled.awake,
+#ftco-navbar.ftco-navbar-light.awake {
+  position: fixed !important;
+  top: 16px !important;
+  left: 16px !important;
+  right: 16px !important;
+  width: auto !important;
+  min-height: 76px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  z-index: 1200 !important;
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  border: 1px solid transparent !important;
+  border-radius: 21px !important;
+  background:
+    linear-gradient(rgba(255,255,255,.94), rgba(250,252,255,.92)) padding-box,
+    linear-gradient(105deg, #22d8ef 0%, #675bff 36%, #ca36ef 67%, #39a8ff 100%) border-box !important;
+  box-shadow:
+    0 8px 22px rgba(44,91,190,.12),
+    0 13px 28px rgba(146,55,240,.14),
+    0 2px 0 rgba(255,255,255,.9) inset !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  transition: box-shadow .25s ease, background .25s ease !important;
+}
+
+/* Colorful edge flourishes inspired by the supplied navigation reference. */
+#ftco-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 150px 72px at 0% 0%, rgba(177,44,255,.19), transparent 72%),
+    radial-gradient(ellipse 150px 72px at 100% 100%, rgba(28,161,255,.17), transparent 72%),
+    linear-gradient(110deg, transparent 0%, rgba(105,91,255,.035) 48%, transparent 100%);
+}
+#ftco-navbar::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 0 0 18px 18px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #17d6f0 0%, #8751ff 42%, #d33cf0 68%, #39a9ff 100%);
+  opacity: .95;
+  filter: drop-shadow(0 3px 5px rgba(114,72,255,.35));
+}
+#ftco-navbar > .container {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 1540px !important;
+  min-height: 74px;
+  margin: 0 auto !important;
+  padding: 0 30px !important;
+}
+#ftco-navbar .navbar-brand,
+#ftco-navbar.scrolled .navbar-brand {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  margin: 0 2.2rem 0 0 !important;
+  padding: .55rem 0 .55rem 0 !important;
+  color: #142b50 !important;
+  font-size: 26px !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+#ftco-navbar .navbar-brand::after {
+  left: -11px !important;
+  width: 43px !important;
+  height: 43px !important;
+  background: linear-gradient(135deg, #8c20ee, #236de9 68%, #20c5ee) !important;
+  box-shadow: 0 5px 15px rgba(95,77,235,.27);
+}
+#ftco-navbar .navbar-brand span { color: #fff !important; }
+#ftco-navbar .navbar-collapse {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#ftco-navbar .navbar-nav {
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 0 auto !important;
+}
+#ftco-navbar .navbar-nav > .nav-item {
+  margin: 0 !important;
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link,
+#ftco-navbar.scrolled .navbar-nav > .nav-item > .nav-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 15px !important;
+  border-radius: 999px !important;
+  color: #162d52 !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  letter-spacing: .005em;
+  line-height: 1.2;
+  opacity: 1 !important;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link span {
+  display: inline-block;
+  position: relative;
+  padding: 0 !important;
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link span::before,
+#ftco-navbar .navbar-nav > .nav-item > .nav-link span::after {
+  display: none !important;
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link:hover,
+#ftco-navbar .navbar-nav > .nav-item > .nav-link:focus {
+  color: #5b37df !important;
+  background: rgba(116,90,255,.09) !important;
+  transform: translateY(-1px);
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link.active,
+#ftco-navbar .navbar-nav > .nav-item.active > .nav-link,
+#ftco-navbar .navbar-nav > .nav-item > .nav-link[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(105deg, #a51cf0 0%, #6554ed 52%, #168fe9 100%) !important;
+  box-shadow: 0 5px 15px rgba(100,74,235,.27), 0 0 0 1px rgba(255,255,255,.28) inset !important;
+}
+#ftco-navbar .navbar-toggler,
+#ftco-navbar.scrolled .navbar-toggler {
+  position: relative;
+  z-index: 3;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  border: 1px solid rgba(90,106,160,.22) !important;
+  border-radius: 11px !important;
+  color: #263c64 !important;
+  background: rgba(255,255,255,.82) !important;
+  box-shadow: 0 3px 10px rgba(45,73,126,.08);
+}
+
+/* The old theme hid the scrolled navbar between 150px and 350px.
+   Force every scroll state to use the same visible fixed position. */
+#ftco-navbar.scrolled.sleep,
+#ftco-navbar.scrolled.awake,
+#ftco-navbar.sleep,
+#ftco-navbar.awake {
+  top: 16px !important;
+  margin-top: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Keep page anchors clear of the floating navbar. */
+html { scroll-padding-top: 118px !important; }
+
+@media (max-width: 991.98px) {
+  #ftco-navbar,
+  #ftco-navbar.ftco-navbar-light,
+  #ftco-navbar.ftco-navbar-light.scrolled,
+  #ftco-navbar.ftco-navbar-light.scrolled.sleep,
+  #ftco-navbar.ftco-navbar-light.scrolled.awake {
+    left: 10px !important;
+    right: 10px !important;
+    top: 10px !important;
+    min-height: 66px !important;
+    padding: 0 12px !important;
+  }
+  #ftco-navbar > .container {
+    min-height: 64px;
+    padding: 0 12px !important;
+  }
+  #ftco-navbar .navbar-brand,
+  #ftco-navbar.scrolled .navbar-brand {
+    font-size: 23px !important;
+    margin-right: 12px !important;
+  }
+  #ftco-navbar .navbar-collapse {
+    position: absolute !important;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 12px 16px 16px !important;
+    border: 1px solid rgba(100,113,170,.18) !important;
+    border-radius: 16px !important;
+    background: rgba(255,255,255,.98) !important;
+    box-shadow: 0 14px 32px rgba(44,67,125,.17) !important;
+  }
+  #ftco-navbar .navbar-collapse.show,
+  #ftco-navbar .navbar-collapse.collapsing {
+    display: block !important;
+  }
+  #ftco-navbar .navbar-nav {
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+  #ftco-navbar .navbar-nav > .nav-item > .nav-link,
+  #ftco-navbar.scrolled .navbar-nav > .nav-item > .nav-link {
+    display: flex !important;
+    justify-content: flex-start;
+    min-height: 40px;
+    padding: 0 14px !important;
+    color: #19345c !important;
+  }
+  #ftco-navbar .navbar-nav > .nav-item > .nav-link.active,
+  #ftco-navbar .navbar-nav > .nav-item.active > .nav-link {
+    color: #fff !important;
+  }
+}
+@media (max-width: 575px) {
+  #ftco-navbar,
+  #ftco-navbar.ftco-navbar-light,
+  #ftco-navbar.ftco-navbar-light.scrolled,
+  #ftco-navbar.ftco-navbar-light.scrolled.sleep,
+  #ftco-navbar.ftco-navbar-light.scrolled.awake {
+    left: 8px !important;
+    right: 8px !important;
+    top: 8px !important;
+    min-height: 62px !important;
+    border-radius: 17px !important;
+  }
+  #ftco-navbar > .container {
+    min-height: 60px;
+    padding: 0 9px !important;
+  }
+  #ftco-navbar .navbar-brand,
+  #ftco-navbar.scrolled .navbar-brand {
+    font-size: 21px !important;
+  }
+  #ftco-navbar .navbar-brand::after {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ftco-navbar, #ftco-navbar * { transition: none !important; }
+}
