@@ -642,3 +642,111 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
 #navi.resume-nav-portal {
   z-index: 1020 !important;
 }
+
+
+/* ===== About section: restore the clean white reference layout ===== */
+html[data-theme-resolved="light"] #about-section,
+html[data-theme-resolved="light"] #about-section.ftco-about,
+html[data-theme-resolved="light"] #about-section.ftco-section {
+  background: #fff !important;
+  background-color: #fff !important;
+  isolation: isolate;
+  position: relative;
+  padding-top: 5.4rem !important;
+  padding-bottom: 4.8rem !important;
+}
+html[data-theme-resolved="light"] #about-section::before,
+html[data-theme-resolved="light"] #about-section::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-theme-resolved="light"] #about-section > .container > .row {
+  align-items: center !important;
+}
+html[data-theme-resolved="light"] #about-section .img-about {
+  width: 100%;
+  max-width: 300px;
+  height: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f2f4f7;
+}
+html[data-theme-resolved="light"] #about-section .img-about > .overlay {
+  display: none !important;
+}
+html[data-theme-resolved="light"] #about-section .img-about .img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  min-height: 440px;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: 0 8px 24px rgba(23,43,78,.12) !important;
+  transform: none !important;
+  transition: box-shadow .25s ease !important;
+}
+html[data-theme-resolved="light"] #about-section .img-about:hover .img {
+  transform: none !important;
+  box-shadow: 0 12px 28px rgba(23,43,78,.16) !important;
+}
+html[data-theme-resolved="light"] #about-section .heading-section h2 {
+  color: #172b50 !important;
+  font-size: clamp(26px, 2.2vw, 32px) !important;
+  font-weight: 750 !important;
+  margin-bottom: 18px !important;
+}
+html[data-theme-resolved="light"] #about-section .heading-section p {
+  color: #6b778a !important;
+  font-size: 14px;
+  line-height: 1.75;
+}
+html[data-theme-resolved="light"] #about-section .about-info {
+  margin-top: 20px !important;
+}
+html[data-theme-resolved="light"] #about-section .about-info li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(43,65,103,.13) !important;
+}
+html[data-theme-resolved="light"] #about-section .about-info li span:first-child {
+  color: #243b60 !important;
+  font-weight: 700;
+}
+html[data-theme-resolved="light"] #about-section .about-info li span:last-child {
+  color: #67768c !important;
+}
+html[data-theme-resolved="light"] #about-section .counter-wrap {
+  margin-top: 18px !important;
+}
+html[data-theme-resolved="light"] #about-section .counter-wrap p {
+  margin-bottom: 18px !important;
+}
+html[data-theme-resolved="light"] #about-section .counter-wrap .number {
+  color: #3476dc !important;
+  font-weight: 800 !important;
+}
+html[data-theme-resolved="light"] #about-section .btn--dowwnload {
+  background: linear-gradient(110deg, #3476dc, #6c68d7) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] #about-section {
+    padding-top: 3.2rem !important;
+    padding-bottom: 3.2rem !important;
+  }
+  html[data-theme-resolved="light"] #about-section .img-about {
+    max-width: min(100%, 320px);
+    height: 420px;
+    margin-bottom: 24px;
+  }
+  html[data-theme-resolved="light"] #about-section .img-about .img {
+    min-height: 420px;
+  }
+  html[data-theme-resolved="light"] #about-section .col-md-6.col-lg-6.pl-md-5 {
+    padding-top: 1.4rem !important;
+  }
+}
