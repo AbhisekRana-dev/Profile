@@ -2843,3 +2843,55 @@ html[data-theme-resolved="light"] body footer.ftco-footer .portfolio-copyright {
   border-top-color: rgba(155,181,218,.18) !important;
   color: #91a3bd !important;
 }
+
+
+/* ===== Footer only: restore the solid black reference appearance ===== */
+html body footer.ftco-footer,
+html[data-theme-resolved="light"] body footer.ftco-footer {
+  color: #ffffff !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body footer.ftco-footer::before,
+html[data-theme-resolved="light"] body footer.ftco-footer::before {
+  display: none !important;
+  background: none !important;
+}
+html body footer.ftco-footer .ftco-heading-2,
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-heading-2 {
+  color: #ffffff !important;
+}
+html body footer.ftco-footer p,
+html body footer.ftco-footer .text,
+html body footer.ftco-footer .block-23 li,
+html body footer.ftco-footer .block-23 li .text,
+html[data-theme-resolved="light"] body footer.ftco-footer p,
+html[data-theme-resolved="light"] body footer.ftco-footer .text,
+html[data-theme-resolved="light"] body footer.ftco-footer .block-23 li,
+html[data-theme-resolved="light"] body footer.ftco-footer .block-23 li .text {
+  color: #bdbdbd !important;
+}
+html body footer.ftco-footer .ftco-footer-widget a,
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-widget a {
+  color: #bdbdbd !important;
+}
+html body footer.ftco-footer .ftco-footer-widget a:hover,
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-widget a:hover {
+  color: #ffffff !important;
+}
+html body footer.ftco-footer .ftco-footer-social a,
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-social a {
+  color: #ffffff !important;
+  background: #171717 !important;
+  border-color: #414141 !important;
+}
+html body footer.ftco-footer .portfolio-copyright,
+html[data-theme-resolved="light"] body footer.ftco-footer .portfolio-copyright {
+  color: #929292 !important;
+  border-top-color: #303030 !important;
+}
