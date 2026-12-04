@@ -580,3 +580,54 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
   .portfolio-hireme-cta, .portfolio-hireme-cta i,
   #navi.resume-nav-portal ul li a { transition: none !important; }
 }
+
+
+/* Resume menu requested treatment: vertically centred, no outer card background. */
+#resume-section #navi {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+#navi.resume-nav-portal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+#navi.resume-nav-portal ul li a {
+  background: transparent !important;
+}
+#navi.resume-nav-portal ul li a.current,
+#navi.resume-nav-portal ul li a:hover {
+  background: rgba(232,241,255,.84) !important;
+}
+#navi.resume-nav-portal ul li a.current::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  transform: translateY(-50%);
+  background: #3476dc;
+}
+
+/* Contact form delivery feedback and disabled state. */
+#portfolio-contact-form button[type="submit"]:disabled {
+  opacity: .72;
+  cursor: wait;
+  transform: none !important;
+}
+#portfolio-contact-form .contact-form-status.is-success {
+  color: #17834d !important;
+  font-weight: 650;
+}
+#portfolio-contact-form .contact-form-status.is-error {
+  color: #bd3d45 !important;
+  font-weight: 650;
+}
