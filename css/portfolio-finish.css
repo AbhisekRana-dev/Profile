@@ -381,3 +381,202 @@ html[data-theme-resolved="light"] .ftco-footer .portfolio-copyright {
     z-index: 20 !important;
   }
 }
+
+
+/* ===== Freelance availability banner: high contrast, colourful typography ===== */
+.portfolio-hireme {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  padding: clamp(66px, 8vw, 104px) 0 !important;
+  background-size: cover !important;
+  background-position: center 48% !important;
+  background-repeat: no-repeat !important;
+}
+.portfolio-hireme::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(56,129,255,.24), transparent 48%),
+    linear-gradient(112deg, rgba(5,15,38,.91) 0%, rgba(12,35,78,.83) 52%, rgba(7,20,48,.88) 100%);
+}
+.portfolio-hireme .overlay {
+  z-index: 0 !important;
+  opacity: 1 !important;
+  background: linear-gradient(120deg, rgba(10,24,55,.45), rgba(15,65,135,.20)) !important;
+}
+.portfolio-hireme .container,
+.portfolio-hireme-content {
+  position: relative;
+  z-index: 2;
+}
+.portfolio-hireme-content {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.portfolio-hireme-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 9px 15px;
+  border: 1px solid rgba(113,224,255,.36);
+  border-radius: 999px;
+  background: rgba(16,73,133,.30);
+  color: #bfefff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  box-shadow: 0 8px 24px rgba(0,0,0,.10);
+}
+.portfolio-hireme-eyebrow i { color: #8cf0d0; }
+.portfolio-hireme h2 {
+  margin: 0 auto 20px !important;
+  color: #fff !important;
+  font-size: clamp(34px, 4.2vw, 58px) !important;
+  font-weight: 850 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.035em;
+  text-shadow: 0 4px 22px rgba(0,0,0,.25);
+}
+.portfolio-hireme h2 .hireme-available {
+  color: #8bf0c9 !important;
+  background: linear-gradient(100deg, #8cf1c8, #63d9f3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.portfolio-hireme h2 .hireme-gradient {
+  color: #9bc8ff !important;
+  background: linear-gradient(100deg, #8bc9ff 0%, #a8a1ff 55%, #d3a8ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.portfolio-hireme .portfolio-hireme-copy {
+  max-width: 700px;
+  margin: 0 auto 28px !important;
+  color: #f0f6ff !important;
+  font-size: clamp(15px, 1.25vw, 18px) !important;
+  font-weight: 500;
+  line-height: 1.8 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.38);
+}
+.portfolio-hireme-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 27px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 999px;
+  background: linear-gradient(105deg, #3578e5, #695fe0);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none !important;
+  box-shadow: 0 12px 30px rgba(25,77,174,.32);
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.portfolio-hireme-cta:hover {
+  color: #fff !important;
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 17px 38px rgba(25,77,174,.42);
+}
+.portfolio-hireme-cta i { transition: transform .22s ease; }
+.portfolio-hireme-cta:hover i { transform: translateX(4px); }
+
+/* ===== Portal version of the four-section Resume sidebar ===== */
+.resume-nav-placeholder { display: block; width: 100%; pointer-events: none; }
+#navi.resume-nav-portal {
+  position: fixed !important;
+  top: 118px;
+  display: block !important;
+  box-sizing: border-box;
+  padding: 23px 19px 21px !important;
+  border: 1px solid rgba(65,112,190,.16) !important;
+  border-radius: 19px !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 16px 42px rgba(39,72,128,.13) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: top .08s linear;
+  visibility: visible;
+  opacity: 1;
+}
+#navi.resume-nav-portal.resume-nav-hidden {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#navi.resume-nav-portal ul {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#navi.resume-nav-portal ul li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+#navi.resume-nav-portal ul li a {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 12px 10px 16px !important;
+  border-radius: 11px;
+  color: #64748b !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none !important;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+#navi.resume-nav-portal ul li a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: #b8c9e1;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+#navi.resume-nav-portal ul li a.current,
+#navi.resume-nav-portal ul li a:hover {
+  color: #2563bc !important;
+  background: #edf4ff !important;
+  transform: translateX(2px);
+}
+#navi.resume-nav-portal ul li a.current::before,
+#navi.resume-nav-portal ul li a:hover::before {
+  background: #3476dc;
+  box-shadow: 0 0 0 4px rgba(52,118,220,.13);
+}
+@media (max-width: 991px) {
+  .portfolio-hireme { min-height: 330px; padding: 58px 0 !important; }
+  .portfolio-hireme h2 { font-size: clamp(32px, 6vw, 46px) !important; }
+  #navi.resume-nav-portal {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 24px !important;
+  }
+}
+@media (max-width: 767px) {
+  .portfolio-hireme { min-height: 310px; padding: 52px 0 !important; }
+  .portfolio-hireme-eyebrow { font-size: 10px; letter-spacing: .12em; }
+  .portfolio-hireme h2 { font-size: clamp(29px, 8vw, 38px) !important; }
+  .portfolio-hireme .portfolio-hireme-copy { font-size: 14px !important; }
+  #navi.resume-nav-portal { padding: 14px !important; }
+  #navi.resume-nav-portal ul { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-hireme-cta, .portfolio-hireme-cta i,
+  #navi.resume-nav-portal ul li a { transition: none !important; }
+}
