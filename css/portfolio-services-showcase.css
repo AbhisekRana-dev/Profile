@@ -67,7 +67,7 @@
 
 /* Premium desktop hover: gentle lift, cool glow and an illustration zoom. */
 @media (hover: hover) and (pointer: fine) {
-  #services-section .service-visual-card:hover {
+  #services-section.services-motion-enabled .service-visual-card:hover {
     transform: translate3d(0, -7px, 0) scale(1.008);
     box-shadow:
       0 22px 46px rgba(74, 72, 174, .19),
