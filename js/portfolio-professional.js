@@ -95,20 +95,10 @@
   if (form) {
     const status = document.getElementById("contact-form-status");
     const submitButton = form.querySelector('button[type="submit"]');
-    const accessKeyInput = form.querySelector('input[name="access_key"]');
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
-      const accessKey = String(accessKeyInput && accessKeyInput.value || "").trim();
-      if (!accessKey || accessKey === "ADD_WEB3FORMS_ACCESS_KEY") {
-        if (status) {
-          status.textContent = "Email delivery is not connected yet. The site owner must add the Web3Forms access key for rabhisek2030@gmail.com.";
-          status.classList.add("is-error");
-        }
-        return;
-      }
 
       const originalButton = submitButton ? submitButton.innerHTML : "";
       if (submitButton) {
@@ -117,31 +107,48 @@
         submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i>Sending...';
       }
       if (status) {
-        status.textContent = "Sending your message...";
+        status.textContent = "Sending your message securely...";
         status.classList.remove("is-error", "is-success");
       }
 
       try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
+        const payload = {};
+        new FormData(form).forEach(function (value, key) {
+          payload[key] = String(value);
         });
-        let result;
+
+        const response = await fetch("https://formsubmit.co/ajax/rabhisek2030@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let result = null;
         try {
           result = await response.json();
         } catch (parseError) {
-          throw new Error("The email service returned an unreadable response. Please try again.");
+          throw new Error("The email service returned an invalid response. Please try again.");
         }
 
-        if (!response.ok || !result || result.success !== true) {
-          const message = result && (result.message || (result.body && result.body.message));
-          throw new Error(message || "Your message could not be sent. Please try again later.");
+        const success = result && (
+          result.success === true ||
+          String(result.success).toLowerCase() === "true"
+        );
+
+        if (!response.ok || !success) {
+          throw new Error(
+            result && (result.message || result.error)
+              ? String(result.message || result.error)
+              : "Your message could not be accepted. Please try again or email rabhisek2030@gmail.com directly."
+          );
         }
 
         form.reset();
         if (status) {
-          status.textContent = "Message sent successfully! Thank you for contacting me. I will get back to you soon.";
+          status.textContent = "Your message has been received by the form service. First-time setup: check rabhisek2030@gmail.com for the FormSubmit activation email and click its confirmation link. After activation, new messages will be forwarded to your inbox.";
           status.classList.remove("is-error");
           status.classList.add("is-success");
         }
@@ -149,7 +156,7 @@
         if (status) {
           status.textContent = error && error.message
             ? error.message
-            : "Unable to send your message right now. Please email rabhisek2030@gmail.com directly.";
+            : "Unable to submit your message. Please try again or email rabhisek2030@gmail.com directly.";
           status.classList.remove("is-success");
           status.classList.add("is-error");
         }
