@@ -441,34 +441,5 @@ $(function() {
 });
 
 
-document.getElementById("contactForm").addEventListener("submit", function(e) {
+// Contact form submission is handled by the form provider markup in index.html.
 
-    e.preventDefault();
-
-    const form = this;
-    const successMessage = document.getElementById("successMessage");
-
-    fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: {
-            "Accept": "application/json"
-        }
-    })
-    .then(response => {
-        if (response.ok) {
-
-            successMessage.style.display = "block";
-            successMessage.textContent = "Message submitted successfully!";
-
-            form.reset();
-
-        } else {
-            alert("Something went wrong. Please try again.");
-        }
-    })
-    .catch(error => {
-        alert("Something went wrong. Please try again.");
-    });
-
-});
