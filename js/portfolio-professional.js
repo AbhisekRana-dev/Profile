@@ -2,71 +2,10 @@
 (function () {
   "use strict";
 
+  // The portfolio is intentionally fixed to Day mode; no theme switch or saved preference.
   const root = document.documentElement;
-  const themeButton = document.getElementById("portfolio-theme-toggle");
-  const themeLabel = document.getElementById("portfolio-theme-label");
-  const themeIcon = document.getElementById("portfolio-theme-icon");
-  const themeModes = ["light", "dark", "system"];
-  const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
-  let themeMode = "light";
-
-  try {
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
-    if (themeModes.includes(savedTheme)) themeMode = savedTheme;
-  } catch (error) {
-    // Keep the default Day theme when browser storage is unavailable.
-  }
-
-  function applyTheme(mode) {
-    themeMode = themeModes.includes(mode) ? mode : "light";
-    const resolved = themeMode === "system"
-      ? (systemPreference.matches ? "dark" : "light")
-      : themeMode;
-
-    root.setAttribute("data-theme", themeMode);
-    root.setAttribute("data-theme-resolved", resolved);
-
-    if (themeLabel) {
-      themeLabel.textContent = themeMode === "light"
-        ? "Day"
-        : themeMode === "dark" ? "Night" : "System";
-    }
-    if (themeIcon) {
-      themeIcon.className = themeMode === "dark"
-        ? "fas fa-moon"
-        : themeMode === "system" ? "fas fa-desktop" : "fas fa-sun";
-      themeIcon.setAttribute("aria-hidden", "true");
-    }
-    if (themeButton) {
-      const readable = themeMode.charAt(0).toUpperCase() + themeMode.slice(1);
-      themeButton.setAttribute("aria-label", "Colour theme: " + readable + ". Activate to change theme.");
-      themeButton.setAttribute("title", "Colour theme: " + readable);
-    }
-  }
-
-  applyTheme(themeMode);
-
-  if (themeButton) {
-    themeButton.addEventListener("click", function () {
-      const currentIndex = themeModes.indexOf(themeMode);
-      const nextMode = themeModes[(currentIndex + 1) % themeModes.length];
-      applyTheme(nextMode);
-      try {
-        window.localStorage.setItem("portfolio-theme", nextMode);
-      } catch (error) {
-        // Theme still changes for this visit when storage is disabled.
-      }
-    });
-  }
-
-  function refreshSystemTheme() {
-    if (themeMode === "system") applyTheme("system");
-  }
-  if (typeof systemPreference.addEventListener === "function") {
-    systemPreference.addEventListener("change", refreshSystemTheme);
-  } else if (typeof systemPreference.addListener === "function") {
-    systemPreference.addListener(refreshSystemTheme);
-  }
+  root.setAttribute("data-theme", "light");
+  root.setAttribute("data-theme-resolved", "light");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
