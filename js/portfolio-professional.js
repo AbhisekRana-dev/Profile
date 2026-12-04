@@ -24,70 +24,203 @@
   });
 
   const bubbleLayer = document.getElementById("bubble-background");
+  const particlePalette = [
+    "#ea48cf", "#c94fe9", "#8c62f5", "#557ff5",
+    "#38c7e8", "#f38ad9", "#a6a0ff"
+  ];
 
-  if (!reduceMotion && bubbleLayer) {
-    function addAmbientBubble() {
-      if (document.hidden || bubbleLayer.querySelectorAll(".portfolio-bubble").length >= 12) return;
-
-      const bubble = document.createElement("span");
-      const size = 10 + Math.random() * 24;
-      const duration = 17 + Math.random() * 9;
-      bubble.className = "portfolio-bubble";
-      bubble.style.width = size + "px";
-      bubble.style.height = size + "px";
-      bubble.style.left = (Math.random() * 96 + 2) + "%";
-      bubble.style.setProperty("--bubble-duration", duration + "s");
-      bubble.style.setProperty("--bubble-drift", (-32 + Math.random() * 64) + "px");
-      bubbleLayer.appendChild(bubble);
-      window.setTimeout(function () { bubble.remove(); }, duration * 1000 + 500);
-    }
-
-    function addCursorBubble(x, y, size) {
-      const bubble = document.createElement("span");
-      const diameter = size || (7 + Math.random() * 12);
-      bubble.className = "portfolio-cursor-bubble";
-      bubble.style.width = diameter + "px";
-      bubble.style.height = diameter + "px";
-      bubble.style.left = (x - diameter / 2) + "px";
-      bubble.style.top = (y - diameter / 2) + "px";
-      document.body.appendChild(bubble);
-      window.setTimeout(function () { bubble.remove(); }, 950);
-    }
-
-    for (let index = 0; index < 7; index += 1) {
-      window.setTimeout(addAmbientBubble, index * 520);
-    }
-    window.setInterval(addAmbientBubble, 2400);
-
+  if (!reduceMotion) {
+    const maxParticles = 48;
     let lastPointerTime = 0;
+    let lastHoverTime = 0;
+    let lastScrollTime = 0;
+    let lastTouchTime = 0;
+    let lastPoint = { x: window.innerWidth / 2, y: window.innerHeight * 0.52 };
+    let previousPointer = null;
+    let lastPointerSpeed = 0;
+
+    function randomBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function activeParticleCount() {
+      return document.querySelectorAll(".portfolio-interaction-particle").length;
+    }
+
+    function addParticle(x, y, options) {
+      const settings = options || {};
+      const isSpark = Boolean(settings.spark);
+      const size = isSpark ? randomBetween(2, 4) : randomBetween(4, 11);
+      const angle = settings.angle == null ? randomBetween(0, Math.PI * 2) : settings.angle;
+      const distance = settings.distance == null ? randomBetween(13, 43) : settings.distance;
+      const driftX = Math.cos(angle) * distance + randomBetween(-5, 5);
+      const driftY = Math.sin(angle) * distance - randomBetween(5, 20);
+      const duration = isSpark ? randomBetween(420, 690) : randomBetween(650, 1050);
+
+      if (activeParticleCount() >= maxParticles) {
+        const oldest = document.querySelector(".portfolio-interaction-particle");
+        if (oldest) oldest.remove();
+      }
+
+      const particle = document.createElement("span");
+      particle.className = "portfolio-interaction-particle" + (isSpark ? " is-spark" : "");
+      particle.setAttribute("aria-hidden", "true");
+      particle.style.left = (x - size / 2) + "px";
+      particle.style.top = (y - size / 2) + "px";
+      particle.style.width = size + "px";
+      particle.style.height = size + "px";
+      particle.style.setProperty("--particle-color", particlePalette[Math.floor(Math.random() * particlePalette.length)]);
+      particle.style.setProperty("--particle-dx", driftX.toFixed(1) + "px");
+      particle.style.setProperty("--particle-dy", driftY.toFixed(1) + "px");
+      particle.style.setProperty("--particle-duration", duration.toFixed(0) + "ms");
+      document.body.appendChild(particle);
+
+      particle.addEventListener("animationend", function () {
+        particle.remove();
+      }, { once: true });
+      window.setTimeout(function () {
+        if (particle.isConnected) particle.remove();
+      }, duration + 180);
+    }
+
+    function emitBubbleBurst(x, y, strength) {
+      if (document.hidden) return;
+      const amount = Math.max(2, Math.min(12, strength || 6));
+      const originX = Math.max(5, Math.min(window.innerWidth - 5, x));
+      const originY = Math.max(5, Math.min(window.innerHeight - 5, y));
+      const phase = randomBetween(0, Math.PI * 2);
+
+      for (let index = 0; index < amount; index += 1) {
+        const angle = phase + (Math.PI * 2 * index / amount) + randomBetween(-0.35, 0.35);
+        addParticle(originX + randomBetween(-5, 5), originY + randomBetween(-5, 5), {
+          angle: angle,
+          distance: randomBetween(12, strength > 7 ? 48 : 34)
+        });
+      }
+
+      if (amount >= 6) {
+        for (let index = 0; index < Math.ceil(amount / 3); index += 1) {
+          addParticle(originX + randomBetween(-12, 12), originY + randomBetween(-12, 12), {
+            spark: true,
+            angle: randomBetween(0, Math.PI * 2),
+            distance: randomBetween(18, 52)
+          });
+        }
+      }
+    }
+
+    // Ambient bubbles drift slowly in the background, while interaction bursts
+    // are emitted only where the visitor moves, taps, hovers or scrolls.
+    if (bubbleLayer) {
+      function addAmbientBubble() {
+        const limit = window.matchMedia("(max-width: 767px)").matches ? 6 : 10;
+        if (document.hidden || bubbleLayer.querySelectorAll(".portfolio-bubble").length >= limit) return;
+
+        const bubble = document.createElement("span");
+        const size = randomBetween(5, 17);
+        const duration = randomBetween(15, 23);
+        bubble.className = "portfolio-bubble";
+        bubble.style.width = size + "px";
+        bubble.style.height = size + "px";
+        bubble.style.left = randomBetween(3, 97) + "%";
+        bubble.style.setProperty("--bubble-duration", duration + "s");
+        bubble.style.setProperty("--bubble-drift", randomBetween(-36, 36) + "px");
+        bubbleLayer.appendChild(bubble);
+        window.setTimeout(function () {
+          if (bubble.isConnected) bubble.remove();
+        }, duration * 1000 + 500);
+      }
+
+      for (let index = 0; index < 4; index += 1) {
+        window.setTimeout(addAmbientBubble, index * 560);
+      }
+      window.setInterval(addAmbientBubble, 3300);
+    }
+
+    // Desktop mouse and pen: a soft particle trail follows movement and forms
+    // a brighter cluster when the pointer moves quickly or shakes direction.
     document.addEventListener("pointermove", function (event) {
       if (event.pointerType === "touch") return;
       const now = Date.now();
-      if (now - lastPointerTime < 115) return;
+      const point = { x: event.clientX, y: event.clientY };
+      let speed = 0;
+
+      if (previousPointer) {
+        const elapsed = Math.max(1, now - previousPointer.time);
+        const dx = point.x - previousPointer.x;
+        const dy = point.y - previousPointer.y;
+        speed = Math.sqrt(dx * dx + dy * dy) / elapsed;
+        if (previousPointer.dx != null && (dx * previousPointer.dx + dy * previousPointer.dy) < -28) {
+          speed = Math.max(speed, 1.25);
+        }
+        point.dx = dx;
+        point.dy = dy;
+      }
+
+      previousPointer = { x: point.x, y: point.y, dx: point.dx, dy: point.dy, time: now };
+      lastPointerSpeed = speed;
+      lastPoint = point;
+
+      if (now - lastPointerTime < 75) return;
       lastPointerTime = now;
-      addCursorBubble(event.clientX, event.clientY);
+      emitBubbleBurst(point.x, point.y, speed > 1.05 ? 8 : 4);
     }, { passive: true });
 
-    let lastHoverTime = 0;
+    // A short burst on hover gives buttons, cards and navigation links a
+    // visible response without changing their layout or click behaviour.
     document.addEventListener("pointerover", function (event) {
       if (event.pointerType === "touch") return;
       const target = event.target;
       if (!target || !target.closest || !target.closest("a, button, .portfolio-project-card, .skill-card, .services-1")) return;
       const now = Date.now();
-      if (now - lastHoverTime < 240) return;
+      if (now - lastHoverTime < 420) return;
       lastHoverTime = now;
-      addCursorBubble(event.clientX, event.clientY, 9);
-      addCursorBubble(event.clientX + 12, event.clientY - 5, 6);
+      emitBubbleBurst(event.clientX, event.clientY, 7);
     }, { passive: true });
 
-    let lastScrollTime = 0;
-    document.addEventListener("scroll", function () {
+    document.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "touch") return;
+      lastPoint = { x: event.clientX, y: event.clientY };
+      emitBubbleBurst(event.clientX, event.clientY, 9);
+    }, { passive: true });
+
+    // Touch interactions are separate from mouse pointer events. This makes
+    // the same bubble trail work with a finger on Android and iPhone.
+    document.addEventListener("touchstart", function (event) {
+      if (!event.touches || !event.touches.length) return;
+      const touch = event.touches[0];
+      lastPoint = { x: touch.clientX, y: touch.clientY };
+      lastTouchTime = Date.now();
+      emitBubbleBurst(touch.clientX, touch.clientY, 8);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (event) {
+      if (!event.touches || !event.touches.length) return;
       const now = Date.now();
-      if (now - lastScrollTime < 190) return;
+      if (now - lastTouchTime < 90) return;
+      lastTouchTime = now;
+      const touch = event.touches[0];
+      lastPoint = { x: touch.clientX, y: touch.clientY };
+      emitBubbleBurst(touch.clientX, touch.clientY, 5);
+    }, { passive: true });
+
+    // Scrolling also releases a small cluster near the current interaction
+    // point. Throttling avoids excessive DOM work on long pages.
+    window.addEventListener("scroll", function () {
+      const now = Date.now();
+      if (now - lastScrollTime < 165) return;
       lastScrollTime = now;
-      const x = 24 + Math.random() * Math.max(80, window.innerWidth - 48);
-      const y = Math.max(36, window.innerHeight - 42 - Math.random() * 115);
-      addCursorBubble(x, y, 7 + Math.random() * 8);
+      const x = lastPoint && lastPoint.x ? lastPoint.x : window.innerWidth * 0.5;
+      const y = lastPoint && lastPoint.y ? lastPoint.y : window.innerHeight * 0.52;
+      emitBubbleBurst(x, y, 4);
+    }, { passive: true });
+
+    // Clean up pointer history after the user stops moving the mouse.
+    window.addEventListener("pointerout", function (event) {
+      if (event.relatedTarget === null && event.pointerType !== "touch") {
+        previousPointer = null;
+        lastPointerSpeed = 0;
+      }
     }, { passive: true });
   }
 
