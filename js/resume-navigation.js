@@ -18,7 +18,9 @@
     }).filter(Boolean);
 
     const desktop = window.matchMedia("(min-width: 992px)");
-    const fixedTop = 118;
+    const viewportCenterTop = function (height) {
+      return Math.max(20, Math.round((window.innerHeight - height) / 2));
+    };
     const placeholder = document.createElement("div");
     placeholder.className = "resume-nav-placeholder";
     placeholder.setAttribute("aria-hidden", "true");
@@ -30,7 +32,8 @@
     function setActiveLink() {
       if (!pages.length) return;
 
-      const marker = window.scrollY + fixedTop + 86;
+      const activeLine = viewportCenterTop(nav.getBoundingClientRect().height || 280) + 86;
+      const marker = window.scrollY + activeLine;
       let active = 0;
 
       pages.forEach(function (page, index) {
@@ -85,8 +88,11 @@
 
       const sectionRect = resume.getBoundingClientRect();
       const navColumnRect = navColumn.getBoundingClientRect();
+      const inlineHeight = Math.ceil(nav.getBoundingClientRect().height || 280);
+      const fixedTop = viewportCenterTop(inlineHeight);
 
-      // Before Resume reaches the fixed line, keep the original in-column box.
+      // Before Resume reaches the vertical centre line, keep the original
+      // left-column position. Once it reaches the line, keep it fixed there.
       if (sectionRect.top > fixedTop) {
         restoreToColumn();
         setActiveLink();
@@ -98,6 +104,7 @@
       // Measure after applying portal styles so the boundary calculation uses
       // the final card height, not the smaller inline-navigation height.
       const navHeight = Math.ceil(nav.getBoundingClientRect().height || 280);
+      const centeredTop = viewportCenterTop(navHeight);
 
       const left = Math.round(navColumnRect.left);
       const width = Math.round(navColumnRect.width);
@@ -109,7 +116,7 @@
       nav.style.zIndex = "1040";
 
       // Let the box track the bottom edge of Resume, so it never overlaps Services.
-      const endTop = Math.min(fixedTop, Math.floor(sectionRect.bottom - navHeight - 10));
+      const endTop = Math.min(centeredTop, Math.floor(sectionRect.bottom - navHeight - 10));
       if (sectionRect.bottom <= -10 || endTop <= -navHeight) {
         nav.classList.add("resume-nav-hidden");
         nav.style.top = (-navHeight - 20) + "px";
