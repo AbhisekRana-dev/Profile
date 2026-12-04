@@ -2433,3 +2433,257 @@ footer.ftco-footer > .container > .row {
     max-width: 620px !important;
   }
 }
+
+
+/* ===================================================================
+   FREELANCE BANNER + FOOTER — narrower white panels with equal gutters
+   =================================================================== */
+html[data-theme-resolved="light"] body .portfolio-hireme {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 80px), 1440px) !important;
+  max-width: 1440px !important;
+  min-height: 0 !important;
+  margin: 36px auto 44px !important;
+  padding: 52px 34px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(92,130,204,.16) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg,#ffffff 0%,#f8faff 58%,#fcf8ff 100%) !important;
+  box-shadow: 0 18px 48px rgba(48,75,132,.10) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme::before,
+html[data-theme-resolved="light"] body .portfolio-hireme .overlay {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .container {
+  width: 100% !important;
+  max-width: 1120px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-content {
+  max-width: 940px !important;
+  margin: 0 auto !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-eyebrow {
+  color: #4f55bb !important;
+  border-color: rgba(111,99,229,.22) !important;
+  background: linear-gradient(100deg,#f0edff,#e8f6ff) !important;
+  box-shadow: none !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-eyebrow i {
+  color: #8953e9 !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 {
+  color: #14294f !important;
+  text-shadow: none !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 .hireme-available {
+  color: #20a989 !important;
+  background: linear-gradient(100deg,#16a77f,#299bd3) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 .hireme-gradient {
+  color: #6745d9 !important;
+  background: linear-gradient(100deg,#6849df,#3688e8) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-copy {
+  color: #65738a !important;
+  text-shadow: none !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-cta {
+  border: 0 !important;
+  background: linear-gradient(105deg,#6553df,#3889e8) !important;
+  box-shadow: 0 10px 24px rgba(75,99,211,.22) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-cta:hover {
+  box-shadow: 0 14px 30px rgba(75,99,211,.28) !important;
+}
+
+/* White footer panel, aligned to the same centered page rhythm. */
+html[data-theme-resolved="light"] body footer.ftco-footer {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 80px), 1440px) !important;
+  max-width: 1440px !important;
+  margin: 0 auto 30px !important;
+  padding: 52px 34px 24px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(92,130,204,.17) !important;
+  border-radius: 28px !important;
+  color: #53627b !important;
+  background: linear-gradient(135deg,#ffffff 0%,#f8fbff 58%,#fcf9ff 100%) !important;
+  box-shadow: 0 18px 48px rgba(48,75,132,.09) !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer::before {
+  height: 3px !important;
+  background: linear-gradient(90deg,#20c6e8,#6259ed,#c34be9,#419ff1) !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer > .container {
+  width: 100% !important;
+  max-width: 1160px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .row.mb-5 {
+  grid-template-columns: 1.15fr .72fr .95fr 1.15fr !important;
+  gap: 30px !important;
+  margin-bottom: 34px !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-heading-2 {
+  color: #172d55 !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer p,
+html[data-theme-resolved="light"] body footer.ftco-footer .text,
+html[data-theme-resolved="light"] body footer.ftco-footer .block-23 li,
+html[data-theme-resolved="light"] body footer.ftco-footer .block-23 li .text {
+  color: #66748a !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-widget a {
+  color: #596b87 !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-widget a:hover {
+  color: #4c63dc !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-widget a .icon-long-arrow-right,
+html[data-theme-resolved="light"] body footer.ftco-footer .block-23 li .icon {
+  color: #397fdf !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-social a {
+  border-color: rgba(82,117,207,.25) !important;
+  background: linear-gradient(135deg,#eef3ff,#f5efff) !important;
+  color: #4f62c9 !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .ftco-footer-social a:hover {
+  background: linear-gradient(135deg,#6256e7,#348fe8) !important;
+  color: #fff !important;
+}
+html[data-theme-resolved="light"] body footer.ftco-footer .portfolio-copyright {
+  border-top-color: rgba(92,119,171,.18) !important;
+  color: #8a96a9 !important;
+}
+
+/* ===================================================================
+   CONTACT INFO — four distinct pastel cards with coordinated icons
+   =================================================================== */
+html[data-theme-resolved="light"] body #contact-section .contact-info {
+  align-items: stretch;
+  row-gap: 18px;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"] {
+  min-width: 0;
+  padding: 10px !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box {
+  --contact-accent: #4778e8;
+  --contact-tint: #edf3ff;
+  position: relative;
+  width: 100%;
+  min-height: 248px;
+  padding: 28px 20px 24px !important;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--contact-accent) 18%, white) !important;
+  border-top: 4px solid var(--contact-accent) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg,#ffffff 0%,var(--contact-tint) 100%) !important;
+  box-shadow: 0 12px 30px rgba(47,73,123,.08) !important;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"]:nth-child(1) .box {
+  --contact-accent: #3978e8;
+  --contact-tint: #edf4ff;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"]:nth-child(2) .box {
+  --contact-accent: #13a98d;
+  --contact-tint: #e9faf5;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"]:nth-child(3) .box {
+  --contact-accent: #8c55dc;
+  --contact-tint: #f4edff;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"]:nth-child(4) .box {
+  --contact-accent: #e59a32;
+  --contact-tint: #fff5e8;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 19px 38px rgba(47,73,123,.13) !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box .icon {
+  width: 66px !important;
+  height: 66px !important;
+  margin: 0 auto 18px !important;
+  border-radius: 19px !important;
+  background: color-mix(in srgb, var(--contact-accent) 12%, white) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--contact-accent) 14%, white);
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box .icon span {
+  color: var(--contact-accent) !important;
+  font-size: 27px !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box h3 {
+  margin: 0 0 15px !important;
+  color: #1b3157 !important;
+  font-size: 17px !important;
+  font-weight: 750 !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p,
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p a {
+  color: #65748b !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+  overflow-wrap: anywhere;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p a {
+  text-decoration: none !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p a:hover {
+  color: var(--contact-accent) !important;
+}
+
+@media (max-width: 991px) {
+  html[data-theme-resolved="light"] body .portfolio-hireme,
+  html[data-theme-resolved="light"] body footer.ftco-footer {
+    width: calc(100% - 48px) !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  html[data-theme-resolved="light"] body footer.ftco-footer .row.mb-5 {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 28px !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body .portfolio-hireme,
+  html[data-theme-resolved="light"] body footer.ftco-footer {
+    width: calc(100% - 28px) !important;
+    margin-top: 22px !important;
+    margin-bottom: 24px !important;
+    padding: 38px 18px !important;
+    border-radius: 22px !important;
+  }
+  html[data-theme-resolved="light"] body .portfolio-hireme h2 {
+    font-size: clamp(28px,7.5vw,38px) !important;
+  }
+  html[data-theme-resolved="light"] body footer.ftco-footer .row.mb-5 {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-info > [class*="col-"] {
+    padding: 8px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-info .box {
+    min-height: 218px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-resolved="light"] body #contact-section .contact-info .box {
+    transition: none !important;
+  }
+}
