@@ -334,3 +334,29 @@ h1, h2, h3, h4, h5, h6, p, li, a, span {
   #projects-section .portfolio-project-card, #projects-section .portfolio-project-image img,
   #projects-section .project-image-action { transition:none !important; }
 }
+
+
+/* Keep floating bubbles light, subtle and behind page content. */
+#bubble-background {
+  position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+}
+#bubble-background .portfolio-bubble {
+  position:absolute; left:var(--bubble-left); bottom:-24px; width:var(--bubble-size);
+  height:var(--bubble-size); border-radius:50%;
+  border:1px solid rgba(79,145,236,.20);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.42),rgba(112,177,245,.06) 62%,transparent 72%);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.08),0 0 16px rgba(79,145,236,.08);
+  animation:portfolioBubbleRise 17s linear infinite;
+  animation-delay:var(--bubble-delay);
+}
+@keyframes portfolioBubbleRise {
+  0% { transform:translate3d(0,0,0) scale(.7); opacity:0; }
+  12% { opacity:.55; }
+  75% { opacity:.32; }
+  100% { transform:translate3d(28px,-110vh,0) scale(1.15); opacity:0; }
+}
+body > *:not(#bubble-background) { position:relative; }
+#portfolio-back-top { z-index:1100; }
+@media(prefers-reduced-motion:reduce) {
+  #bubble-background .portfolio-bubble { animation:none !important; display:none; }
+}
