@@ -3960,3 +3960,48 @@ html[data-theme-resolved="light"] body footer.ftco-footer::before {
 }
 
 /* Keep the mobile/tablet layout, touch targets and full-width footer intact. */
+
+
+/* HOME HERO IMAGE RESTORE — keep the laptop illustration visible on desktop. */
+#home-section.portfolio-home-hero .portfolio-hero-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+  align-items: center !important;
+  gap: clamp(22px, 2.5vw, 40px) !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-art {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-art img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 620px !important;
+  height: auto !important;
+  max-height: min(68vh, 620px) !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 767px) {
+  #home-section.portfolio-home-hero .portfolio-hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 16px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-art {
+    display: flex !important;
+    margin-top: 12px !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-art img {
+    width: min(100%, 560px) !important;
+    max-height: none !important;
+  }
+}
