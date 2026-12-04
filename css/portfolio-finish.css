@@ -3437,3 +3437,66 @@ html[data-theme-resolved="light"] body #contact-section .contact-message-photo {
     max-width: 620px !important;
   }
 }
+
+
+/* ===== Full-bleed black footer: edge-to-edge background, centered content ===== */
+html body footer.ftco-footer,
+html[data-theme-resolved="light"] body footer.ftco-footer {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 52px 0 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body footer.ftco-footer > .container,
+html[data-theme-resolved="light"] body footer.ftco-footer > .container {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 64px), 1360px) !important;
+  max-width: 1360px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html body footer.ftco-footer::before,
+html[data-theme-resolved="light"] body footer.ftco-footer::before {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  html body footer.ftco-footer,
+  html[data-theme-resolved="light"] body footer.ftco-footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 44px 0 22px !important;
+  }
+  html body footer.ftco-footer > .container,
+  html[data-theme-resolved="light"] body footer.ftco-footer > .container {
+    width: calc(100% - 48px) !important;
+    max-width: 900px !important;
+  }
+}
+@media (max-width: 767px) {
+  html body footer.ftco-footer,
+  html[data-theme-resolved="light"] body footer.ftco-footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 38px 0 20px !important;
+    border-radius: 0 !important;
+  }
+  html body footer.ftco-footer > .container,
+  html[data-theme-resolved="light"] body footer.ftco-footer > .container {
+    width: calc(100% - 32px) !important;
+    max-width: 620px !important;
+  }
+}
