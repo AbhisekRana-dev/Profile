@@ -1,0 +1,77 @@
+/* Illustrated portfolio service cards — separate cards for all five services. */
+#services-section.services-showcase-section {
+  background: #f5f7ff;
+}
+#services-section .services-showcase {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 26px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto 35px;
+}
+#services-section .service-visual-card {
+  grid-column: span 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(84, 106, 173, .13);
+  border-radius: 23px;
+  box-shadow: 0 14px 34px rgba(52, 70, 130, .12);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+#services-section .service-visual-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+#services-section .service-visual-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+#services-section .service-visual-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  #services-section .service-visual-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 21px 42px rgba(71, 68, 165, .2);
+  }
+}
+@media (max-width: 991.98px) {
+  #services-section .services-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  #services-section .service-visual-card,
+  #services-section .service-visual-card:nth-child(4),
+  #services-section .service-visual-card:nth-child(5) {
+    grid-column: auto;
+  }
+  #services-section .service-visual-card:nth-child(5) {
+    grid-column: 1 / -1;
+    width: min(100%, 430px);
+    justify-self: center;
+  }
+}
+@media (max-width: 575.98px) {
+  #services-section .services-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 0 2px;
+  }
+  #services-section .service-visual-card,
+  #services-section .service-visual-card:nth-child(4),
+  #services-section .service-visual-card:nth-child(5) {
+    grid-column: 1;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services-section .service-visual-card { transition: none; }
+}
