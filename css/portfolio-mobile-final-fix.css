@@ -333,3 +333,67 @@
     gap: 8px !important;
   }
 }
+
+
+/* CONTACT SECTION — force the portrait and form into separate full-width
+   stacked panels on phones and narrow tablets (Bootstrap md starts at 768px). */
+@media (max-width: 991.98px) {
+  #contact-section .contact-message-layout.row {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    gap: 22px !important;
+  }
+
+  #contact-section .contact-message-layout > .contact-message-photo-column,
+  #contact-section .contact-message-layout > .contact-message-form-column {
+    display: block !important;
+    position: relative !important;
+    float: none !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Panel one: portrait on its own row, like reference image 2. */
+  #contact-section .contact-message-layout > .contact-message-photo-column {
+    order: 1 !important;
+  }
+  #contact-section .contact-message-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    aspect-ratio: 0.84 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-color: #f4f6fb !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+
+  /* Panel two: form on a separate row, like reference image 3. */
+  #contact-section .contact-message-layout > .contact-message-form-column {
+    order: 2 !important;
+  }
+  #contact-section .contact-message-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
