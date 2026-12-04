@@ -93,23 +93,73 @@
 
   const form = document.getElementById("portfolio-contact-form");
   if (form) {
-    form.addEventListener("submit", function (event) {
+    const status = document.getElementById("contact-form-status");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const accessKeyInput = form.querySelector('input[name="access_key"]');
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
 
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const email = String(data.get("email") || "").trim();
-      const subject = String(data.get("subject") || "Portfolio enquiry").trim();
-      const message = String(data.get("message") || "").trim();
-      const body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-      const status = document.getElementById("contact-form-status");
-
-      if (status) {
-        status.textContent = "Opening your email app with the message filled in. Please press Send there to deliver it.";
+      const accessKey = String(accessKeyInput && accessKeyInput.value || "").trim();
+      if (!accessKey || accessKey === "ADD_WEB3FORMS_ACCESS_KEY") {
+        if (status) {
+          status.textContent = "Email delivery is not connected yet. The site owner must add the Web3Forms access key for rabhisek2030@gmail.com.";
+          status.classList.add("is-error");
+        }
+        return;
       }
-      window.location.href = "mailto:rabhisek2030@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+      const originalButton = submitButton ? submitButton.innerHTML : "";
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i>Sending...';
+      }
+      if (status) {
+        status.textContent = "Sending your message...";
+        status.classList.remove("is-error", "is-success");
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        let result;
+        try {
+          result = await response.json();
+        } catch (parseError) {
+          throw new Error("The email service returned an unreadable response. Please try again.");
+        }
+
+        if (!response.ok || !result || result.success !== true) {
+          const message = result && (result.message || (result.body && result.body.message));
+          throw new Error(message || "Your message could not be sent. Please try again later.");
+        }
+
+        form.reset();
+        if (status) {
+          status.textContent = "Message sent successfully! Thank you for contacting me. I will get back to you soon.";
+          status.classList.remove("is-error");
+          status.classList.add("is-success");
+        }
+      } catch (error) {
+        if (status) {
+          status.textContent = error && error.message
+            ? error.message
+            : "Unable to send your message right now. Please email rabhisek2030@gmail.com directly.";
+          status.classList.remove("is-success");
+          status.classList.add("is-error");
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute("aria-busy");
+          submitButton.innerHTML = originalButton;
+        }
+      }
     });
   }
 })();
