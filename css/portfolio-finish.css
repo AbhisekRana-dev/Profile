@@ -1076,3 +1076,77 @@ html { scroll-padding-top: 118px !important; }
 @media (prefers-reduced-motion: reduce) {
   #ftco-navbar, #ftco-navbar * { transition: none !important; }
 }
+
+
+/* ===== Layout spacing for the permanently fixed floating navbar ===== */
+html {
+  scroll-padding-top: 132px !important;
+}
+section[id] {
+  scroll-margin-top: 132px;
+}
+
+/* Keep the hero headline entirely below the floating navbar on first load. */
+#home-section .slider-text {
+  box-sizing: border-box !important;
+  padding-top: 140px !important;
+}
+#home-section .slider-text > [class*="col-"] {
+  padding-top: 0 !important;
+}
+#home-section .hero-heading {
+  margin-top: 0 !important;
+}
+#home-section .hero-heading .subheading {
+  margin-bottom: 12px !important;
+}
+#home-section .fire-name {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Give anchor landing areas breathing room below the always-visible header. */
+#about-section,
+#resume-section,
+#services-section,
+#projects-section,
+#blog-section,
+#contact-section {
+  scroll-margin-top: 132px !important;
+}
+#contact-section > .container > .row:first-child {
+  padding-top: 18px;
+}
+
+/* One active pill; hover remains a subtle preview rather than looking selected. */
+#ftco-navbar .navbar-nav > .nav-item > .nav-link:hover,
+#ftco-navbar .navbar-nav > .nav-item > .nav-link:focus {
+  color: #603bd8 !important;
+  background: rgba(112,91,238,.10) !important;
+  box-shadow: inset 0 0 0 1px rgba(112,91,238,.10) !important;
+  transform: translateY(-1px);
+}
+#ftco-navbar .navbar-nav > .nav-item > .nav-link.active,
+#ftco-navbar .navbar-nav > .nav-item.active > .nav-link,
+#ftco-navbar .navbar-nav > .nav-item > .nav-link[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(105deg, #a51cf0 0%, #6554ed 52%, #168fe9 100%) !important;
+  box-shadow: 0 5px 15px rgba(100,74,235,.27), 0 0 0 1px rgba(255,255,255,.28) inset !important;
+}
+@media (max-width: 991.98px) {
+  #home-section .slider-text {
+    padding-top: 116px !important;
+  }
+  html { scroll-padding-top: 112px !important; }
+  section[id] { scroll-margin-top: 112px !important; }
+}
+@media (max-width: 575px) {
+  #home-section .slider-text {
+    padding-top: 100px !important;
+  }
+  #home-section .fire-name {
+    font-size: clamp(2.7rem, 11vw, 4.4rem) !important;
+  }
+  html { scroll-padding-top: 104px !important; }
+  section[id] { scroll-margin-top: 104px !important; }
+}
