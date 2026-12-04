@@ -222,3 +222,46 @@ footer p, .ftco-footer p { color: #91a0bd; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .motion-reveal { opacity: 1; transform: none; }
 }
+
+
+/* Content clarity fixes: remove oversized duplicate watermark words from every section. */
+.heading-section h1.big,
+.heading-section .big {
+  display: none !important;
+}
+
+/* Prevent text collisions and horizontal overflow across the portfolio. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+section, .container, .container-fluid, .row, [class*="col-"] { min-width: 0; }
+h1, h2, h3, h4, h5, h6, p, li, a, span {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.heading-section h2,
+.page .heading,
+.skills-heading .heading {
+  line-height: 1.16;
+  overflow-wrap: normal;
+}
+.heading-section p { max-width: 760px; margin-left: auto; margin-right: auto; }
+#contact-section .heading-section { padding-left: 12px; padding-right: 12px; }
+#contact-section .heading-section h2 { margin-bottom: 18px !important; }
+#contact-section .heading-section p { line-height: 1.75; }
+.resume-wrap { align-items: flex-start; }
+.resume-wrap .text { min-width: 0; flex: 1 1 auto; }
+.resume-wrap .text h2 { line-height: 1.3; overflow-wrap: anywhere; }
+.resume-wrap .position { display: block; line-height: 1.55; }
+@media (max-width: 767px) {
+  .heading-section h2, .skills-heading .heading { font-size: clamp(30px, 8vw, 38px) !important; }
+  .ftco-section { padding-left: 0; padding-right: 0; }
+  .resume-wrap { gap: 10px; }
+  .resume-wrap .icon { flex: 0 0 38px; }
+  .resume-wrap .text { padding-left: 0.35rem !important; }
+  .resume-wrap .text h2 { font-size: 19px; }
+  .resume-wrap .date { display: block; margin-bottom: 6px; }
+  #contact-section .heading-section p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fire-name { animation: none !important; }
+}
