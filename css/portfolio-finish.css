@@ -2738,3 +2738,57 @@ html body footer.ftco-footer .portfolio-copyright {
   border-top-color: rgba(155,181,218,.18) !important;
   color: #91a3bd !important;
 }
+
+
+/* ===== Freelance availability panel: deep midnight navy / indigo finish ===== */
+html[data-theme-resolved="light"] body .portfolio-hireme {
+  color: #eef4ff !important;
+  border: 1px solid rgba(127,153,255,.32) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(67,111,225,.28), transparent 42%),
+    radial-gradient(ellipse at 92% 100%, rgba(137,65,220,.24), transparent 40%),
+    linear-gradient(125deg,#0b1530 0%,#14264f 52%,#211849 100%) !important;
+  box-shadow:
+    0 22px 56px rgba(13,25,61,.22),
+    inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-eyebrow {
+  color: #dceaff !important;
+  border: 1px solid rgba(135,167,255,.42) !important;
+  background: linear-gradient(110deg,rgba(78,102,190,.28),rgba(92,76,165,.24)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-eyebrow i {
+  color: #8edcff !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 {
+  color: #f7f9ff !important;
+  text-shadow: 0 4px 22px rgba(0,0,0,.16) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 .hireme-available {
+  color: #56e0bd !important;
+  background: linear-gradient(100deg,#54e0b5 0%,#55d5df 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme h2 .hireme-gradient {
+  color: #a78bfa !important;
+  background: linear-gradient(100deg,#b18cff 0%,#6ca9ff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-copy {
+  color: #c4d0e5 !important;
+  text-shadow: none !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-cta {
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  background: linear-gradient(105deg,#7253ee 0%,#397fe9 100%) !important;
+  box-shadow: 0 12px 28px rgba(69,92,216,.34), inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+html[data-theme-resolved="light"] body .portfolio-hireme .portfolio-hireme-cta:hover {
+  box-shadow: 0 16px 34px rgba(69,92,216,.44), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
