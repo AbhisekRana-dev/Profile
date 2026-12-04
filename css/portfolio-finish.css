@@ -1740,3 +1740,199 @@ html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
     animation: none !important;
   }
 }
+
+
+/* ===================================================================
+   HOME HERO — centered composition matching supplied second screenshot
+   =================================================================== */
+html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 142px 24px 82px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  isolation: isolate;
+}
+#home-section.portfolio-home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #eef0ff 0%, #eef0ff 50%, #ffffff 50%, #ffffff 100%);
+}
+#home-section.portfolio-home-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 1px);
+  top: 69%;
+  width: 110px;
+  height: 150px;
+  pointer-events: none;
+  background: #fff;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+  opacity: .98;
+}
+#home-section.portfolio-home-hero .portfolio-home-wave,
+#home-section.portfolio-home-hero .portfolio-wave-left,
+#home-section.portfolio-home-hero .portfolio-wave-right {
+  display: none !important;
+}
+#home-section.portfolio-home-hero .portfolio-home-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+#home-section.portfolio-home-hero .portfolio-hero-grid {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+#home-section.portfolio-home-hero .portfolio-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center;
+  width: 100%;
+  max-width: 920px;
+  min-width: 0;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+  animation: portfolioHeroEnter .8s cubic-bezier(.2,.7,.2,1) both;
+}
+#home-section.portfolio-home-hero .portfolio-hero-welcome,
+#home-section.portfolio-home-hero .portfolio-hero-art {
+  display: none !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-kicker {
+  margin: 0 0 23px !important;
+  color: #416ee7 !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(13px,1.15vw,18px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .30em !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 25px !important;
+  color: #080b12 !important;
+  background: none !important;
+  -webkit-text-fill-color: #080b12 !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(46px,5.3vw,76px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.13 !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name span {
+  color: #080b12 !important;
+  background: none !important;
+  -webkit-text-fill-color: #080b12 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-name span::after {
+  display: none !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 auto 17px !important;
+  color: #080b12 !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(22px,2.35vw,36px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role-prefix {
+  color: #080b12 !important;
+  -webkit-text-fill-color: #080b12 !important;
+  font-weight: 700 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role-bar {
+  display: none !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-role .txt-rotate {
+  display: inline-block;
+  color: #3868e8 !important;
+  background: none !important;
+  -webkit-text-fill-color: #3868e8 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  font-weight: 800 !important;
+}
+#home-section.portfolio-home-hero .portfolio-hero-description {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto !important;
+  color: #7b8496 !important;
+  font-family: "Poppins",Arial,sans-serif !important;
+  font-size: clamp(14px,1.12vw,17px) !important;
+  font-weight: 400 !important;
+  line-height: 1.85 !important;
+  text-align: center !important;
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
+    min-height: calc(100svh - 65px) !important;
+    padding: 128px 18px 64px !important;
+  }
+  #home-section.portfolio-home-hero::before {
+    background: linear-gradient(180deg, #eef0ff 0%, #eef0ff 49%, #ffffff 49%, #ffffff 100%);
+  }
+  #home-section.portfolio-home-hero::after {
+    display: none;
+  }
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    padding: 0 8px;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-kicker {
+    margin-bottom: 17px !important;
+    font-size: 12px !important;
+    letter-spacing: .24em !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    margin-bottom: 20px !important;
+    font-size: clamp(39px,10vw,58px) !important;
+    letter-spacing: -.055em !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-role {
+    gap: 7px;
+    margin-bottom: 13px !important;
+    font-size: clamp(18px,5vw,25px) !important;
+  }
+  #home-section.portfolio-home-hero .portfolio-hero-description {
+    max-width: 540px;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home-section.portfolio-home-hero .portfolio-hero-copy { animation: none !important; }
+}
