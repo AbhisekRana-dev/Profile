@@ -4099,3 +4099,176 @@ html[data-theme-resolved="light"] body footer.ftco-footer::before {
     min-height: 660px !important;
   }
 }
+
+
+/* =====================================================================
+   HOME PAGE — framed desktop hero matching the supplied second reference.
+   The outer card and floating navbar share the same centered width.
+   The illustration is an existing vector asset to avoid broken raster
+   caching. All non-home sections and the mobile layout remain intact.
+   ===================================================================== */
+@media (min-width: 992px) {
+  html, body {
+    background-color: #f4f2ff !important;
+  }
+
+  #portfolio-navbar-top-white-space {
+    background: #f4f2ff !important;
+  }
+
+  #ftco-navbar,
+  #ftco-navbar.ftco-navbar-light,
+  #ftco-navbar.ftco-navbar-light.scrolled,
+  #ftco-navbar.ftco-navbar-light.scrolled.sleep,
+  #ftco-navbar.ftco-navbar-light.scrolled.awake,
+  #ftco-navbar.ftco-navbar-light.awake {
+    position: fixed !important;
+    top: 16px !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(90vw, 1600px) !important;
+    max-width: 1600px !important;
+    min-height: 74px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 18px !important;
+    transform: translateX(-50%) !important;
+    border-radius: 25px !important;
+    z-index: 1200 !important;
+    background:
+      linear-gradient(rgba(255,255,255,.96), rgba(250,250,255,.94)) padding-box,
+      linear-gradient(105deg, #bca5ff 0%, #8c58f4 48%, #59a9ff 100%) border-box !important;
+    border: 1.5px solid transparent !important;
+    box-shadow:
+      0 10px 26px rgba(80,66,170,.13),
+      0 0 0 1px rgba(255,255,255,.75) inset !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+  }
+
+  #ftco-navbar > .container {
+    width: 100% !important;
+    max-width: 1420px !important;
+    min-height: 72px !important;
+    padding: 0 clamp(20px, 2.8vw, 46px) !important;
+    margin: 0 auto !important;
+  }
+
+  #ftco-navbar .navbar-brand::after {
+    border-radius: 12px !important;
+  }
+
+  html[data-theme-resolved="light"] body #home-section.portfolio-home-hero {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: min(90vw, 1600px) !important;
+    max-width: 1600px !important;
+    min-height: calc(100svh - 32px) !important;
+    height: auto !important;
+    margin: 16px auto 42px !important;
+    padding: 138px 0 58px !important;
+    overflow: hidden !important;
+    border: 1.5px solid rgba(153, 119, 245, .48) !important;
+    border-radius: 30px !important;
+    isolation: isolate !important;
+    background:
+      radial-gradient(ellipse 43% 60% at 76% 43%, rgba(207, 151, 255, .25), transparent 76%),
+      radial-gradient(ellipse 46% 56% at 9% 16%, rgba(191, 218, 255, .42), transparent 80%),
+      linear-gradient(130deg, #f1f7ff 0%, #faf4ff 53%, #eef3ff 100%) !important;
+    box-shadow:
+      0 20px 50px rgba(100, 81, 190, .12),
+      0 0 0 1px rgba(255,255,255,.72) inset !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-home-container {
+    width: 100% !important;
+    max-width: 1440px !important;
+    padding: 0 clamp(42px, 8.2vw, 138px) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+    align-items: center !important;
+    gap: clamp(24px, 3vw, 52px) !important;
+    width: 100% !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-copy {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    max-width: 560px !important;
+    text-align: left !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-welcome {
+    margin-bottom: 20px !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-kicker {
+    font-size: clamp(28px, 2.7vw, 42px) !important;
+    line-height: 1.18 !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-name {
+    font-size: clamp(52px, 4vw, 72px) !important;
+    line-height: 1.06 !important;
+    margin-bottom: 22px !important;
+    white-space: nowrap !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-role {
+    font-size: clamp(20px, 1.9vw, 32px) !important;
+    min-height: 42px !important;
+    margin: 4px 0 18px !important;
+    white-space: nowrap !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-description {
+    max-width: 560px !important;
+    font-size: clamp(14px, 1vw, 17px) !important;
+    line-height: 1.72 !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-art {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    animation: portfolioArtEnter 1s .08s cubic-bezier(.2,.7,.2,1) both !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-hero-art img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 700px !important;
+    height: auto !important;
+    max-height: min(66vh, 590px) !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    filter: drop-shadow(0 20px 32px rgba(91, 68, 181, .16)) !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-wave-left {
+    top: -90px !important;
+    left: -90px !important;
+  }
+
+  #home-section.portfolio-home-hero .portfolio-wave-right {
+    right: -120px !important;
+    bottom: -145px !important;
+  }
+}
+
+/* Keep the existing single-column phone/tablet experience unchanged. */
