@@ -303,3 +303,46 @@ html[data-theme-resolved="light"] .portfolio-cursor-bubble {
   .portfolio-cursor-bubble { display: none !important; animation: none !important; }
   .portfolio-theme-toggle { transition: none !important; }
 }
+
+
+/* Light theme finishing touches for every section */
+html[data-theme-resolved="light"] #section-counter .block-18 {
+  color: #20385e !important;
+  background: rgba(255,255,255,.96) !important;
+  border-color: rgba(54,86,145,.16) !important;
+  box-shadow: 0 14px 34px rgba(45,73,126,.09) !important;
+}
+html[data-theme-resolved="light"] #section-counter .text strong.number { color: #3476dc !important; }
+html[data-theme-resolved="light"] #section-counter .text span { color: #596d89 !important; }
+html[data-theme-resolved="light"] #blog-section .skill-showcase-card {
+  background: linear-gradient(145deg,#fff,#f5f8ff) !important;
+  border-color: rgba(83,116,180,.18) !important;
+}
+html[data-theme-resolved="light"] #blog-section .skill-showcase-card .heading {
+  color: #1b3156 !important;
+}
+html[data-theme-resolved="light"] #blog-section .skill-showcase-card p {
+  color: #596d89 !important;
+}
+html[data-theme-resolved="light"] #services-section .services-1 {
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid rgba(54,86,145,.16) !important;
+  box-shadow: 0 16px 38px rgba(45,73,126,.09) !important;
+}
+html[data-theme-resolved="light"] #services-section .services-1 h3 { color: #20385e !important; }
+html[data-theme-resolved="light"] #services-section .services-1 p { color: #596d89 !important; }
+html[data-theme-resolved="light"] .ftco-footer-widget a {
+  color: #49658d !important;
+}
+html[data-theme-resolved="light"] .ftco-footer-widget a:hover {
+  color: #215bb6 !important;
+}
+html[data-theme-resolved="light"] #contact-section .contact-info .box {
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid rgba(54,86,145,.16) !important;
+  box-shadow: 0 14px 34px rgba(45,73,126,.09) !important;
+}
+html[data-theme-resolved="light"] #contact-section .contact-info .box h3 { color: #20385e !important; }
+html[data-theme-resolved="light"] #contact-section .contact-info .box p,
+html[data-theme-resolved="light"] #contact-section .contact-info .box a { color: #596d89 !important; }
+html[data-theme-resolved="light"] .portfolio-copyright { color: #657894 !important; }
