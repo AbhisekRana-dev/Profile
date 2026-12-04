@@ -2895,3 +2895,202 @@ html[data-theme-resolved="light"] body footer.ftco-footer .portfolio-copyright {
   color: #929292 !important;
   border-top-color: #303030 !important;
 }
+
+
+/* =====================================================================
+   FEATURED PROJECTS, SKILLS & CONTACT — cohesive section framing
+   ===================================================================== */
+
+/* Featured Projects: an elegant surface behind the complete project grid. */
+html[data-theme-resolved="light"] body #projects-section > .container-fluid {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  padding: 34px 30px 28px !important;
+  border: 1px solid rgba(105,133,195,.20) !important;
+  border-radius: 30px !important;
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(112,164,255,.10), transparent 38%),
+    radial-gradient(ellipse at 100% 100%, rgba(179,125,255,.09), transparent 38%),
+    linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,250,255,.82)) !important;
+  box-shadow: 0 20px 52px rgba(54,82,139,.08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-card {
+  position: relative;
+  border: 1px solid rgba(103,132,190,.24) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(155deg,#ffffff 0%,#f9fbff 100%) !important;
+  box-shadow: 0 12px 32px rgba(45,72,126,.10) !important;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease !important;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-card::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg,#24c5df,#6472ee,#b15ce9,#4e9ff2);
+  opacity: .92;
+  pointer-events: none;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(83,119,207,.42) !important;
+  box-shadow: 0 22px 46px rgba(45,72,126,.16) !important;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-image {
+  overflow: hidden;
+  background: #eaf1ff;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-image img {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s ease;
+}
+html[data-theme-resolved="light"] body #projects-section .portfolio-project-card:hover .portfolio-project-image img {
+  transform: scale(1.035);
+}
+html[data-theme-resolved="light"] body #projects-section .project-tech-list span {
+  border: 1px solid rgba(105,142,211,.20) !important;
+  background: linear-gradient(135deg,#f0f5ff,#f7f1ff) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-theme-resolved="light"] body #projects-section .project-image-badge {
+  border: 1px solid rgba(255,255,255,.48);
+  box-shadow: 0 6px 18px rgba(9,20,48,.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Skills: frame the four category cards as one coherent toolkit section. */
+html[data-theme-resolved="light"] body #blog-section > .container {
+  box-sizing: border-box !important;
+  padding: 34px 30px 20px !important;
+  border: 1px solid rgba(105,133,195,.19) !important;
+  border-radius: 30px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(96,169,245,.09),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(174,124,246,.09),transparent 38%),
+    linear-gradient(145deg,rgba(255,255,255,.86),rgba(247,250,255,.86)) !important;
+  box-shadow: 0 18px 46px rgba(54,82,139,.07),inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card {
+  position: relative;
+  border: 1px solid rgba(105,132,190,.24) !important;
+  border-radius: 21px !important;
+  background: linear-gradient(155deg,#ffffff 0%,#fbfcff 100%) !important;
+  box-shadow: 0 12px 28px rgba(46,73,126,.09) !important;
+  transition: transform .28s ease,box-shadow .28s ease,border-color .28s ease !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg,#28c1df,#6585ed);
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(84,124,208,.42) !important;
+  box-shadow: 0 20px 38px rgba(46,73,126,.14) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-visual {
+  position: relative;
+  min-height: 176px;
+  border-bottom: 1px solid rgba(112,139,190,.12);
+}
+html[data-theme-resolved="light"] body #blog-section .skill-visual-java {
+  background: linear-gradient(135deg,#fff2ed,#f5f1ff) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-visual-frontend {
+  background: linear-gradient(135deg,#e9fbff,#edf1ff) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-visual-database {
+  background: linear-gradient(135deg,#eaf5ff,#eef0ff) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-visual-tools {
+  background: linear-gradient(135deg,#f0efff,#e9f7ff) !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card .text {
+  padding-top: 18px !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card .heading {
+  color: #172e55 !important;
+}
+html[data-theme-resolved="light"] body #blog-section .skill-showcase-card p {
+  color: #687991 !important;
+}
+
+/* Contact: one light glass frame around the four pastel information cards. */
+html[data-theme-resolved="light"] body #contact-section .contact-info {
+  position: relative;
+  padding: 16px 10px 4px !important;
+  border: 1px solid rgba(105,133,195,.19) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(87,164,243,.08),transparent 40%),
+    radial-gradient(ellipse at 100% 100%,rgba(185,125,239,.08),transparent 40%),
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(247,250,255,.86)) !important;
+  box-shadow: 0 15px 38px rgba(54,82,139,.07),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box {
+  position: relative;
+  border: 1px solid rgba(105,132,190,.24) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 11px 27px rgba(48,74,125,.09) !important;
+  transition: transform .26s ease,box-shadow .26s ease,border-color .26s ease !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px rgba(48,74,125,.14) !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box .icon {
+  border: 1px solid rgba(255,255,255,.78);
+  box-shadow: 0 8px 18px rgba(55,85,140,.08),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box h3 {
+  letter-spacing: -.02em;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p a {
+  text-decoration: none !important;
+}
+html[data-theme-resolved="light"] body #contact-section .contact-info .box p a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Keep the new frames spacious at tablet and mobile widths. */
+@media (max-width: 991px) {
+  html[data-theme-resolved="light"] body #projects-section > .container-fluid,
+  html[data-theme-resolved="light"] body #blog-section > .container {
+    padding: 28px 22px 22px !important;
+    border-radius: 24px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-info {
+    padding: 12px 8px 2px !important;
+    border-radius: 22px !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-theme-resolved="light"] body #projects-section > .container-fluid,
+  html[data-theme-resolved="light"] body #blog-section > .container {
+    padding: 22px 14px 18px !important;
+    border-radius: 20px !important;
+  }
+  html[data-theme-resolved="light"] body #contact-section .contact-info {
+    padding: 8px 4px 0 !important;
+    border-radius: 18px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-resolved="light"] body #projects-section .portfolio-project-card,
+  html[data-theme-resolved="light"] body #projects-section .portfolio-project-image img,
+  html[data-theme-resolved="light"] body #blog-section .skill-showcase-card,
+  html[data-theme-resolved="light"] body #contact-section .contact-info .box {
+    transition: none !important;
+  }
+}
