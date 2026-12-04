@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
 <title id="title">Full-stack Java developer illustration</title>
-<desc id="desc">A glowing laptop with code, surrounded by Java, Spring Boot, React and SQL technology tiles, neon orbit lines and a small green plant.</desc>
+<desc id="desc">A correctly oriented open laptop showing a detailed neon code editor and a glowing Demo badge, surrounded by Java, Spring Boot, React and SQL technology tiles, neon orbit lines and a small green plant.</desc>
 <defs>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#192b65"/><stop offset=".55" stop-color="#111d49"/><stop offset="1" stop-color="#09142f"/></linearGradient>
   <linearGradient id="laptop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#cbd9ff"/><stop offset=".72" stop-color="#eff4ff"/><stop offset="1" stop-color="#aabce9"/></linearGradient>
@@ -74,15 +74,65 @@
   <path d="M285 220 Q287 204 308 200 L725 170 Q748 168 751 190 L695 508 Q691 526 674 529 L242 557 Q224 558 229 540Z" fill="#b4c3ef" opacity=".55" filter="url(#soft)"/>
   <path d="M285 217 Q289 198 309 196 L722 167 Q744 166 747 187 L688 497 Q685 514 669 517 L248 544 Q230 545 235 526Z" fill="#101b3d" stroke="#a8b7fb" stroke-width="5"/>
   <path d="M303 216 L715 187 L660 481 L265 508Z" fill="url(#screen)"/>
-  <path d="M303 216 L715 187 L711 211 L298 240Z" fill="#302264" opacity=".95"/>
+  <path d="M303 216 L715 187 L711 211 L298 240Z" fill="#302264" opacity=".97"/>
   <circle cx="516" cy="202" r="4" fill="#7b8cca"/>
-  <!-- code window -->
-  <g opacity=".94">
-    <g fill="#ff63d5"><rect x="334" y="261" width="74" height="5" rx="2"/><rect x="334" y="291" width="115" height="5" rx="2"/><rect x="334" y="320" width="84" height="5" rx="2"/><rect x="334" y="349" width="120" height="5" rx="2"/><rect x="334" y="378" width="96" height="5" rx="2"/><rect x="334" y="407" width="130" height="5" rx="2"/></g>
-    <g fill="#42d4f5"><rect x="420" y="261" width="45" height="5" rx="2"/><rect x="462" y="291" width="50" height="5" rx="2"/><rect x="420" y="320" width="56" height="5" rx="2"/><rect x="461" y="349" width="65" height="5" rx="2"/><rect x="438" y="378" width="53" height="5" rx="2"/><rect x="475" y="407" width="48" height="5" rx="2"/></g>
-    <g fill="#8c75f7"><rect x="334" y="276" width="40" height="4" rx="2"/><rect x="334" y="305" width="54" height="4" rx="2"/><rect x="334" y="334" width="38" height="4" rx="2"/><rect x="334" y="363" width="46" height="4" rx="2"/><rect x="334" y="392" width="65" height="4" rx="2"/></g>
+
+  <!-- editor chrome: make the laptop screen read as a real coding workspace -->
+  <g opacity=".98">
+    <circle cx="324" cy="227" r="4.5" fill="#ff6b91"/>
+    <circle cx="340" cy="226" r="4.5" fill="#ffc35e"/>
+    <circle cx="356" cy="225" r="4.5" fill="#57dca5"/>
+    <rect x="382" y="220" width="104" height="5" rx="2.5" fill="#8b75dc" opacity=".58"/>
+    <rect x="493" y="213" width="68" height="5" rx="2.5" fill="#43d6ee" opacity=".55"/>
+    <rect x="573" y="207" width="52" height="5" rx="2.5" fill="#8b75dc" opacity=".45"/>
+    <rect x="641" y="202" width="12" height="5" rx="2.5" fill="#9b8cf5" opacity=".55"/>
+    <rect x="660" y="201" width="12" height="5" rx="2.5" fill="#9b8cf5" opacity=".55"/>
+    <rect x="679" y="199" width="12" height="5" rx="2.5" fill="#9b8cf5" opacity=".55"/>
+    <path d="M316 250 L316 468" stroke="#6c61ae" stroke-width="2" opacity=".35"/>
+    <g fill="#8c75f7" opacity=".8">
+      <rect x="321" y="258" width="5" height="5" rx="1"/><rect x="321" y="286" width="5" height="5" rx="1"/>
+      <rect x="321" y="314" width="5" height="5" rx="1"/><rect x="321" y="342" width="5" height="5" rx="1"/>
+      <rect x="321" y="370" width="5" height="5" rx="1"/><rect x="321" y="398" width="5" height="5" rx="1"/>
+    </g>
   </g>
-  <text x="548" y="375" fill="url(#purple)" font-size="95" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle" filter="url(#glow)">&lt;/&gt;</text>
+
+  <!-- syntax-highlighted code, arranged beside the demo panel -->
+  <g opacity=".96">
+    <g fill="#ff63d5">
+      <rect x="340" y="261" width="72" height="5" rx="2"/>
+      <rect x="340" y="291" width="108" height="5" rx="2"/>
+      <rect x="340" y="320" width="84" height="5" rx="2"/>
+      <rect x="340" y="349" width="118" height="5" rx="2"/>
+      <rect x="340" y="378" width="91" height="5" rx="2"/>
+      <rect x="340" y="407" width="112" height="5" rx="2"/>
+      <rect x="340" y="436" width="76" height="5" rx="2"/>
+    </g>
+    <g fill="#42d4f5">
+      <rect x="422" y="261" width="42" height="5" rx="2"/>
+      <rect x="460" y="291" width="56" height="5" rx="2"/>
+      <rect x="424" y="320" width="60" height="5" rx="2"/>
+      <rect x="463" y="349" width="56" height="5" rx="2"/>
+      <rect x="435" y="378" width="48" height="5" rx="2"/>
+      <rect x="458" y="407" width="56" height="5" rx="2"/>
+      <rect x="425" y="436" width="43" height="5" rx="2"/>
+    </g>
+    <g fill="#8c75f7">
+      <rect x="340" y="276" width="39" height="4" rx="2"/>
+      <rect x="340" y="305" width="50" height="4" rx="2"/>
+      <rect x="340" y="334" width="37" height="4" rx="2"/>
+      <rect x="340" y="363" width="44" height="4" rx="2"/>
+      <rect x="340" y="392" width="58" height="4" rx="2"/>
+      <rect x="340" y="421" width="41" height="4" rx="2"/>
+    </g>
+  </g>
+
+  <!-- glowing demo badge from the reference artwork -->
+  <g filter="url(#glow)">
+    <rect x="528" y="326" width="126" height="64" rx="32" fill="#8b27ff" stroke="#e88aff" stroke-width="3.5"/>
+    <rect x="535" y="333" width="112" height="50" rx="25" fill="url(#purple)" opacity=".52"/>
+    <path d="M549 341 H633" stroke="#ffffff" stroke-width="1.5" opacity=".28" stroke-linecap="round"/>
+  </g>
+  <text x="591" y="367" fill="#ffffff" font-size="24" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle" letter-spacing=".5">Demo</text>
   <!-- keyboard deck -->
   <path d="M248 544 L688 515 L819 566 Q829 574 810 583 L375 644 Q351 648 330 635 L205 568 Q194 560 208 554Z" fill="url(#laptop)" stroke="#a9b8e9" stroke-width="3"/>
   <path d="M260 552 L676 526 L760 563 L365 618Z" fill="#7f91c8" opacity=".55"/>
