@@ -4272,3 +4272,53 @@ html[data-theme-resolved="light"] body footer.ftco-footer::before {
 }
 
 /* Keep the existing single-column phone/tablet experience unchanged. */
+
+/* =====================================================================
+   CINEMATIC PORTFOLIO OPENING — short, skippable and accessible
+   ===================================================================== */
+.portfolio-opening-screen{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;color:#142b57;background:radial-gradient(ellipse 52% 58% at 12% 12%,rgba(183,211,255,.64),transparent 74%),radial-gradient(ellipse 52% 58% at 88% 84%,rgba(203,157,255,.54),transparent 72%),linear-gradient(135deg,#f5f8ff 0%,#fbf5ff 52%,#eef5ff 100%)}
+html.portfolio-opening-active .portfolio-opening-screen{display:flex;animation:portfolioOpeningBackdropIn .65s ease both}
+html.portfolio-opening-active,html.portfolio-opening-active body{overflow:hidden!important}
+.portfolio-opening-screen.is-exiting{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .62s cubic-bezier(.22,.72,.24,1),visibility .62s}
+.portfolio-opening-glow{position:absolute;z-index:-1;width:min(48vw,650px);aspect-ratio:1;border-radius:50%;filter:blur(65px);opacity:.52;pointer-events:none}
+.portfolio-opening-glow-left{top:-28%;left:-14%;background:radial-gradient(circle,rgba(98,164,255,.52),transparent 68%);animation:portfolioOpeningGlow 6s ease-in-out infinite alternate}
+.portfolio-opening-glow-right{right:-12%;bottom:-35%;background:radial-gradient(circle,rgba(187,81,255,.48),transparent 68%);animation:portfolioOpeningGlow 7s ease-in-out -2s infinite alternate-reverse}
+.portfolio-opening-orbit{position:absolute;z-index:-1;width:min(68vw,760px);height:min(34vw,350px);border:1px solid rgba(117,112,244,.17);border-radius:50%;pointer-events:none}
+.portfolio-opening-orbit-one{transform:rotate(-24deg);animation:portfolioOpeningOrbit 16s linear infinite}
+.portfolio-opening-orbit-two{width:min(54vw,600px);height:min(48vw,490px);border-color:rgba(33,185,231,.14);transform:rotate(34deg);animation:portfolioOpeningOrbit 22s linear infinite reverse}
+.portfolio-opening-content{width:min(92vw,850px);padding:30px 18px;text-align:center;animation:portfolioOpeningContent .9s cubic-bezier(.18,.72,.22,1) both}
+.portfolio-opening-logo{position:relative;display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:0 auto 28px;border:1px solid rgba(255,255,255,.88);border-radius:24px;color:#fff;background:linear-gradient(135deg,#9b27ef,#386ded 72%,#1bc7df);box-shadow:0 14px 34px rgba(92,79,215,.28),0 0 0 8px rgba(255,255,255,.36);animation:portfolioOpeningLogo .9s cubic-bezier(.2,.8,.2,1) both,portfolioOpeningLogoPulse 2.4s ease-in-out .9s infinite}
+.portfolio-opening-logo span{font:850 37px/1 "Poppins",Arial,sans-serif;letter-spacing:-.08em;transform:translateX(-2px)}
+.portfolio-opening-logo i{position:absolute;right:-9px;bottom:-8px;display:grid;place-items:center;width:29px;height:29px;border:3px solid #f8f7ff;border-radius:50%;color:#fff;background:#1abbdc;font-size:12px}
+.portfolio-opening-eyebrow{margin:0 0 13px;color:#416bd2;font:800 12px/1.4 "Poppins",Arial,sans-serif;letter-spacing:.28em;opacity:0;animation:portfolioOpeningText .65s .32s ease forwards}
+.portfolio-opening-name{margin:0;color:#142d5b;font:850 clamp(42px,7vw,78px)/1.08 "Poppins",Arial,sans-serif;letter-spacing:-.065em;opacity:0;animation:portfolioOpeningText .75s .48s cubic-bezier(.2,.7,.2,1) forwards}
+.portfolio-opening-name span{color:#7436e8;background:linear-gradient(100deg,#a012e9 0%,#7541ea 50%,#327bed 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.portfolio-opening-role{margin:19px 0 26px;color:#4d5f88;font:800 clamp(12px,1.6vw,16px)/1.5 "Poppins",Arial,sans-serif;letter-spacing:.2em;opacity:0;animation:portfolioOpeningText .7s .72s ease forwards}
+.portfolio-opening-progress{width:min(290px,60vw);height:4px;margin:0 auto 24px;overflow:hidden;border-radius:99px;background:rgba(97,111,179,.14);opacity:0;animation:portfolioOpeningText .45s .82s ease forwards}
+.portfolio-opening-progress span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#19c6e5,#7b39ef,#b53cf1,#3b8bed);transform:scaleX(0);transform-origin:left center;animation:portfolioOpeningLoad 1.32s .9s cubic-bezier(.55,.05,.25,1) forwards}
+.portfolio-opening-tech{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px;color:#61708f;font:700 10px/1.5 "Poppins",Arial,sans-serif;letter-spacing:.13em;opacity:0;animation:portfolioOpeningText .55s 1.05s ease forwards}
+.portfolio-opening-tech i{width:4px;height:4px;border-radius:50%;background:linear-gradient(135deg,#a23bea,#27bfe7)}
+.portfolio-opening-skip{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(18px,4vw,42px);display:inline-flex;align-items:center;gap:10px;padding:11px 17px;border:1px solid rgba(109,104,206,.22);border-radius:999px;color:#44577f;background:rgba(255,255,255,.64);font:700 12px "Poppins",Arial,sans-serif;box-shadow:0 8px 22px rgba(69,78,153,.08);cursor:pointer;transition:color .2s ease,transform .2s ease,box-shadow .2s ease}
+.portfolio-opening-skip:hover{color:#7138df;transform:translateY(-2px);box-shadow:0 12px 25px rgba(98,75,202,.15)}
+.portfolio-opening-skip span{font-size:17px}
+@keyframes portfolioOpeningBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes portfolioOpeningContent{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes portfolioOpeningLogo{0%{opacity:0;transform:translateY(22px) scale(.72) rotate(-12deg)}70%{opacity:1;transform:translateY(-4px) scale(1.06) rotate(3deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes portfolioOpeningLogoPulse{0%,100%{box-shadow:0 14px 34px rgba(92,79,215,.28),0 0 0 8px rgba(255,255,255,.36)}50%{box-shadow:0 18px 42px rgba(92,79,215,.36),0 0 0 13px rgba(255,255,255,.2)}}
+@keyframes portfolioOpeningText{from{opacity:0;transform:translateY(15px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes portfolioOpeningLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes portfolioOpeningGlow{from{transform:scale(.9) translate3d(-2%,1%,0);opacity:.36}to{transform:scale(1.12) translate3d(3%,-2%,0);opacity:.64}}
+@keyframes portfolioOpeningOrbit{from{rotate:0deg}to{rotate:360deg}}
+body.portfolio-opening-revealed #home-section .portfolio-hero-welcome{animation:portfolioHeroChildReveal .68s .08s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-kicker{animation:portfolioHeroChildReveal .68s .16s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-name{animation:portfolioHeroChildReveal .82s .25s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-role{animation:portfolioHeroChildReveal .72s .39s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-description{animation:portfolioHeroChildReveal .76s .5s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-art{animation:portfolioHeroArtReveal 1.05s .25s cubic-bezier(.18,.72,.22,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-art img{animation:portfolioHeroArtReveal 1.05s .25s cubic-bezier(.18,.72,.22,1) both,portfolioArtFloat 6s 1.5s ease-in-out infinite!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-art::before{content:"";position:absolute;z-index:-1;width:86%;height:74%;border:1px solid rgba(159,113,245,.22);border-radius:50%;box-shadow:0 0 38px rgba(154,102,240,.13),inset 0 0 30px rgba(90,156,240,.08);animation:portfolioHeroHalo 8s linear infinite}
+@keyframes portfolioHeroChildReveal{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes portfolioHeroArtReveal{from{opacity:0;transform:translate3d(44px,12px,0) scale(.92);filter:blur(7px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes portfolioHeroHalo{from{transform:rotate(0deg) scale(.97)}to{transform:rotate(360deg) scale(1.03)}}
+@media(max-width:767px){.portfolio-opening-name{font-size:clamp(40px,11vw,60px)}.portfolio-opening-logo{width:68px;height:68px;border-radius:21px}.portfolio-opening-tech{gap:8px;font-size:9px}.portfolio-opening-skip{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.portfolio-opening-screen,.portfolio-opening-screen *,body.portfolio-opening-revealed #home-section *,body.portfolio-opening-revealed #home-section .portfolio-hero-art::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portfolio-opening-screen{display:none!important}}
