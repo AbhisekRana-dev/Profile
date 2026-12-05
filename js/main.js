@@ -206,7 +206,7 @@
 		var i = 0;
 		$('.ftco-animate').waypoint( function( direction ) {
 
-			if( !$(this.element).hasClass('ftco-animated') ) {
+			if( direction === 'down' && !$(this.element).hasClass('ftco-animated') ) {
 				
 				i++;
 
