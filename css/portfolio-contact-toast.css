@@ -1,0 +1,14 @@
+#contact-success-toast[hidden]{display:none!important}
+.contact-toast{position:fixed;z-index:2200;left:50%;bottom:28px;display:flex;align-items:center;gap:13px;width:min(92vw,440px);padding:15px 16px;border:1px solid rgba(39,164,109,.22);border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 18px 52px rgba(30,49,86,.2);backdrop-filter:blur(16px);color:#1f2d45;opacity:0;pointer-events:none;transform:translate(-50%,20px) scale(.98);transition:opacity .24s ease,transform .24s ease}
+.contact-toast.is-visible{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.contact-toast.is-error{border-color:rgba(220,53,69,.24)}
+.contact-toast-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#e7f8ef;color:#16834f;font-size:18px}
+.contact-toast.is-error .contact-toast-icon{background:#fff0f1;color:#c83242}
+.contact-toast-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.contact-toast-title{color:#1f2d45;font-size:14px;font-weight:750;line-height:1.35}
+.contact-toast-message{color:#65738a;font-size:12px;line-height:1.45}
+.contact-toast-close{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#7a879b;cursor:pointer}
+.contact-toast-close:hover{background:#f0f3f8;color:#263753}
+.contact-toast-close:focus-visible{outline:2px solid #5c7cfa;outline-offset:2px}
+@media(max-width:575px){.contact-toast{bottom:18px;padding:13px;gap:10px}.contact-toast-title{font-size:13px}.contact-toast-message{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.contact-toast{transition:none;transform:translate(-50%,0)}}
