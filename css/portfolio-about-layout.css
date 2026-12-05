@@ -1,0 +1,104 @@
+/* About page — responsive desktop/mobile composition */
+#about-section.portfolio-about-section {
+  --abg:#050a19; --apanel:#0b1730; --aline:rgba(90,160,255,.25);
+  position:relative!important; isolation:isolate; overflow:hidden!important;
+  padding:76px 0 86px!important; color:#f4f7ff!important;
+  background:radial-gradient(ellipse at 8% 4%,rgba(39,93,255,.19),transparent 28%),radial-gradient(ellipse at 96% 88%,rgba(130,44,231,.16),transparent 30%),linear-gradient(135deg,#050918 0%,#07142a 52%,#080d20 100%)!important;
+}
+#about-section.portfolio-about-section:before,#about-section.portfolio-about-section:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(70,134,255,.17);border-radius:50%}
+#about-section.portfolio-about-section:before{width:500px;height:500px;top:-360px;left:-190px;box-shadow:0 0 70px rgba(38,112,255,.12)}
+#about-section.portfolio-about-section:after{width:620px;height:620px;right:-410px;bottom:-470px;border-color:rgba(151,69,245,.2);box-shadow:0 0 75px rgba(134,55,235,.12)}
+html body #about-section .portfolio-about-container{position:relative;z-index:1;width:min(100% - 44px,1460px)!important;max-width:1460px!important;padding:0!important;margin-inline:auto!important}
+html body #about-section .portfolio-about-heading{max-width:780px;margin:0 auto 42px;text-align:center}
+html body #about-section .portfolio-about-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 17px;border:1px solid rgba(139,92,246,.48);border-radius:999px;color:#eee9ff;background:rgba(76,45,146,.2);box-shadow:inset 0 0 18px rgba(119,73,244,.1),0 0 24px rgba(99,65,220,.12);font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+#about-section .portfolio-about-eyebrow i{color:#ae8bff;font-size:13px}
+html body #about-section .portfolio-about-heading h2{margin:16px 0 9px!important;color:#f8faff!important;font-size:clamp(34px,4vw,54px)!important;font-weight:850!important;letter-spacing:-.045em;line-height:1.08!important}
+#about-section .portfolio-about-heading h2 span{background:linear-gradient(100deg,#22d3ee,#5c9dff 55%,#b17aff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body #about-section .portfolio-about-heading>p{max-width:660px;margin:0 auto!important;color:#b9c6dc!important;font-size:16px!important;line-height:1.65!important}
+#about-section .portfolio-about-heading-rule{display:block;width:76px;height:3px;margin:17px auto 0;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#7658ff,#b45cff);box-shadow:0 0 17px rgba(95,105,255,.45)}
+html body #about-section .portfolio-about-grid{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);align-items:stretch;gap:clamp(22px,2.5vw,38px);max-width:1400px;margin:0 auto}
+#about-section .portfolio-about-profile{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid rgba(72,153,255,.48);border-radius:24px;background:linear-gradient(160deg,rgba(13,31,62,.98),rgba(7,14,32,.98));box-shadow:0 0 0 1px rgba(139,92,246,.12),0 18px 55px rgba(0,0,0,.32),0 0 36px rgba(20,127,255,.12)}
+#about-section .portfolio-about-portrait{position:relative;overflow:hidden;width:100%;aspect-ratio:4/4.8;background:#14213b}
+#about-section .portfolio-about-portrait:after{content:"";position:absolute;inset:56% 0 0;background:linear-gradient(180deg,transparent,rgba(5,11,26,.48));pointer-events:none}
+#about-section .portfolio-about-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+#about-section .portfolio-about-profile-body{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;padding:22px 20px 24px;text-align:center}
+html body #about-section .portfolio-about-profile-body h3{margin:0 0 11px!important;color:#f9fbff!important;font-size:clamp(24px,2vw,30px)!important;font-weight:850!important;letter-spacing:-.035em}
+#about-section .portfolio-about-profile-body h3 span,#about-section .portfolio-about-bio-heading h3 span{color:#2acdf4}
+#about-section .portfolio-about-role{display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:100%;padding:9px 15px;border:1px solid rgba(141,101,255,.42);border-radius:999px;color:#f3edff;background:rgba(96,65,190,.18);font-size:13px;font-weight:650}
+#about-section .portfolio-about-role i{color:#41d8ff}
+#about-section .portfolio-about-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:20px}
+#about-section .portfolio-about-socials a{display:inline-grid;place-items:center;width:43px;height:43px;border:1px solid rgba(89,151,255,.34);border-radius:13px;color:#eff7ff!important;background:linear-gradient(145deg,rgba(25,54,103,.84),rgba(25,24,71,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font-size:17px;text-decoration:none!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#about-section .portfolio-about-socials a:hover{transform:translateY(-3px);border-color:rgba(63,211,255,.72);box-shadow:0 8px 20px rgba(20,119,255,.2)}
+#about-section .portfolio-about-main{display:flex;flex-direction:column;min-width:0;gap:23px}
+#about-section .portfolio-about-banner{overflow:hidden;width:100%;margin:0!important;border:1px solid rgba(39,196,255,.8);border-radius:20px;background:#07152a;box-shadow:0 0 0 1px rgba(120,80,255,.3),0 12px 34px rgba(0,0,0,.28),0 0 24px rgba(28,160,255,.16)}
+#about-section .portfolio-about-banner img{display:block;width:100%;height:auto;aspect-ratio:2.68/1;object-fit:contain}
+#about-section .portfolio-about-bio{min-width:0;padding:0 3px}
+#about-section .portfolio-about-bio-heading{display:flex;align-items:center;gap:12px;margin:0 0 11px}
+#about-section .portfolio-about-bio-heading .icon{display:inline-grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border:1px solid rgba(48,172,255,.48);border-radius:12px;color:#44dcff;background:linear-gradient(145deg,rgba(26,100,207,.32),rgba(100,54,190,.24))}
+html body #about-section .portfolio-about-bio-heading h3{margin:0!important;color:#f7f9ff!important;font-size:27px!important;font-weight:800!important;letter-spacing:-.025em}
+html body #about-section .portfolio-about-bio>p{max-width:100%;margin:0 0 18px!important;color:#b9c7dd!important;font-size:14.5px!important;line-height:1.72!important}
+#about-section .portfolio-about-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0!important;padding:0!important;list-style:none!important}
+#about-section .portfolio-about-detail{display:flex;align-items:center;gap:10px;min-width:0;min-height:78px;padding:12px;border:1px solid rgba(90,145,230,.2);border-radius:15px;background:linear-gradient(140deg,rgba(15,34,67,.88),rgba(11,22,46,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#about-section .portfolio-about-detail-icon{display:inline-grid;place-items:center;width:33px;height:33px;flex:0 0 33px;border-radius:10px;color:#36d3ff;background:rgba(22,111,225,.18);font-size:14px}
+#about-section .portfolio-about-detail-copy{min-width:0}
+#about-section .portfolio-about-detail-copy strong{display:block;margin-bottom:3px;color:#f4f7ff;font-size:11px;font-weight:750}
+#about-section .portfolio-about-detail-copy span{display:block;color:#bccae0;font-size:11.5px;line-height:1.4;overflow-wrap:anywhere}
+#about-section .portfolio-about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:21px}
+#about-section .portfolio-about-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:750;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#about-section .portfolio-about-action:hover{transform:translateY(-2px)}
+#about-section .portfolio-about-action-primary{color:#fff!important;background:linear-gradient(105deg,#087ff3,#5455ef 58%,#873bf1);box-shadow:0 9px 24px rgba(53,91,237,.25),inset 0 1px 0 rgba(255,255,255,.22)}
+#about-section .portfolio-about-action-primary:hover{color:#fff!important;box-shadow:0 13px 28px rgba(53,91,237,.36)}
+#about-section .portfolio-about-action-secondary{color:#f4f7ff!important;border-color:rgba(91,174,255,.56);background:rgba(9,19,42,.58)}
+#about-section .portfolio-about-action-secondary:hover{color:#fff!important;border-color:rgba(119,112,255,.9);box-shadow:0 9px 22px rgba(57,107,231,.16)}
+#about-section .portfolio-about-action:focus-visible,#about-section .portfolio-about-socials a:focus-visible{outline:3px solid rgba(60,204,255,.65);outline-offset:3px}
+@media(max-width:1100px){#about-section .portfolio-about-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:991.98px){
+ #about-section.portfolio-about-section{padding:58px 0 64px!important}
+ html body #about-section .portfolio-about-container{width:min(100% - 36px,720px)!important}
+ #about-section .portfolio-about-heading{margin-bottom:30px}
+ html body #about-section .portfolio-about-grid{grid-template-columns:minmax(0,1fr);gap:22px;max-width:680px}
+ #about-section .portfolio-about-profile{width:min(100%,440px);justify-self:center}
+ #about-section .portfolio-about-portrait{aspect-ratio:1/1.06}
+ #about-section .portfolio-about-profile-body{padding:19px 18px 22px}
+ #about-section .portfolio-about-main{gap:20px}
+ #about-section .portfolio-about-banner{border-radius:17px}
+ #about-section .portfolio-about-bio{padding:0 1px}
+}
+@media(max-width:575.98px){
+ #about-section.portfolio-about-section{padding:45px 0 55px!important}
+ html body #about-section .portfolio-about-container{width:min(100% - 30px,500px)!important}
+ #about-section .portfolio-about-heading{margin-bottom:25px}
+ #about-section .portfolio-about-eyebrow{padding:7px 14px;font-size:10px}
+ html body #about-section .portfolio-about-heading h2{margin-top:13px!important;font-size:clamp(31px,9vw,40px)!important}
+ html body #about-section .portfolio-about-heading>p{font-size:13px!important;line-height:1.58!important}
+ #about-section .portfolio-about-heading-rule{margin-top:14px}
+ #about-section .portfolio-about-grid{gap:18px}
+ #about-section .portfolio-about-profile{width:min(100%,400px);border-radius:21px}
+ #about-section .portfolio-about-portrait{aspect-ratio:1/1.03}
+ #about-section .portfolio-about-profile-body{padding:17px 15px 18px}
+ html body #about-section .portfolio-about-profile-body h3{font-size:25px!important}
+ #about-section .portfolio-about-role{font-size:12px}
+ #about-section .portfolio-about-socials{gap:9px;margin-top:15px}
+ #about-section .portfolio-about-socials a{width:40px;height:40px;border-radius:12px}
+ #about-section .portfolio-about-main{gap:18px}
+ #about-section .portfolio-about-banner{border-radius:13px}
+ #about-section .portfolio-about-bio-heading{gap:10px;margin-bottom:9px}
+ #about-section .portfolio-about-bio-heading .icon{width:35px;height:35px;flex-basis:35px}
+ html body #about-section .portfolio-about-bio-heading h3{font-size:24px!important}
+ html body #about-section .portfolio-about-bio>p{margin-bottom:15px!important;font-size:13px!important;line-height:1.65!important}
+ #about-section .portfolio-about-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #about-section .portfolio-about-detail{min-height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:11px;border-radius:13px}
+ #about-section .portfolio-about-detail-icon{width:30px;height:30px;flex-basis:30px;font-size:13px}
+ #about-section .portfolio-about-detail-copy strong{font-size:11px;margin-bottom:2px}
+ #about-section .portfolio-about-detail-copy span{font-size:11px;line-height:1.4}
+ #about-section .portfolio-about-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:17px}
+ #about-section .portfolio-about-action{width:100%;min-width:0;min-height:48px;gap:7px;padding:0 9px;font-size:11px}
+}
+@media(max-width:360px){
+ html body #about-section .portfolio-about-container{width:min(100% - 24px,500px)!important}
+ #about-section .portfolio-about-details{grid-template-columns:minmax(0,1fr)}
+ #about-section .portfolio-about-detail{min-height:68px;flex-direction:row;align-items:center;padding:10px 12px}
+ #about-section .portfolio-about-detail-copy strong,#about-section .portfolio-about-detail-copy span{font-size:12px}
+ #about-section .portfolio-about-action{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#about-section .portfolio-about-action,#about-section .portfolio-about-socials a{transition:none!important}}

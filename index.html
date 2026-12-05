@@ -47,7 +47,8 @@
     <link rel="stylesheet" href="css/portfolio-experience.css?v=20261205a">
       <link rel="stylesheet" href="css/portfolio-contact-toast.css?v=20261205a">
     <link rel="stylesheet" href="css/portfolio-hero-actions.css?v=20261205b">
-  </head>
+    <link rel="stylesheet" href="css/portfolio-about-layout.css?v=20261205a">
+</head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="132">
 
     <div class="portfolio-opening-screen" id="portfolio-opening-screen" hidden role="status" aria-live="polite" aria-label="Opening Abhisek Rana's portfolio">
@@ -135,47 +136,74 @@
       </div>
     </section>
 
-    <section class="ftco-about img ftco-section ftco-no-pt ftco-no-pb" id="about-section">
-    	<div class="container">
-    		<div class="row d-flex no-gutters">
-    			<div class="col-md-6 col-lg-6 d-flex">
-    				<div class="img-about img d-flex align-items-stretch">
-    					<div class="overlay"></div>
-	    				<div class="img d-flex align-self-stretch align-items-center" style="background-image:url(images/abhisek.jpg);">
-	    				</div>
-    				</div>
-    			</div>
-    			<div class="col-md-6 col-lg-6 pl-md-5 py-5">
-    				<div class="row justify-content-start pb-3">
-		          <div class="col-md-12 heading-section ftco-animate">
-		          	<h1 class="big">About</h1>
-		            <h2 class="mb-4">About Me</h2>
-		            <p>I’m a Computer Science and Engineering graduate with a strong interest in Java and full-stack development. I have built a jewellery business ERP and an e-commerce application using Java, Spring Boot, React.js, SQL and REST APIs. I enjoy solving practical problems, learning new technologies and creating clear, user-friendly applications.</p>
-		            <ul class="about-info mt-4 px-md-0 px-2">
-		            	<li class="d-flex"><span>Name:</span> <span>Abhisek Rana</span></li>
-		            	<li class="d-flex"><span>Date of birth:</span> <span>December 15, 2002</span></li>
-		            	<li class="d-flex"><span>Address:</span> <span>Sasra, Gopiballavpur, Jhargram, West Bengal 721506</span></li>
-		            	<!-- <li class="d-flex"><span>Zip code:</span> <span>1000</span></li> -->
-		            	<li class="d-flex"><span>Email:</span> <span>rabhisek2030@gmail.com</span></li>
-		            	<li class="d-flex"><span>Phone: </span> <span>+91-8649845920</span></li>
-		            </ul>
-		          </div>
-		        </div>
-	          <div class="counter-wrap ftco-animate d-flex mt-md-3">
-              <div class="text">
-              	<p class="mb-4">
-	                <span class="number" data-number="4">0</span>
-	                <span>Featured projects</span>
-                </p>
-                <p ><a href="Abhisek_New_Resume%20(1).pdf" download class="btn btn--dowwnload -primary  py-3 px-5">Download Resume</a></p>
-              </div>
-	          </div>
-	        </div>
-        </div>
-    	</div>
-    </section>
+    <section class="portfolio-about-section ftco-section" id="about-section" aria-labelledby="portfolio-about-page-title">
+  <div class="container portfolio-about-container">
+    <header class="portfolio-about-heading">
+      <span class="portfolio-about-eyebrow"><i class="fas fa-user-astronaut" aria-hidden="true"></i> About Me</span>
+      <h2 id="portfolio-about-page-title">Get to <span>Know Me</span></h2>
+      <p>A passionate Full Stack Java Developer who loves building scalable, real-world web applications.</p>
+      <span class="portfolio-about-heading-rule" aria-hidden="true"></span>
+    </header>
 
-    <section class="ftco-section ftco-partner">
+    <div class="portfolio-about-grid">
+      <aside class="portfolio-about-profile" aria-label="Abhisek Rana profile">
+        <div class="portfolio-about-portrait">
+          <img src="images/abhisek.jpg" alt="Portrait of Abhisek Rana" loading="lazy" decoding="async">
+        </div>
+        <div class="portfolio-about-profile-body">
+          <h3>Abhisek <span>Rana</span></h3>
+          <p class="portfolio-about-role"><i class="fas fa-code" aria-hidden="true"></i> Full Stack Java Developer</p>
+          <nav class="portfolio-about-socials" aria-label="Profile links">
+            <a href="https://www.linkedin.com/in/abhisek-rana-bb1b47263" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://github.com/AbhisekRana-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="mailto:rabhisek2030@gmail.com" aria-label="Send email"><i class="far fa-envelope" aria-hidden="true"></i></a>
+            <a href="Abhisek_New_Resume%20(1).pdf" download aria-label="Download resume"><i class="far fa-file-pdf" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="portfolio-about-main">
+        <figure class="portfolio-about-banner">
+          <img src="assets/abhisek-about-banner.avif" alt="Abhisek Rana — Full Stack Java Developer, with Java, Spring Boot, Hibernate, HTML5, CSS3, JavaScript, React.js, MySQL, Oracle SQL and GitHub technologies" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
+        </figure>
+
+        <div class="portfolio-about-bio">
+          <div class="portfolio-about-bio-heading">
+            <span class="icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+            <h3>About <span>Me</span></h3>
+          </div>
+          <p>I’m a Computer Science and Engineering graduate with a strong interest in Java and full-stack development. I have built a jewellery business ERP and an e-commerce application using Java, Spring Boot, React.js, SQL and REST APIs. I enjoy solving practical problems, learning new technologies and creating clear, user-friendly applications.</p>
+
+          <ul class="portfolio-about-details" aria-label="Personal details">
+            <li class="portfolio-about-detail">
+              <span class="portfolio-about-detail-icon" aria-hidden="true"><i class="far fa-calendar-alt"></i></span>
+              <span class="portfolio-about-detail-copy"><strong>Date of Birth</strong><span>December 15, 2002</span></span>
+            </li>
+            <li class="portfolio-about-detail">
+              <span class="portfolio-about-detail-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+              <span class="portfolio-about-detail-copy"><strong>Address</strong><span>Sasra, Gopiballavpur, Jhargram, West Bengal 721506</span></span>
+            </li>
+            <li class="portfolio-about-detail">
+              <span class="portfolio-about-detail-icon" aria-hidden="true"><i class="far fa-envelope"></i></span>
+              <span class="portfolio-about-detail-copy"><strong>Email</strong><span>rabhisek2030@gmail.com</span></span>
+            </li>
+            <li class="portfolio-about-detail">
+              <span class="portfolio-about-detail-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+              <span class="portfolio-about-detail-copy"><strong>Phone</strong><span>+91-8649845920</span></span>
+            </li>
+          </ul>
+
+          <div class="portfolio-about-actions">
+            <a href="Abhisek_New_Resume%20(1).pdf" download class="portfolio-about-action portfolio-about-action-primary"><i class="fas fa-download" aria-hidden="true"></i> Download Resume</a>
+            <a href="#projects-section" class="portfolio-about-action portfolio-about-action-secondary"><i class="fas fa-layer-group" aria-hidden="true"></i> 4 Featured Projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ftco-section ftco-partner">
     	<div class="container">
     		<div class="row">
     			<div class="col-sm ftco-animate">
