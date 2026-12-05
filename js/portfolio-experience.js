@@ -143,19 +143,9 @@
     /* A few bubbles are already moving when the page appears. */
     for (var i = 0; i < 7; i += 1) spawnAmbientBubble(8 + i * 13, i * 520);
 
-    var ambientTimer = null;
-    function startAmbientTimer() {
-      if (ambientTimer) return;
-      ambientTimer = window.setInterval(function () {
-        if (document.visibilityState === "visible") spawnAmbientBubble();
-      }, isTouch ? 2600 : 2100);
-    }
-    function stopAmbientTimer() {
-      if (!ambientTimer) return;
-      window.clearInterval(ambientTimer);
-      ambientTimer = null;
-    }
-    startAmbientTimer();
+    var ambientTimer = window.setInterval(function () {
+      if (document.visibilityState === "visible") spawnAmbientBubble();
+    }, isTouch ? 2600 : 2100);
 
     window.addEventListener("pointermove", function (event) {
       if (event.pointerType === "touch") return;
@@ -178,9 +168,7 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible") {
-        stopAmbientTimer();
-      } else {
-        startAmbientTimer();
+        window.clearInterval(ambientTimer);
       }
     });
   }

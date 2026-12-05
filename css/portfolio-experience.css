@@ -306,7 +306,7 @@ body.portfolio-experience-ready .portfolio-extra-reveal.portfolio-extra-visible 
 
 /* Actual motion for the existing background bubble layer. */
 #bubble-background {
-  z-index: 2;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
