@@ -1,0 +1,268 @@
+/* Premium portfolio motion layer — December 2026.
+   Visual-only enhancement: no content, section order or layout changes. */
+
+/* Opening experience: soft grid, floating particles and a gentle logo light sweep. */
+.portfolio-opening-screen {
+  background-image:
+    radial-gradient(ellipse 52% 58% at 12% 12%, rgba(183,211,255,.64), transparent 74%),
+    radial-gradient(ellipse 52% 58% at 88% 84%, rgba(203,157,255,.54), transparent 72%),
+    linear-gradient(135deg,#f5f8ff 0%,#fbf5ff 52%,#eef5ff 100%);
+}
+.portfolio-opening-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    linear-gradient(rgba(111,128,211,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111,128,211,.11) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 76%);
+  animation: portfolioOpeningGrid 24s linear infinite;
+}
+.portfolio-opening-screen::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -2;
+  pointer-events: none;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0 68%, rgba(105,153,255,.08) 76%, transparent 84% 100%);
+  animation: portfolioOpeningLight 22s linear infinite;
+}
+.portfolio-opening-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.portfolio-opening-particles span {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border: 1px solid rgba(106,128,226,.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(119,147,245,.1) 70%);
+  box-shadow: 0 0 18px rgba(126,118,235,.12);
+  opacity: .6;
+  animation: portfolioParticleDrift var(--particle-duration) ease-in-out var(--particle-delay) infinite alternate;
+}
+.portfolio-opening-logo {
+  overflow: visible;
+  isolation: isolate;
+}
+.portfolio-opening-logo::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -35% -65%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.52) 49%, transparent 60%);
+  transform: translateX(-130%) rotate(13deg);
+  animation: portfolioLogoShine 3.8s ease-in-out 1s infinite;
+}
+.portfolio-opening-logo i {
+  box-shadow: 0 5px 14px rgba(44,161,211,.28);
+}
+.portfolio-opening-tech span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 5px 10px;
+  border: 1px solid rgba(112,126,205,.15);
+  border-radius: 999px;
+  background: rgba(255,255,255,.46);
+  box-shadow: 0 5px 14px rgba(69,83,160,.05);
+  animation: portfolioTechFloat 4.8s ease-in-out infinite;
+}
+.portfolio-opening-tech span:nth-of-type(2) { animation-delay: -.8s; }
+.portfolio-opening-tech span:nth-of-type(3) { animation-delay: -1.6s; }
+.portfolio-opening-tech span:nth-of-type(4) { animation-delay: -2.4s; }
+.portfolio-opening-progress span {
+  box-shadow: 0 0 15px rgba(111,86,237,.34);
+}
+@keyframes portfolioOpeningGrid {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 58px 58px, 58px 58px; }
+}
+@keyframes portfolioOpeningLight {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes portfolioParticleDrift {
+  from { transform: translate3d(0, 12px, 0) scale(.82); opacity: .25; }
+  to { transform: translate3d(16px, -25px, 0) scale(1.12); opacity: .78; }
+}
+@keyframes portfolioLogoShine {
+  0%, 55% { transform: translateX(-130%) rotate(13deg); }
+  78%, 100% { transform: translateX(130%) rotate(13deg); }
+}
+@keyframes portfolioTechFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Scroll reveals for content not covered by the existing motion script. */
+body.portfolio-experience-ready .portfolio-extra-reveal {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate3d(0, 24px, 0) scale(.99);
+  transition:
+    opacity .72s ease,
+    transform .78s cubic-bezier(.2,.7,.2,1),
+    filter .72s ease;
+  transition-delay: var(--portfolio-extra-delay, 0ms);
+  will-change: opacity, transform;
+}
+body.portfolio-experience-ready .portfolio-extra-reveal.portfolio-extra-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animate section accent rules when their heading enters view. */
+.heading-section.motion-reveal h2::after {
+  transform: scaleX(.18);
+  transform-origin: left center;
+  transition: transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.heading-section.motion-reveal.motion-in h2::after {
+  transform: scaleX(1);
+}
+
+/* Small, polished interaction feedback inside each page section. */
+#about-section .about-info li {
+  transition: color .24s ease, transform .28s cubic-bezier(.2,.7,.2,1);
+}
+#resume-section .resume-wrap {
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .32s ease, border-color .32s ease;
+}
+#resume-section .resume-wrap .icon {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+#services-section .service-visual-card {
+  transform: translateZ(0);
+  transition: transform .38s cubic-bezier(.2,.7,.2,1), box-shadow .38s ease, border-color .38s ease;
+}
+#services-section .service-visual-card img {
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+#projects-section .portfolio-project-card {
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease;
+}
+#projects-section .portfolio-project-image img {
+  transition: transform .72s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+#blog-section .skill-showcase-card {
+  transition: transform .38s cubic-bezier(.2,.7,.2,1), box-shadow .38s ease, border-color .38s ease;
+}
+#blog-section .skill-showcase-visual i {
+  transition: transform .42s cubic-bezier(.2,.7,.2,1), filter .42s ease;
+}
+#section-counter .block-18 {
+  position: relative;
+  overflow: hidden;
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .32s ease;
+}
+#section-counter .block-18::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -70%;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+  transform: skewX(-18deg);
+  transition: left .7s ease;
+}
+#contact-section .contact-message-field {
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#contact-section .contact-message-submit-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#contact-section .contact-message-submit-button::after,
+#about-section .btn--dowwnload::after,
+.portfolio-hireme-cta a::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40% auto -40% -65%;
+  width: 35%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+  transform: skewX(-20deg);
+  transition: left .65s ease;
+}
+#contact-section .contact-message-submit-button,
+#about-section .btn--dowwnload,
+.portfolio-hireme-cta a {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, filter .28s ease;
+}
+
+/* Hover-only motion is deliberately disabled on touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  #about-section .about-info li:hover { transform: translateX(4px); }
+  #resume-section .resume-wrap:hover { transform: translateX(5px); }
+  #resume-section .resume-wrap:hover .icon { transform: rotate(-5deg) scale(1.06); }
+  #services-section .service-visual-card:hover {
+    transform: translateY(-8px) scale(1.008);
+    box-shadow: 0 22px 48px rgba(84,76,177,.18), 0 0 24px rgba(128,91,236,.1);
+  }
+  #services-section .service-visual-card:hover img { transform: scale(1.045); filter: saturate(1.06); }
+  #projects-section .portfolio-project-card:hover { transform: translateY(-8px); }
+  #projects-section .portfolio-project-card:hover .portfolio-project-image img { transform: scale(1.06); }
+  #blog-section .skill-showcase-card:hover { transform: translateY(-8px); }
+  #blog-section .skill-showcase-card:hover .skill-showcase-visual i {
+    transform: translateY(-5px) rotate(-4deg) scale(1.08);
+    filter: drop-shadow(0 15px 20px rgba(75,91,190,.2));
+  }
+  #section-counter .block-18:hover { transform: translateY(-6px); }
+  #section-counter .block-18:hover::after { left: 125%; }
+  #contact-section .contact-message-submit-button:hover,
+  #about-section .btn--dowwnload:hover,
+  .portfolio-hireme-cta a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 34px rgba(81,82,190,.2);
+    filter: saturate(1.08);
+  }
+  #contact-section .contact-message-submit-button:hover::after,
+  #about-section .btn--dowwnload:hover::after,
+  .portfolio-hireme-cta a:hover::after { left: 125%; }
+  #contact-section .contact-message-field:focus-within {
+    transform: translateY(-1px);
+  }
+}
+
+/* Keep animation durations calm on phones and avoid persistent hover states. */
+@media (max-width: 767px) {
+  .portfolio-opening-screen::before { background-size: 46px 46px; }
+  .portfolio-opening-particles span { opacity: .35; }
+  #resume-section .resume-wrap:hover,
+  #services-section .service-visual-card:hover,
+  #projects-section .portfolio-project-card:hover,
+  #blog-section .skill-showcase-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-opening-screen::before,
+  .portfolio-opening-screen::after,
+  .portfolio-opening-particles,
+  .portfolio-opening-particles *,
+  .portfolio-opening-logo::after,
+  .portfolio-opening-tech span {
+    animation: none !important;
+  }
+  body.portfolio-experience-ready .portfolio-extra-reveal,
+  body.portfolio-experience-ready .portfolio-extra-reveal.portfolio-extra-visible {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .heading-section.motion-reveal h2::after { transform: none !important; transition: none !important; }
+}
