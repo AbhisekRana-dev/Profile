@@ -38,7 +38,6 @@
       "#about-section .about-info li",
       ".ftco-partner .partner",
       "#resume-section .page > .heading",
-      "#services-section .service-visual-card",
       ".portfolio-hireme-content",
       "#contact-section .contact-message-photo-panel",
       "#contact-section .contact-message-form-panel"
