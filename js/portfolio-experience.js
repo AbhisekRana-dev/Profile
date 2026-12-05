@@ -185,23 +185,11 @@
     });
   }
 
-  function enableResumeTimeline() {
-    var section = document.getElementById("resume-section");
-    if (!section || reducedMotion || !("IntersectionObserver" in window)) return;
-    var cards = section.querySelectorAll(".resume-wrap");
-    if (!cards.length) return;
-    section.classList.add("resume-motion-active");
-    cards.forEach(function (card, index) {
-      card.style.setProperty("--resume-card-delay", (index % 4) * 105 + "ms");
-    });
-  }
-
   function init() {
     addOpeningParticles();
     enableExtraReveals();
     decorateExistingReveals();
     createBubbleEffects();
-    enableResumeTimeline();
   }
 
   if (document.readyState === "loading") {
