@@ -189,3 +189,60 @@ html[data-theme="dark"] body #about-section .portfolio-about-eyebrow {
   color:#f2edff !important;
   opacity:1 !important;
 }
+
+/* Final About heading polish and reliable full-frame portrait rendering. */
+html body #about-section .portfolio-about-heading h2 {
+  color:#14213d !important;
+  font-size:clamp(36px,4.2vw,58px) !important;
+  font-weight:900 !important;
+  letter-spacing:-.052em !important;
+  line-height:1.08 !important;
+  text-shadow:none !important;
+  opacity:1 !important;
+}
+html body #about-section .portfolio-about-heading h2 span {
+  background:linear-gradient(100deg,#06b6d4 0%,#2563eb 48%,#8b5cf6 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 3px 10px rgba(59,130,246,.16));
+}
+html body #about-section .portfolio-about-heading > p {
+  max-width:680px !important;
+  color:#475569 !important;
+  font-size:clamp(15px,1.25vw,18px) !important;
+  font-weight:500 !important;
+  line-height:1.7 !important;
+  opacity:1 !important;
+}
+html body #about-section .portfolio-about-portrait {
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:1 / 1 !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  background:#e8edf6 !important;
+}
+html body #about-section .portfolio-about-portrait img {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  object-fit:cover !important;
+  object-position:center 18% !important;
+  transform:none !important;
+}
+@media(max-width:575.98px) {
+  html body #about-section .portfolio-about-heading h2 {
+    font-size:clamp(34px,9vw,42px) !important;
+    letter-spacing:-.045em !important;
+  }
+  html body #about-section .portfolio-about-heading > p {
+    font-size:14px !important;
+    line-height:1.65 !important;
+  }
+}
