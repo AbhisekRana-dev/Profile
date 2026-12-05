@@ -30,5 +30,5 @@
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") finishOpening();
   }, { once: true });
-  window.setTimeout(finishOpening, 2700);
+  window.setTimeout(finishOpening, 3600);
 })();

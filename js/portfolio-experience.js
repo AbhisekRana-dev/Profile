@@ -78,9 +78,106 @@
     });
   }
 
+  function decorateExistingReveals() {
+    if (reducedMotion) return;
+    document.body.classList.add("portfolio-visible-motion-active");
+    var revealItems = document.querySelectorAll(".motion-reveal");
+    revealItems.forEach(function (element, index) {
+      element.classList.add("portfolio-motion-rich");
+      element.style.setProperty("--portfolio-motion-delay", (index % 5) * 85 + "ms");
+    });
+  }
+
+  function createBubbleEffects() {
+    if (reducedMotion) return;
+    var root = document.getElementById("bubble-background");
+    if (!root) return;
+
+    var isTouch = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    var ambientLimit = isTouch ? 9 : 14;
+    var maxCursorBubbles = isTouch ? 10 : 20;
+    var lastPointer = 0;
+    var lastScroll = 0;
+
+    function spawnAmbientBubble(left, delay) {
+      if (root.childElementCount >= ambientLimit) {
+        if (root.firstElementChild) root.firstElementChild.remove();
+      }
+      var bubble = document.createElement("span");
+      bubble.className = "portfolio-bubble";
+      var size = 13 + Math.round(Math.random() * 31);
+      var duration = 12 + Math.random() * 8;
+      bubble.style.left = (typeof left === "number" ? left : 4 + Math.random() * 92) + "%";
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.setProperty("--bubble-duration", duration + "s");
+      bubble.style.setProperty("--bubble-drift", (Math.random() * 90 - 45).toFixed(0) + "px");
+      bubble.style.animationDelay = (delay || 0) + "ms";
+      root.appendChild(bubble);
+      bubble.addEventListener("animationend", function () {
+        if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+      }, { once: true });
+    }
+
+    function spawnCursorBubble(x, y) {
+      var now = Date.now();
+      var throttle = isTouch ? 115 : 58;
+      if (now - lastPointer < throttle) return;
+      lastPointer = now;
+      var nodes = document.querySelectorAll(".portfolio-cursor-bubble");
+      if (nodes.length >= maxCursorBubbles && nodes[0]) nodes[0].remove();
+
+      var bubble = document.createElement("span");
+      bubble.className = "portfolio-cursor-bubble";
+      var size = isTouch ? 16 : 10 + Math.round(Math.random() * 9);
+      bubble.style.left = (x - size / 2) + "px";
+      bubble.style.top = (y - size / 2) + "px";
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      document.body.appendChild(bubble);
+      bubble.addEventListener("animationend", function () {
+        if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+      }, { once: true });
+    }
+
+    /* A few bubbles are already moving when the page appears. */
+    for (var i = 0; i < 7; i += 1) spawnAmbientBubble(8 + i * 13, i * 520);
+
+    var ambientTimer = window.setInterval(function () {
+      if (document.visibilityState === "visible") spawnAmbientBubble();
+    }, isTouch ? 2600 : 2100);
+
+    window.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      spawnCursorBubble(event.clientX, event.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (event) {
+      if (!event.touches || !event.touches.length) return;
+      var touch = event.touches[0];
+      spawnCursorBubble(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    window.addEventListener("scroll", function () {
+      var now = Date.now();
+      if (now - lastScroll < 165) return;
+      lastScroll = now;
+      var x = window.innerWidth * (.12 + Math.random() * .76);
+      spawnCursorBubble(x, Math.max(40, window.innerHeight - 58));
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible") {
+        window.clearInterval(ambientTimer);
+      }
+    });
+  }
+
   function init() {
     addOpeningParticles();
     enableExtraReveals();
+    decorateExistingReveals();
+    createBubbleEffects();
   }
 
   if (document.readyState === "loading") {
