@@ -5,7 +5,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Abhisek Rana - Java and full-stack developer portfolio, featuring software projects, technical skills, education and contact details.">
-    <meta name="theme-color" content="#f5f8ff">
+    <meta name="theme-color" content="#f5f8ff">\n    <script>
+      // Lock the page before first paint so the homepage never flashes before the intro.
+      document.documentElement.classList.add("portfolio-opening-pending");
+    </script>
+    <style>
+      html.portfolio-opening-pending,
+      html.portfolio-opening-pending body { overflow: hidden !important; }
+      html.portfolio-opening-pending body > :not(#portfolio-opening-screen) {
+        visibility: hidden !important;
+      }
+      html.portfolio-opening-pending #portfolio-opening-screen {
+        display: flex !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2147483647 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    </style>
     
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -52,7 +72,7 @@
 </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="132">
 
-    <div class="portfolio-opening-screen" id="portfolio-opening-screen" hidden role="status" aria-live="polite" aria-label="Opening Abhisek Rana's portfolio">
+    <div class="portfolio-opening-screen" id="portfolio-opening-screen" role="status" aria-live="polite" aria-label="Opening Abhisek Rana's portfolio">
       <div class="portfolio-opening-glow portfolio-opening-glow-left" aria-hidden="true"></div>
       <div class="portfolio-opening-glow portfolio-opening-glow-right" aria-hidden="true"></div>
       <div class="portfolio-opening-orbit portfolio-opening-orbit-one" aria-hidden="true"></div>
@@ -85,7 +105,7 @@
 
 
 
-    <!-- Opening gate removed: portfolio now loads directly into the hero section. -->
+    <!-- Main portfolio remains hidden until the opening animation completes. -->
 
 
 
