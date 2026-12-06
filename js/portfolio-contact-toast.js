@@ -87,19 +87,18 @@
     }, 18000);
 
     try {
-      var payload = new URLSearchParams();
-      new FormData(form).forEach(function (value, key) {
-        payload.set(key, String(value));
-      });
-      payload.set("_replyto", form.elements.email.value.trim());
-      payload.set("_subject", "Portfolio enquiry: " + form.elements.visitor_subject.value);
+      var payload = Object.fromEntries(new FormData(form).entries());
+      payload._replyto = form.elements.email.value.trim();
+      payload._subject = "Portfolio enquiry: " + form.elements.visitor_subject.value;
 
-      // URL-encoded form data avoids the JSON preflight request that some
-      // mobile browsers, privacy filters or network gateways block.
+      // Use FormSubmit's documented AJAX request format.
       var response = await fetch("https://formsubmit.co/ajax/rabhisek2030@gmail.com", {
         method: "POST",
-        headers: { "Accept": "application/json" },
-        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
         signal: controller.signal
       });
 
