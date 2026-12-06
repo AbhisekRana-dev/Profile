@@ -9,6 +9,15 @@
     <script>
       // Lock the page before first paint so the homepage never flashes before the intro.
       document.documentElement.classList.add("portfolio-opening-pending");
+
+      // Always start a fresh visit/reload at the homepage, not the last scrollspy section.
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (window.location.hash) {
+        history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      }
+      window.addEventListener("pageshow", function () {
+        window.scrollTo(0, 0);
+      }, { once: true });
     </script>
     <style>
       html.portfolio-opening-pending,
@@ -1725,7 +1734,7 @@
 
   <script src="js/portfolio-motion.js" defer></script>
   <script src="js/portfolio-delight.js?v=20261205a" defer></script>
-  <script src="js/portfolio-professional.js?v=20261205d" defer></script>
+  <script src="js/portfolio-professional.js?v=20261207a" defer></script>
   <script src="js/portfolio-services-animations.js?v=20261205a" defer></script>
   <script src="js/resume-navigation.js?v=20261204d" defer></script>
   <script src="js/portfolio-experience.js?v=20261205a" defer></script>
@@ -1739,6 +1748,6 @@
     <button type="button" class="contact-toast-close" aria-label="Close notification"><i class="fas fa-times"></i></button>
   </div>
 
-  <script src="js/portfolio-contact-toast.js?v=20261205a" defer></script>
+  <script src="js/portfolio-contact-toast.js?v=20261207a" defer></script>
 </body>
 </html>
