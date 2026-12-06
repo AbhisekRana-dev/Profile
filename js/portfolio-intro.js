@@ -22,6 +22,8 @@
     window.clearTimeout(removeTimer);
     screen.classList.add("is-exiting");
     document.body.classList.add("portfolio-opening-revealed");
+    // Release the first-paint lock so the original homepage becomes visible under the fade.
+    document.documentElement.classList.remove("portfolio-opening-pending");
     removeTimer = window.setTimeout(function () {
       document.documentElement.classList.remove("portfolio-opening-active");
       if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
