@@ -7,11 +7,13 @@
 
   var title = toast.querySelector(".contact-toast-title");
   var message = toast.querySelector(".contact-toast-message");
+  var copy = toast.querySelector(".contact-toast-copy");
   var icon = toast.querySelector(".contact-toast-icon i");
   var closeButton = toast.querySelector(".contact-toast-close");
   var submitButton = form.querySelector('button[type="submit"]');
   var toastTimer = null;
   var hideTimer = null;
+  var submitting = false;
 
   function hideToast() {
     window.clearTimeout(toastTimer);
@@ -22,64 +24,114 @@
     }, 260);
   }
 
-  function showToast(isError, heading, detail) {
+  function buildMailto() {
+    var name = form.elements.name ? form.elements.name.value.trim() : "";
+    var email = form.elements.email ? form.elements.email.value.trim() : "";
+    var topic = form.elements.visitor_subject ? form.elements.visitor_subject.value : "Portfolio enquiry";
+    var text = form.elements.message ? form.elements.message.value.trim() : "";
+    var subject = "Portfolio enquiry: " + topic;
+    var body = "Name: " + name + "\nEmail: " + email + "\nTopic: " + topic + "\n\nMessage:\n" + text;
+    return "mailto:rabhisek2030@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function showToast(isError, heading, detail, offerEmailFallback) {
     window.clearTimeout(toastTimer);
     window.clearTimeout(hideTimer);
     toast.classList.toggle("is-error", Boolean(isError));
     title.textContent = heading;
     message.textContent = detail;
     icon.className = isError ? "fas fa-exclamation" : "fas fa-check";
+
+    var oldLink = copy.querySelector(".contact-toast-fallback-link");
+    if (oldLink) oldLink.remove();
+
+    if (offerEmailFallback) {
+      var link = document.createElement("a");
+      link.className = "contact-toast-fallback-link";
+      link.href = buildMailto();
+      link.textContent = "Open your email app instead";
+      link.style.display = "inline-block";
+      link.style.marginTop = "7px";
+      link.style.fontWeight = "700";
+      link.style.textDecoration = "underline";
+      link.style.color = "#315edb";
+      copy.appendChild(link);
+    }
+
     toast.hidden = false;
     window.requestAnimationFrame(function () {
       toast.classList.add("is-visible");
     });
-    toastTimer = window.setTimeout(hideToast, 7000);
+    toastTimer = window.setTimeout(hideToast, 9000);
   }
 
   closeButton.addEventListener("click", hideToast);
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (submitting || !form.reportValidity()) return;
 
+    // FormSubmit silently ignores a filled honeypot field.
+    var honeypot = form.querySelector('[name="_honey"]');
+    if (honeypot && honeypot.value.trim()) return;
+
+    submitting = true;
     var originalButton = submitButton.innerHTML;
     submitButton.disabled = true;
     submitButton.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>';
     form.setAttribute("aria-busy", "true");
 
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () {
+      controller.abort();
+    }, 18000);
+
     try {
-      var payload = Object.fromEntries(new FormData(form).entries());
-      var response = await fetch(form.action, {
+      var payload = new URLSearchParams();
+      new FormData(form).forEach(function (value, key) {
+        payload.set(key, String(value));
+      });
+      payload.set("_replyto", form.elements.email.value.trim());
+      payload.set("_subject", "Portfolio enquiry: " + form.elements.visitor_subject.value);
+
+      // URL-encoded form data avoids the JSON preflight request that some
+      // mobile browsers, privacy filters or network gateways block.
+      var response = await fetch("https://formsubmit.co/ajax/rabhisek2030@gmail.com", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
+        headers: { "Accept": "application/json" },
+        body: payload,
+        signal: controller.signal
       });
 
-      var result = await response.json().catch(function () {
-        return null;
-      });
+      var result;
+      try {
+        result = await response.json();
+      } catch (parseError) {
+        throw new Error("The email service returned an unreadable response. Your message was not confirmed.");
+      }
 
-      // FormSubmit can return HTTP 200 even when it rejects a submission.
-      // Always check its explicit success value and show its actual reason.
       var accepted = result && String(result.success).toLowerCase() === "true";
       if (!response.ok || !accepted) {
         var reason = result && (result.message || result.error);
-        throw new Error(reason || ("The form service rejected the request (HTTP " + response.status + ")."));
+        throw new Error(reason ? String(reason) : "The email service did not accept this message.");
       }
 
       form.reset();
-      showToast(false, "Message sent successfully!", "Thank you for reaching out. I’ll get back to you soon.");
+      showToast(false, "Message sent successfully!", "Your message was accepted by the email service. Thank you for reaching out.", false);
     } catch (error) {
       console.error("Portfolio contact form submission failed:", error);
-      var detail = error && error.message;
-      if (!detail || error.name === "TypeError") {
-        detail = "A network or connection error prevented the message from reaching the email service. Please try again.";
+      var detail;
+      if (error && error.name === "AbortError") {
+        detail = "The request timed out. Your message was not confirmed. Please try again or use the email option below.";
+      } else if (error && error.name === "TypeError") {
+        detail = "Your browser could not connect to the email service. Your message was not sent through the form. Use the email option below.";
+      } else {
+        detail = error && error.message ? error.message : "The message could not be sent. Please use the email option below.";
       }
-      showToast(true, "Message could not be sent", detail);
+      showToast(true, "Message could not be sent", detail, true);
     } finally {
+      window.clearTimeout(timeoutId);
+      submitting = false;
       submitButton.disabled = false;
       submitButton.innerHTML = originalButton;
       form.removeAttribute("aria-busy");
