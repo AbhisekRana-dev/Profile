@@ -71,8 +71,8 @@
     event.preventDefault();
     if (submitting || !form.reportValidity()) return;
 
-    // FormSubmit silently ignores a filled honeypot field.
-    var honeypot = form.querySelector('[name="_honey"]');
+    // Formspree uses the hidden _gotcha field as a honeypot.
+    var honeypot = form.querySelector('[name="_gotcha"]');
     if (honeypot && honeypot.value.trim()) return;
 
     submitting = true;
@@ -87,32 +87,30 @@
     }, 18000);
 
     try {
-      var payload = Object.fromEntries(new FormData(form).entries());
-      payload._replyto = form.elements.email.value.trim();
-      payload._subject = "Portfolio enquiry: " + form.elements.visitor_subject.value;
-
-      // Use FormSubmit's documented AJAX request format.
-      var response = await fetch("https://formsubmit.co/ajax/rabhisek2030@gmail.com", {
+      // Send the native form fields to the Formspree endpoint.
+      var response = await fetch(form.action, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload),
+        body: new FormData(form),
         signal: controller.signal
       });
 
-      var result;
+      var result = {};
       try {
         result = await response.json();
       } catch (parseError) {
-        throw new Error("The email service returned an unreadable response. Your message was not confirmed.");
+        if (response.ok) {
+          throw new Error("The email service returned an unreadable response. Please check your Formspree submissions.");
+        }
       }
 
-      var accepted = result && String(result.success).toLowerCase() === "true";
-      if (!response.ok || !accepted) {
-        var reason = result && (result.message || result.error);
-        throw new Error(reason ? String(reason) : "The email service did not accept this message.");
+      if (!response.ok) {
+        var reason = result && Array.isArray(result.errors)
+          ? result.errors.map(function (item) { return item.message; }).join(", ")
+          : (result && (result.error || result.message));
+        throw new Error(reason ? String(reason) : "Formspree did not accept this message.");
       }
 
       form.reset();
