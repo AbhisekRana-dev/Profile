@@ -20,15 +20,15 @@
     finished = true;
     window.clearTimeout(removeTimer);
     screen.classList.add("is-exiting");
-    document.documentElement.classList.remove("portfolio-opening-active");
     document.body.classList.add("portfolio-opening-revealed");
     removeTimer = window.setTimeout(function () {
+      document.documentElement.classList.remove("portfolio-opening-active");
       if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
-    }, 680);
+    }, 620);
   }
   if (skipButton) skipButton.addEventListener("click", finishOpening);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") finishOpening();
   }, { once: true });
-  window.setTimeout(finishOpening, 2700);
+  window.setTimeout(finishOpening, 2950);
 })();
