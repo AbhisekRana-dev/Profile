@@ -8,6 +8,7 @@
   if (reducedMotion) {
     screen.hidden = true;
     document.body.classList.add("portfolio-opening-revealed");
+    document.documentElement.classList.remove("portfolio-opening-pending");
     return;
   }
   var skipButton = document.getElementById("portfolio-opening-skip");
