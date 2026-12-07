@@ -360,3 +360,28 @@ h1, h2, h3, h4, h5, h6, p, li, a, span {
 @media(prefers-reduced-motion:reduce) {
   #bubble-background .portfolio-bubble { animation:none !important; display:none; }
 }
+
+
+/* Compact architecture notes make the full-stack projects easier to scan. */
+#projects-section .project-architecture {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:0 0 18px;
+  padding:12px 14px;
+  border-left:3px solid #3976d8;
+  border-radius:0 10px 10px 0;
+  background:linear-gradient(105deg,#f1f5ff 0%,rgba(241,245,255,.38) 100%);
+}
+#projects-section .project-architecture strong {
+  color:#274b82;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+#projects-section .project-architecture span {
+  color:#526785;
+  font-size:.84rem;
+  line-height:1.55;
+}
