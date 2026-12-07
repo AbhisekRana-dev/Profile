@@ -17,11 +17,15 @@
     document.body.classList.add("portfolio-custom-cursor");
     var pointerX = -100, pointerY = -100, ringX = -100, ringY = -100, cursorFrame = 0;
     function paintCursor() {
-      ringX += (pointerX - ringX) * .2;
-      ringY += (pointerY - ringY) * .2;
+      ringX += (pointerX - ringX) * .24;
+      ringY += (pointerY - ringY) * .24;
       dot.style.transform = "translate3d(" + pointerX + "px," + pointerY + "px,0) translate(-50%,-50%)";
       ring.style.transform = "translate3d(" + ringX + "px," + ringY + "px,0) translate(-50%,-50%)";
-      cursorFrame = window.requestAnimationFrame(paintCursor);
+      if (Math.abs(pointerX - ringX) > .35 || Math.abs(pointerY - ringY) > .35) {
+        cursorFrame = window.requestAnimationFrame(paintCursor);
+      } else {
+        cursorFrame = 0;
+      }
     }
     document.addEventListener("pointermove", function (event) {
       pointerX = event.clientX; pointerY = event.clientY;
