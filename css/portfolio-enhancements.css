@@ -56,3 +56,20 @@
   .portfolio-reveal, .portfolio-enhanced-interaction { transition:none !important; transform:none !important; }
   .portfolio-error-notice { animation:none !important; }
 }
+
+/* Subtle luminous pulse on the existing gradient-highlighted surname. */
+#home-section .portfolio-hero-name span {
+  animation: portfolioNameGradient 5s ease-in-out infinite alternate,
+             portfolioNameGlowPulse 4.6s ease-in-out infinite !important;
+}
+@keyframes portfolioNameGlowPulse {
+  0%, 100% { filter: drop-shadow(0 3px 5px rgba(115, 70, 220, .12)); }
+  50% { filter: drop-shadow(0 5px 12px rgba(115, 70, 220, .32)) drop-shadow(0 0 8px rgba(38, 190, 235, .14)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.portfolio-opening-revealed #home-section .portfolio-hero-name,
+  #home-section .portfolio-hero-name span {
+    animation: none !important;
+    translate: none !important;
+  }
+}
