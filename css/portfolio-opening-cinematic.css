@@ -375,3 +375,42 @@
   .portfolio-opening-chip-java,.portfolio-opening-chip-spring,
   .portfolio-opening-chip-react,.portfolio-opening-chip-sql{animation:none!important}
 }
+
+
+/* ===== Mobile readability and 3D face orientation fix ===== */
+.portfolio-opening-cube-face,
+.portfolio-opening-cube-face strong,
+.portfolio-opening-cube-face small,
+.portfolio-opening-cube-face i{
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.portfolio-opening-cube{
+  animation-duration:24s;
+}
+@media(max-width:767px){
+  .portfolio-opening-copy .portfolio-opening-name{
+    display:flex!important;
+    min-height:1.12em;
+    visibility:visible!important;
+    opacity:1!important;
+    margin:2px 0 5px;
+    line-height:1.12;
+  }
+  .portfolio-opening-copy .portfolio-opening-name .portfolio-opening-first,
+  .portfolio-opening-copy .portfolio-opening-name .portfolio-opening-last{
+    visibility:visible!important;
+    opacity:1!important;
+    animation:portfolioOpeningNameIn .8s .25s cubic-bezier(.18,.82,.22,1) both!important;
+  }
+  .portfolio-opening-copy .portfolio-opening-role{
+    margin-top:12px;
+  }
+  .portfolio-opening-copy .portfolio-opening-tagline{
+    max-width:340px;
+    margin-bottom:18px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-cube{animation:none!important}
+}
