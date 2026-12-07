@@ -27,11 +27,11 @@
     removeTimer = window.setTimeout(function () {
       document.documentElement.classList.remove("portfolio-opening-active");
       if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
-    }, 400);
+    }, 300);
   }
   if (skipButton) skipButton.addEventListener("click", finishOpening);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") finishOpening();
   }, { once: true });
-  window.setTimeout(finishOpening, 4500);
+  window.setTimeout(finishOpening, 3000);
 })();
