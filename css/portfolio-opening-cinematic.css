@@ -629,3 +629,37 @@ html.portfolio-opening-active .portfolio-opening-screen{display:flex;animation:o
     transform:rotateX(-13deg) rotateY(-25deg);
   }
 }
+
+
+/* ===== Final visible 3D intro animation timing ===== */
+.portfolio-opening-cube{
+  animation:openingCubeShowcase 5.4s linear infinite!important;
+  transform-style:preserve-3d!important;
+  will-change:transform;
+}
+@keyframes openingCubeShowcase{
+  0%{transform:rotateX(-12deg) rotateY(-25deg) rotateZ(0deg) translateZ(0)}
+  25%{transform:rotateX(-4deg) rotateY(65deg) rotateZ(2deg) translateZ(7px)}
+  50%{transform:rotateX(-14deg) rotateY(155deg) rotateZ(0deg) translateZ(0)}
+  75%{transform:rotateX(-20deg) rotateY(245deg) rotateZ(-2deg) translateZ(-5px)}
+  100%{transform:rotateX(-12deg) rotateY(335deg) rotateZ(0deg) translateZ(0)}
+}
+.portfolio-opening-cube-core{
+  animation:openingCubeAssemble 1.35s cubic-bezier(.16,.82,.24,1.08) both!important;
+}
+.portfolio-opening-scene{
+  animation:openingSceneFloat 5.8s ease-in-out infinite;
+}
+.portfolio-opening-platform{
+  animation:openingPlatformPulse 3.2s ease-in-out infinite;
+}
+@keyframes openingPlatformPulse{
+  0%,100%{filter:brightness(.94);box-shadow:0 24px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -10px 18px rgba(0,8,30,.2),0 0 30px rgba(36,165,255,.15)}
+  50%{filter:brightness(1.13);box-shadow:0 28px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -10px 18px rgba(0,8,30,.2),0 0 48px rgba(36,190,255,.3)}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-cube,.portfolio-opening-scene,.portfolio-opening-platform{
+    animation:none!important;
+  }
+  .portfolio-opening-cube{transform:rotateX(-12deg) rotateY(-25deg)}
+}
