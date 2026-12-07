@@ -274,3 +274,104 @@
 @media(prefers-reduced-motion:reduce){
   .portfolio-opening-visual,.portfolio-opening-scene,.portfolio-opening-cube,.portfolio-opening-float-chip{animation:none!important}
 }
+
+
+/* ===== Cinematic 3D intro motion pass ===== */
+.portfolio-opening-visual{
+  background-image:
+    radial-gradient(circle at 16% 24%,rgba(113,211,255,.5) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 82% 18%,rgba(164,139,255,.55) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 76% 76%,rgba(91,210,255,.45) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 20% 80%,rgba(157,145,255,.4) 0 1px,transparent 1.8px);
+  background-size:100% 100%;
+}
+.portfolio-opening-cube{
+  animation:portfolioOpeningCubeTurn 19s 1.45s linear infinite;
+  filter:drop-shadow(0 24px 34px rgba(0,10,35,.32));
+}
+.portfolio-opening-cube-core{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  animation:portfolioOpeningCubeAssemble 1.45s cubic-bezier(.16,.82,.24,1.15) both;
+}
+.portfolio-opening-cube-face{
+  border-color:rgba(181,231,255,.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -22px 38px rgba(1,11,34,.3),
+    0 0 34px rgba(23,167,255,.2);
+}
+.portfolio-opening-cube-face:before{
+  content:"";
+  position:absolute;
+  inset:-65% auto -65% -55%;
+  width:42%;
+  transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  animation:portfolioOpeningCubeSheen 5.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.portfolio-opening-cube-face:after{
+  border-color:rgba(207,239,255,.2);
+  box-shadow:inset 0 0 22px rgba(112,205,255,.05);
+}
+.portfolio-opening-copy .portfolio-opening-eyebrow{
+  animation:portfolioOpeningCopyRise .7s .42s cubic-bezier(.2,.75,.25,1) both;
+}
+.portfolio-opening-copy .portfolio-opening-name{
+  animation:portfolioOpeningNameReveal .9s .62s cubic-bezier(.16,.78,.2,1) both;
+}
+.portfolio-opening-copy .portfolio-opening-role{
+  animation:portfolioOpeningCopyRise .7s .82s cubic-bezier(.2,.75,.25,1) both;
+}
+.portfolio-opening-copy .portfolio-opening-tagline{
+  animation:portfolioOpeningCopyRise .7s 1s cubic-bezier(.2,.75,.25,1) both;
+}
+.portfolio-opening-copy .portfolio-opening-tech{
+  animation:portfolioOpeningCopyRise .7s 1.18s cubic-bezier(.2,.75,.25,1) both;
+}
+.portfolio-opening-copy .portfolio-opening-footnote{
+  animation:portfolioOpeningCopyRise .7s 1.34s cubic-bezier(.2,.75,.25,1) both;
+}
+.portfolio-opening-chip-java{animation:portfolioOpeningChipEnter .8s .6s cubic-bezier(.2,.8,.2,1) both,portfolioOpeningChipFloat 5.3s 1.4s ease-in-out infinite}
+.portfolio-opening-chip-spring{animation:portfolioOpeningChipEnter .8s .78s cubic-bezier(.2,.8,.2,1) both,portfolioOpeningChipFloat 5.3s 1.58s ease-in-out infinite}
+.portfolio-opening-chip-react{animation:portfolioOpeningChipEnter .8s .96s cubic-bezier(.2,.8,.2,1) both,portfolioOpeningChipFloat 5.3s 1.76s ease-in-out infinite}
+.portfolio-opening-chip-sql{animation:portfolioOpeningChipEnter .8s 1.14s cubic-bezier(.2,.8,.2,1) both,portfolioOpeningChipFloat 5.3s 1.94s ease-in-out infinite}
+@keyframes portfolioOpeningCubeAssemble{
+  0%{opacity:0;transform:scale(.12) rotateX(-72deg) rotateY(-110deg) translateZ(-90px);filter:blur(12px)}
+  65%{opacity:1;transform:scale(1.08) rotateX(8deg) rotateY(8deg) translateZ(8px);filter:blur(0)}
+  100%{opacity:1;transform:scale(1) rotateX(0) rotateY(0) translateZ(0);filter:blur(0)}
+}
+@keyframes portfolioOpeningCubeSheen{
+  0%,18%{left:-55%;opacity:0}
+  28%{opacity:1}
+  52%,100%{left:130%;opacity:0}
+}
+@keyframes portfolioOpeningCopyRise{
+  from{opacity:0;transform:translateY(22px);filter:blur(6px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes portfolioOpeningNameReveal{
+  0%{opacity:0;transform:translateY(28px) perspective(600px) rotateX(28deg);filter:blur(9px)}
+  100%{opacity:1;transform:translateY(0) perspective(600px) rotateX(0);filter:blur(0)}
+}
+@keyframes portfolioOpeningChipEnter{
+  from{opacity:0;scale:.65;filter:blur(5px)}
+  to{opacity:1;scale:1;filter:blur(0)}
+}
+@media(max-width:767px){
+  .portfolio-opening-cube{animation:portfolioOpeningCubeTurn 19s 1.25s linear infinite}
+  .portfolio-opening-cube-core{animation-duration:1.25s}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-cube-core,.portfolio-opening-cube-face:before,
+  .portfolio-opening-copy .portfolio-opening-eyebrow,
+  .portfolio-opening-copy .portfolio-opening-name,
+  .portfolio-opening-copy .portfolio-opening-role,
+  .portfolio-opening-copy .portfolio-opening-tagline,
+  .portfolio-opening-copy .portfolio-opening-tech,
+  .portfolio-opening-copy .portfolio-opening-footnote,
+  .portfolio-opening-chip-java,.portfolio-opening-chip-spring,
+  .portfolio-opening-chip-react,.portfolio-opening-chip-sql{animation:none!important}
+}
