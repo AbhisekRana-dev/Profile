@@ -9,6 +9,31 @@
     if (!nav) return;
 
     const links = Array.from(nav.querySelectorAll('.navbar-nav a[href^="#"]'));
+
+    // On phones and tablets, close the expanded menu after a section is selected.
+    // The main navigation script handles smooth scrolling; this handles the
+    // separate Bootstrap collapse state so the menu does not cover the section.
+    const toggler = nav.querySelector(".navbar-toggler");
+    nav.addEventListener("click", function (event) {
+      const link = event.target.closest('.navbar-nav a[href^="#"]');
+      if (!link || !window.matchMedia("(max-width: 991.98px)").matches) return;
+
+      const collapse = document.getElementById("ftco-nav");
+      if (!collapse || !collapse.classList.contains("show")) return;
+
+      if (window.jQuery && window.jQuery.fn && typeof window.jQuery.fn.collapse === "function") {
+        window.jQuery(collapse).collapse("hide");
+      } else {
+        collapse.classList.remove("show", "collapsing");
+        collapse.classList.add("collapse");
+        collapse.style.height = "";
+      }
+
+      if (toggler) {
+        toggler.classList.add("collapsed");
+        toggler.setAttribute("aria-expanded", "false");
+      }
+    });
     const pairs = links.map(function (link) {
       return { link: link, item: link.closest(".nav-item"), section: document.querySelector(link.getAttribute("href")) };
     }).filter(function (entry) {
