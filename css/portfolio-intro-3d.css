@@ -43,3 +43,54 @@
 @media (prefers-reduced-motion: reduce) {
   .portfolio-opening-3d { display: none !important; }
 }
+
+/* Cinematic composition: the Three.js vortex and floor stage sit above the background,
+   while the original HTML branding and Skip Intro control remain in front. */
+.portfolio-opening-screen {
+  background-color: #071329 !important;
+  background-image:
+    radial-gradient(ellipse 52% 48% at 50% 34%, rgba(37, 99, 235, .14), transparent 74%),
+    radial-gradient(ellipse 46% 48% at 78% 40%, rgba(139, 92, 246, .12), transparent 75%),
+    linear-gradient(180deg, #050d1d 0%, #071329 58%, #050d1d 100%) !important;
+}
+.portfolio-opening-screen:before {
+  opacity: .13 !important;
+}
+.portfolio-opening-screen:after {
+  opacity: .22;
+}
+.portfolio-opening-glow,
+.portfolio-opening-orbit,
+.portfolio-opening-beam {
+  z-index: 0 !important;
+}
+.portfolio-opening-3d {
+  z-index: 1 !important;
+  opacity: 0;
+}
+.portfolio-opening-3d.portfolio-opening-3d-ready {
+  opacity: 1;
+}
+.portfolio-opening-3d canvas {
+  filter: saturate(1.12) contrast(1.035);
+}
+.portfolio-opening-content {
+  z-index: 2 !important;
+}
+.portfolio-opening-skip {
+  z-index: 4 !important;
+}
+.portfolio-opening-screen.is-exiting .portfolio-opening-3d {
+  opacity: 0 !important;
+}
+@media (max-width: 767px) {
+  .portfolio-opening-3d.portfolio-opening-3d-ready {
+    opacity: .88;
+  }
+  .portfolio-opening-screen:before {
+    opacity: .08 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-opening-3d { display: none !important; }
+}
