@@ -5,18 +5,18 @@
 .portfolio-opening-glow{width:min(54vw,720px);filter:blur(82px);opacity:.66}
 .portfolio-opening-glow-left{top:-34%;left:-18%;background:radial-gradient(circle,rgba(0,174,255,.56),transparent 69%)}
 .portfolio-opening-glow-right{right:-18%;bottom:-40%;background:radial-gradient(circle,rgba(139,56,255,.54),transparent 69%)}
-.portfolio-opening-orbit{width:min(76vw,900px);height:min(42vw,440px);border-color:rgba(83,177,255,.19);box-shadow:0 0 34px rgba(28,140,255,.035),inset 0 0 34px rgba(28,140,255,.025)}
-.portfolio-opening-orbit-two{width:min(58vw,680px);height:min(58vw,620px);border-color:rgba(173,90,255,.16)}
+
+
 .portfolio-opening-beam{position:absolute;top:-15%;bottom:-15%;left:50%;width:min(26vw,260px);transform:translateX(-50%) skewX(-18deg);pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(29,169,255,.045),rgba(153,74,255,.055),transparent);filter:blur(8px);animation:portfolioOpeningBeam 2.2s .25s ease-out forwards}
 .portfolio-opening-content{position:relative;z-index:1;width:min(92vw,900px);padding:28px 20px 36px;animation:portfolioOpeningContent .9s cubic-bezier(.18,.72,.22,1) both}
 .portfolio-opening-logo-wrap{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:0 auto 25px;animation:portfolioOpeningMarkEnter .9s cubic-bezier(.17,.82,.25,1) both}
 .portfolio-opening-logo{position:relative;z-index:1;display:flex;width:76px;height:76px;align-items:center;justify-content:center;margin:0;overflow:hidden;border:1px solid rgba(161,224,255,.75);border-radius:24px;color:#fff;background:linear-gradient(145deg,#0b7eea,#5549ec 58%,#8e3ce9);box-shadow:0 12px 40px rgba(25,133,255,.28),0 0 0 7px rgba(65,166,255,.075),inset 0 1px 0 rgba(255,255,255,.42);animation:portfolioOpeningLogoPulse 2.5s .8s ease-in-out infinite}
 .portfolio-opening-logo span{color:#fff;font:850 31px/1 "Sora","Poppins",Arial,sans-serif;letter-spacing:-.12em;transform:translateX(-2px)}
 .portfolio-opening-logo i{right:-7px;bottom:-7px;width:27px;height:27px;border:3px solid #091329;color:#fff;background:#11c7ea;font-size:11px;box-shadow:0 5px 16px rgba(0,196,255,.27)}
-.portfolio-opening-logo-ring{position:absolute;inset:3px;border:1px solid rgba(101,194,255,.38);border-left-color:rgba(168,91,255,.92);border-right-color:rgba(27,214,255,.86);border-radius:31px;transform:rotate(-25deg);animation:portfolioOpeningRingSpin 4s linear infinite}
-.portfolio-opening-logo-ring:before,.portfolio-opening-logo-ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#4edfff;box-shadow:0 0 14px #2dcaff,0 0 25px rgba(45,202,255,.6)}
-.portfolio-opening-logo-ring:before{top:8px;right:12px}
-.portfolio-opening-logo-ring:after{bottom:9px;left:12px;background:#bb76ff;box-shadow:0 0 14px #a45cff}
+
+
+
+
 .portfolio-opening-eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 14px;color:#9db8db;font:700 11px/1.5 "Poppins",Arial,sans-serif;letter-spacing:.28em;opacity:0;animation:portfolioOpeningText .58s .35s ease forwards}
 .portfolio-opening-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2de2ad;box-shadow:0 0 0 4px rgba(45,226,173,.11),0 0 13px rgba(45,226,173,.65);animation:portfolioOpeningDot 1.5s ease-in-out infinite}
 .portfolio-opening-name{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2.2vw,22px);margin:0;color:#f8fbff;font:850 clamp(48px,7.4vw,86px)/1.07 "Sora","Poppins",Arial,sans-serif;letter-spacing:-.075em}
@@ -41,11 +41,11 @@
 .portfolio-opening-skip:hover{color:#fff;border-color:rgba(39,204,244,.6);background:rgba(18,57,91,.76);transform:translateY(-2px);box-shadow:0 10px 26px rgba(19,141,255,.14)}
 .portfolio-opening-screen.is-exiting{opacity:0;filter:blur(5px);transform:scale(1.025);transition:opacity .58s cubic-bezier(.2,.72,.23,1),filter .58s ease,transform .58s cubic-bezier(.2,.72,.23,1),visibility .58s}
 @keyframes portfolioOpeningMarkEnter{0%{opacity:0;transform:translateY(24px) scale(.68) rotate(-15deg);filter:blur(8px)}72%{opacity:1;transform:translateY(-5px) scale(1.05) rotate(3deg);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-@keyframes portfolioOpeningRingSpin{to{transform:rotate(335deg)}}
+}
 @keyframes portfolioOpeningNameIn{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes portfolioOpeningBeam{0%{opacity:0;transform:translateX(-160%) skewX(-18deg)}35%{opacity:.8}100%{opacity:0;transform:translateX(160%) skewX(-18deg)}}
 @keyframes portfolioOpeningDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.62}}
 @keyframes portfolioSkipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:767px){.portfolio-opening-content{width:min(94vw,540px);padding:20px 12px 34px}.portfolio-opening-logo-wrap{width:88px;height:88px;margin-bottom:22px}.portfolio-opening-logo{width:66px;height:66px;border-radius:21px}.portfolio-opening-logo span{font-size:27px}.portfolio-opening-name{gap:8px;font-size:clamp(43px,11.8vw,64px)}.portfolio-opening-eyebrow{font-size:9px;letter-spacing:.2em}.portfolio-opening-role{gap:9px;margin-top:18px;font-size:10px;letter-spacing:.15em}.portfolio-opening-role-line{width:22px}.portfolio-opening-tagline{max-width:330px;margin-bottom:23px;font-size:12px}.portfolio-opening-tech{max-width:340px;margin:0 auto;gap:7px}.portfolio-opening-tech span{min-height:28px;padding:6px 9px;font-size:8px}.portfolio-opening-footnote{margin-top:21px}.portfolio-opening-orbit{width:112vw;height:68vw}.portfolio-opening-orbit-two{width:90vw;height:105vw}.portfolio-opening-skip{right:14px;bottom:14px;font-size:10px;padding:9px 13px}}
+@media(max-width:767px){.portfolio-opening-content{width:min(94vw,540px);padding:20px 12px 34px}.portfolio-opening-logo-wrap{width:88px;height:88px;margin-bottom:22px}.portfolio-opening-logo{width:66px;height:66px;border-radius:21px}.portfolio-opening-logo span{font-size:27px}.portfolio-opening-name{gap:8px;font-size:clamp(43px,11.8vw,64px)}.portfolio-opening-eyebrow{font-size:9px;letter-spacing:.2em}.portfolio-opening-role{gap:9px;margin-top:18px;font-size:10px;letter-spacing:.15em}.portfolio-opening-role-line{width:22px}.portfolio-opening-tagline{max-width:330px;margin-bottom:23px;font-size:12px}.portfolio-opening-tech{max-width:340px;margin:0 auto;gap:7px}.portfolio-opening-tech span{min-height:28px;padding:6px 9px;font-size:8px}.portfolio-opening-footnote{margin-top:21px}.portfolio-opening-skip{right:14px;bottom:14px;font-size:10px;padding:9px 13px}}
 @media(max-width:380px){.portfolio-opening-role{font-size:9px;letter-spacing:.11em}.portfolio-opening-tech span{padding:5px 7px;gap:5px}.portfolio-opening-footnote{letter-spacing:.25em}}
-@media(prefers-reduced-motion:reduce){.portfolio-opening-beam,.portfolio-opening-logo-ring,.portfolio-opening-live-dot{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.portfolio-opening-beam,.portfolio-opening-live-dot{animation:none!important}}
