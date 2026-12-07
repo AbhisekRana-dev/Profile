@@ -414,3 +414,113 @@
 @media(prefers-reduced-motion:reduce){
   .portfolio-opening-cube{animation:none!important}
 }
+
+
+/* ===== Final premium mobile-first intro refinement ===== */
+/* Keep the branded front face readable; use a controlled 3D swivel instead of
+   exposing the reversed rear face during a full 360-degree spin. */
+.portfolio-opening-cube{
+  animation:portfolioOpeningCubeHeroTurn 8s ease-in-out infinite alternate!important;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 26px 36px rgba(0,8,30,.42)) drop-shadow(0 0 22px rgba(42,177,255,.16));
+}
+@keyframes portfolioOpeningCubeHeroTurn{
+  0%{transform:rotateX(-7deg) rotateY(-13deg) translateY(0)}
+  50%{transform:rotateX(3deg) rotateY(0deg) translateY(-5px)}
+  100%{transform:rotateX(-7deg) rotateY(13deg) translateY(0)}
+}
+.portfolio-opening-cube-front{
+  background:linear-gradient(145deg,rgba(15,119,184,.98),rgba(38,68,164,.98) 58%,rgba(91,55,170,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -24px 40px rgba(1,11,34,.24),0 0 38px rgba(23,167,255,.25);
+}
+.portfolio-opening-cube-front .portfolio-opening-ar{
+  color:#f7fdff;
+  text-shadow:0 5px 20px rgba(0,0,0,.22),0 0 22px rgba(104,231,255,.22);
+}
+.portfolio-opening-platform{
+  border-color:rgba(128,203,255,.44);
+  background:linear-gradient(110deg,rgba(18,106,171,.46),rgba(54,67,157,.42),rgba(107,55,174,.38));
+  box-shadow:0 20px 42px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24),0 0 34px rgba(44,164,255,.18);
+}
+.portfolio-opening-copy .portfolio-opening-name{
+  display:flex;
+  visibility:visible;
+  min-height:1.12em;
+  line-height:1.12;
+}
+.portfolio-opening-copy .portfolio-opening-name .portfolio-opening-first,
+.portfolio-opening-copy .portfolio-opening-name .portfolio-opening-last{
+  visibility:visible;
+}
+.portfolio-opening-copy .portfolio-opening-role{
+  color:#e4f2ff;
+  text-shadow:0 0 18px rgba(63,171,255,.12);
+}
+.portfolio-opening-copy .portfolio-opening-tagline{
+  color:#a9bdd9;
+}
+.portfolio-opening-copy .portfolio-opening-tech span{
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  border-color:rgba(113,190,255,.27);
+  background:linear-gradient(145deg,rgba(12,37,72,.76),rgba(30,35,82,.72));
+}
+.portfolio-opening-skip{
+  border-color:rgba(118,192,255,.34);
+  color:#d5e7ff;
+  background:rgba(9,24,48,.78);
+}
+@media(max-width:767px){
+  .portfolio-opening-content{
+    gap:2px;
+    padding:10px 12px 76px;
+  }
+  .portfolio-opening-visual{
+    min-height:238px;
+  }
+  .portfolio-opening-scene{
+    height:232px;
+  }
+  .portfolio-opening-copy .portfolio-opening-name{
+    justify-content:center!important;
+    gap:9px;
+    margin:2px 0 7px;
+    font-size:clamp(42px,11vw,62px);
+    letter-spacing:-.065em;
+  }
+  .portfolio-opening-copy .portfolio-opening-role{
+    justify-content:center!important;
+    margin:10px 0 9px;
+    font-size:clamp(9px,2.5vw,11px);
+    letter-spacing:.13em;
+    gap:8px;
+  }
+  .portfolio-opening-copy .portfolio-opening-tagline{
+    max-width:350px;
+    margin:0 auto 16px;
+    font-size:13px;
+    line-height:1.65;
+  }
+  .portfolio-opening-copy .portfolio-opening-progress{
+    margin-bottom:17px;
+  }
+  .portfolio-opening-copy .portfolio-opening-tech{
+    justify-content:center!important;
+    gap:8px;
+  }
+  .portfolio-opening-copy .portfolio-opening-footnote{
+    margin-top:17px;
+    text-align:center!important;
+  }
+  .portfolio-opening-float-chip{
+    box-shadow:0 10px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.12);
+  }
+}
+@media(max-width:390px){
+  .portfolio-opening-visual{min-height:218px}
+  .portfolio-opening-scene{height:212px}
+  .portfolio-opening-copy .portfolio-opening-name{font-size:clamp(39px,10.8vw,48px)}
+  .portfolio-opening-copy .portfolio-opening-tech span{font-size:7.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-cube{animation:none!important;transform:rotateX(-5deg) rotateY(-8deg)}
+}
