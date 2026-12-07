@@ -600,3 +600,32 @@ html.portfolio-opening-active .portfolio-opening-screen{display:flex;animation:o
   .portfolio-opening-cube{animation:none!important;transform:rotateX(-10deg) rotateY(-18deg)}
   .portfolio-opening-visual:before{animation:none!important}
 }
+
+
+/* Visible 3D motion correction: continuous full cube rotation. */
+.portfolio-opening-cube{
+  transform-style:preserve-3d!important;
+  animation:openingCubeFullRotation 18s linear infinite!important;
+  will-change:transform;
+}
+@keyframes openingCubeFullRotation{
+  0%{transform:rotateX(-13deg) rotateY(0deg) translateZ(0)}
+  25%{transform:rotateX(-7deg) rotateY(90deg) translateZ(5px)}
+  50%{transform:rotateX(-13deg) rotateY(180deg) translateZ(0)}
+  75%{transform:rotateX(-19deg) rotateY(270deg) translateZ(-5px)}
+  100%{transform:rotateX(-13deg) rotateY(360deg) translateZ(0)}
+}
+.portfolio-opening-scene{
+  transform-style:preserve-3d;
+  animation:openingSceneFloat 5.8s ease-in-out infinite;
+}
+.portfolio-opening-cube-face{
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-cube{
+    animation:none!important;
+    transform:rotateX(-13deg) rotateY(-25deg);
+  }
+}
