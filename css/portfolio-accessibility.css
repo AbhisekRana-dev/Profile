@@ -1,0 +1,21 @@
+/* Accessibility and finishing details for the final portfolio pass. */
+.portfolio-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483000;
+  transform: translateY(-160%);
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: #17345f;
+  border: 2px solid #3d79df;
+  box-shadow: 0 8px 24px rgba(14, 36, 73, .18);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.portfolio-skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-skip-link { transition: none; }
+}
