@@ -799,3 +799,75 @@ html.portfolio-opening-active .portfolio-opening-screen{display:flex;animation:o
   .portfolio-opening-cube-face:before{animation:none!important}
   .portfolio-opening-cube{transform:rotateX(-14deg) rotateY(-28deg)}
 }
+
+/* Three-second intro countdown — polished luminous progress indicator. */
+.portfolio-opening-progress-wrap{
+  width:min(340px,65vw);
+  margin:0 0 21px;
+  animation:openingProgressTrackIn .32s .08s ease-out both;
+}
+.portfolio-opening-progress-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:0 1px 8px;
+  color:#91a9c9;
+  font:600 8px/1.2 "Poppins",Arial,sans-serif;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.portfolio-opening-progress-meta span:last-child{
+  color:#8deeff;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.1em;
+  text-shadow:0 0 12px rgba(34,211,238,.35);
+}
+.portfolio-opening-copy .portfolio-opening-progress{
+  width:100%;
+  height:6px;
+  margin:0;
+  padding:1px;
+  overflow:hidden;
+  border:1px solid rgba(112,174,232,.22);
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(5,15,34,.96),rgba(15,31,57,.92));
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(37,99,235,.13);
+  animation:none;
+}
+.portfolio-opening-copy .portfolio-opening-progress span{
+  position:relative;
+  width:0;
+  height:100%;
+  overflow:visible;
+  border-radius:999px;
+  background:linear-gradient(90deg,#22d3ee 0%,#3b82f6 55%,#9b72ff 100%);
+  box-shadow:0 0 7px rgba(34,211,238,.65),0 0 16px rgba(59,130,246,.48);
+  animation:openingProgressFill 3s linear forwards;
+}
+.portfolio-opening-copy .portfolio-opening-progress span:after{
+  top:50%;
+  right:0;
+  width:7px;
+  height:7px;
+  transform:translate(1px,-50%);
+  border:1px solid rgba(255,255,255,.9);
+  background:#e9fcff;
+  box-shadow:0 0 7px 2px rgba(34,211,238,.8),0 0 15px 4px rgba(59,130,246,.42);
+}
+@keyframes openingProgressTrackIn{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:767px){
+  .portfolio-opening-copy .portfolio-opening-progress-wrap{
+    width:min(340px,72vw);
+    margin:0 auto 18px;
+  }
+  .portfolio-opening-progress-meta{font-size:7px;margin-bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-copy .portfolio-opening-progress span{animation:none;width:100%}
+  .portfolio-opening-progress-wrap{animation:none;opacity:1;transform:none}
+}
+
