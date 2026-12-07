@@ -147,12 +147,154 @@
       return points;
     }
 
-    var farStars = createStarField(isMobile ? 360 : 760, 23, 14, 24, isMobile ? .038 : .046, .72);
-    var nearStars = createStarField(isMobile ? 90 : 210, 17, 10, 10, isMobile ? .065 : .075, .62);
+    var farStars = createStarField(isMobile ? 180 : 320, 23, 14, 24, isMobile ? .038 : .046, .58);
+    var nearStars = createStarField(isMobile ? 55 : 90, 17, 10, 10, isMobile ? .065 : .075, .48);
+
+    // A real 3D vortex tunnel, inspired by the supplied cosmic-portal reference.
+    // The decreasing ring radii and depth offsets create a visible tunnel rather than a flat star field.
+    var portalGroup = new THREE.Group();
+    portalGroup.position.set(0, .72, -5.6);
+    scene.add(portalGroup);
+
+    var portalRings = [];
+    var portalRingColors = [colors.cyan, colors.blue, colors.violet, colors.cyan];
+    for (var pri = 0; pri < 13; pri += 1) {
+      var portalDepth = pri / 12;
+      var portalRadius = 4.35 - portalDepth * 3.45;
+      var portalRing = new THREE.Mesh(
+        new THREE.TorusGeometry(portalRadius, .012 + (1 - portalDepth) * .018, 8, 144),
+        new THREE.MeshBasicMaterial({
+          color: portalRingColors[pri % portalRingColors.length],
+          transparent: true,
+          opacity: .16 + (1 - portalDepth) * .22,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      portalRing.position.z = -portalDepth * 3.35;
+      portalRing.rotation.z = pri * .105;
+      portalRing.rotation.x = (pri % 2 ? 1 : -1) * .035;
+      portalGroup.add(portalRing);
+      portalRings.push(portalRing);
+    }
+
+    // Curved light filaments spiral into the centre of the portal.
+    var portalSpirals = [];
+    var spiralColors = [colors.cyan, colors.violet, colors.blue, colors.cyan];
+    for (var arm = 0; arm < 4; arm += 1) {
+      var spiralPoints = [];
+      for (var sp = 0; sp <= 180; sp += 1) {
+        var spiralT = sp / 180;
+        var spiralRadius = 4.3 - spiralT * 3.42;
+        var spiralAngle = spiralT * Math.PI * 4.7 + arm * Math.PI / 2;
+        spiralPoints.push(new THREE.Vector3(
+          Math.cos(spiralAngle) * spiralRadius,
+          Math.sin(spiralAngle) * spiralRadius,
+          -spiralT * 3.28
+        ));
+      }
+      var spiralCurve = new THREE.CatmullRomCurve3(spiralPoints);
+      var spiralMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(spiralCurve, 180, arm % 2 ? .014 : .022, 7, false),
+        new THREE.MeshBasicMaterial({
+          color: spiralColors[arm],
+          transparent: true,
+          opacity: arm % 2 ? .34 : .48,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      portalGroup.add(spiralMesh);
+      portalSpirals.push(spiralMesh);
+    }
+
+    // Swirling 3D particles sit at different depths inside the vortex.
+    var portalParticleCount = isMobile ? 210 : 430;
+    var portalParticlePositions = new Float32Array(portalParticleCount * 3);
+    var portalParticleColors = new Float32Array(portalParticleCount * 3);
+    var portalPalette = [
+      new THREE.Color(colors.cyan),
+      new THREE.Color(colors.blue),
+      new THREE.Color(colors.violet),
+      new THREE.Color(0xcaf8ff)
+    ];
+    for (var ppi = 0; ppi < portalParticleCount; ppi += 1) {
+      var particleT = Math.random();
+      var particleAngle = particleT * Math.PI * 9.4 + Math.random() * 1.1;
+      var particleRadius = 4.15 - particleT * 3.2 + (Math.random() - .5) * .34;
+      portalParticlePositions[ppi * 3] = Math.cos(particleAngle) * particleRadius;
+      portalParticlePositions[ppi * 3 + 1] = Math.sin(particleAngle) * particleRadius;
+      portalParticlePositions[ppi * 3 + 2] = -particleT * 3.25 + (Math.random() - .5) * .32;
+      var particleColor = portalPalette[Math.floor(Math.random() * portalPalette.length)].clone();
+      particleColor.multiplyScalar(.65 + Math.random() * .65);
+      portalParticleColors[ppi * 3] = particleColor.r;
+      portalParticleColors[ppi * 3 + 1] = particleColor.g;
+      portalParticleColors[ppi * 3 + 2] = particleColor.b;
+    }
+    var portalParticleGeometry = new THREE.BufferGeometry();
+    portalParticleGeometry.setAttribute("position", new THREE.BufferAttribute(portalParticlePositions, 3));
+    portalParticleGeometry.setAttribute("color", new THREE.BufferAttribute(portalParticleColors, 3));
+    var portalParticles = new THREE.Points(
+      portalParticleGeometry,
+      new THREE.PointsMaterial({
+        size: isMobile ? .034 : .045,
+        vertexColors: true,
+        transparent: true,
+        opacity: .74,
+        depthWrite: false,
+        sizeAttenuation: true,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    portalGroup.add(portalParticles);
+
+    var portalCore = new THREE.Mesh(
+      new THREE.SphereGeometry(.11, 20, 16),
+      new THREE.MeshBasicMaterial({ color: 0xd9fbff, transparent: true, opacity: .92 })
+    );
+    portalCore.position.set(0, 0, -3.42);
+    portalGroup.add(portalCore);
+    var portalCoreLight = new THREE.PointLight(colors.cyan, 24, 14, 1.65);
+    portalCoreLight.position.set(0, .72, -8.7);
+    scene.add(portalCoreLight);
+
+    // Layered neon elliptical rings form the glowing platform at the bottom of the intro.
+    var platformGroup = new THREE.Group();
+    platformGroup.position.set(0, -3.82, -.72);
+    scene.add(platformGroup);
+    var platformRings = [];
+    var platformRingColors = [colors.cyan, colors.blue, colors.violet, colors.cyan, colors.blue, colors.violet];
+    for (var fri = 0; fri < 6; fri += 1) {
+      var floorRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.45 + fri * .72, fri < 2 ? .024 : .014, 8, 180),
+        new THREE.MeshBasicMaterial({
+          color: platformRingColors[fri],
+          transparent: true,
+          opacity: .2 + (fri < 3 ? .19 : .08),
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      floorRing.scale.set(1, .225, 1);
+      floorRing.rotation.z = (fri - 2.5) * .004;
+      floorRing.position.z = -fri * .025;
+      platformGroup.add(floorRing);
+      platformRings.push(floorRing);
+    }
+
+    var platformCore = new THREE.Mesh(
+      new THREE.SphereGeometry(.07, 16, 12),
+      new THREE.MeshBasicMaterial({ color: 0xbdf8ff, transparent: true, opacity: .9 })
+    );
+    platformCore.position.set(0, 0, .06);
+    platformGroup.add(platformCore);
+    var platformLight = new THREE.PointLight(colors.blue, 18, 15, 1.8);
+    platformLight.position.set(0, -3.55, 2.4);
+    scene.add(platformLight);
 
     // Fine streaks add a cinematic sense of direction without filling the text area.
     var streakPositions = [];
-    for (var si = 0; si < (isMobile ? 12 : 34); si += 1) {
+    for (var si = 0; si < (isMobile ? 7 : 20); si += 1) {
       var sx = (Math.random() - .5) * 20;
       var sy = (Math.random() - .5) * 10;
       var sz = -7 - Math.random() * 8;
@@ -404,6 +546,21 @@
       nearStars.rotation.y -= .00065;
       nearStars.rotation.x = Math.sin(elapsed * .17) * .018;
       streaks.rotation.z = Math.sin(elapsed * .12) * .012;
+
+      // Slow tunnel roll and a gentle moving camera parallax keep the portal cinematic, not chaotic.
+      portalGroup.rotation.z = Math.sin(elapsed * .12) * .035;
+      portalGroup.rotation.y = Math.sin(elapsed * .18) * .045 + pointer.x * .012;
+      portalGroup.position.y = .72 + Math.sin(elapsed * .52) * .035;
+      portalParticles.rotation.z = elapsed * .012;
+      portalCore.scale.setScalar(1 + Math.sin(elapsed * 1.7) * .12);
+      portalCoreLight.intensity = 21 + (Math.sin(elapsed * 1.4) + 1) * 3;
+
+      platformGroup.rotation.z = Math.sin(elapsed * .2) * .012;
+      platformGroup.position.y = -3.82 + Math.sin(elapsed * .68) * .025;
+      platformRings.forEach(function (ring, index) {
+        ring.rotation.z = Math.sin(elapsed * .22 + index * .3) * .008;
+      });
+
       keyLight.position.x = -3.2 + Math.sin(elapsed * .45) * .6;
       violetLight.position.y = -2.8 + Math.cos(elapsed * .38) * .55;
 
