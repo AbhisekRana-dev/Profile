@@ -318,7 +318,7 @@
     }
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    var clock = new THREE.Clock();
+    var startTime = performance.now();
     var rafId = 0;
     var disposed = false;
     var lastRender = 0;
@@ -378,7 +378,7 @@
       if (now - lastRender < targetFpsInterval) return;
       lastRender = now;
 
-      var elapsed = clock.getElapsedTime();
+      var elapsed = Math.max(0, (now - startTime) / 1000);
       var progress = Math.min(1, elapsed / 2.35);
       var ease = 1 - Math.pow(1 - progress, 3);
       var exiting = screen.classList.contains("is-exiting");
