@@ -14,12 +14,22 @@
   var skipButton = document.getElementById("portfolio-opening-skip");
   var finished = false;
   var removeTimer;
+  var countdownTimer;
+  var secondsLeft = 3;
+  var timeLabel = document.getElementById("portfolio-opening-time");
   screen.hidden = false;
   document.documentElement.classList.add("portfolio-opening-active");
+  if (timeLabel) timeLabel.textContent = "3s left";
+  countdownTimer = window.setInterval(function () {
+    secondsLeft -= 1;
+    if (secondsLeft > 0 && timeLabel) timeLabel.textContent = secondsLeft + "s left";
+    if (secondsLeft <= 0) window.clearInterval(countdownTimer);
+  }, 1000);
   function finishOpening() {
     if (finished) return;
     finished = true;
     window.clearTimeout(removeTimer);
+    window.clearInterval(countdownTimer);
     screen.classList.add("is-exiting");
     document.body.classList.add("portfolio-opening-revealed");
     // Release the first-paint lock so the original homepage becomes visible under the fade.
