@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://abhisekrana-dev.github.io/Profile/sitemap.xml
