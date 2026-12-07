@@ -4311,7 +4311,7 @@ html.portfolio-opening-active,html.portfolio-opening-active body{overflow:hidden
 @keyframes portfolioOpeningOrbit{from{rotate:0deg}to{rotate:360deg}}
 body.portfolio-opening-revealed #home-section .portfolio-hero-welcome{animation:portfolioHeroChildReveal .68s .08s cubic-bezier(.2,.7,.2,1) both!important}
 body.portfolio-opening-revealed #home-section .portfolio-hero-kicker{animation:portfolioHeroChildReveal .68s .16s cubic-bezier(.2,.7,.2,1) both!important}
-body.portfolio-opening-revealed #home-section .portfolio-hero-name{animation:portfolioHeroChildReveal .82s .25s cubic-bezier(.2,.7,.2,1) both!important}
+body.portfolio-opening-revealed #home-section .portfolio-hero-name{animation:portfolioHeroChildReveal .82s .25s cubic-bezier(.2,.7,.2,1) both,portfolioHeroNameFloat 5.6s 1.15s ease-in-out infinite!important}
 body.portfolio-opening-revealed #home-section .portfolio-hero-role{animation:portfolioHeroChildReveal .72s .39s cubic-bezier(.2,.7,.2,1) both!important}
 body.portfolio-opening-revealed #home-section .portfolio-hero-description{animation:portfolioHeroChildReveal .76s .5s cubic-bezier(.2,.7,.2,1) both!important}
 body.portfolio-opening-revealed #home-section .portfolio-hero-art{animation:portfolioHeroArtReveal 1.05s .25s cubic-bezier(.18,.72,.22,1) both!important}
@@ -4322,3 +4322,6 @@ body.portfolio-opening-revealed #home-section .portfolio-hero-art::before{conten
 @keyframes portfolioHeroHalo{from{transform:rotate(0deg) scale(.97)}to{transform:rotate(360deg) scale(1.03)}}
 @media(max-width:767px){.portfolio-opening-name{font-size:clamp(40px,11vw,60px)}.portfolio-opening-logo{width:68px;height:68px;border-radius:21px}.portfolio-opening-tech{gap:8px;font-size:9px}.portfolio-opening-skip{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.portfolio-opening-screen,.portfolio-opening-screen *,body.portfolio-opening-revealed #home-section *,body.portfolio-opening-revealed #home-section .portfolio-hero-art::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portfolio-opening-screen{display:none!important}}
+
+/* Gentle vertical float for the full hero name; uses translate so the entrance transform remains intact. */
+@keyframes portfolioHeroNameFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
