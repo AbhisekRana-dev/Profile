@@ -49,3 +49,228 @@
 @media(max-width:767px){.portfolio-opening-content{width:min(94vw,540px);padding:20px 12px 34px}.portfolio-opening-logo-wrap{width:88px;height:88px;margin-bottom:22px}.portfolio-opening-logo{width:66px;height:66px;border-radius:21px}.portfolio-opening-logo span{font-size:27px}.portfolio-opening-name{gap:8px;font-size:clamp(43px,11.8vw,64px)}.portfolio-opening-eyebrow{font-size:9px;letter-spacing:.2em}.portfolio-opening-role{gap:9px;margin-top:18px;font-size:10px;letter-spacing:.15em}.portfolio-opening-role-line{width:22px}.portfolio-opening-tagline{max-width:330px;margin-bottom:23px;font-size:12px}.portfolio-opening-tech{max-width:340px;margin:0 auto;gap:7px}.portfolio-opening-tech span{min-height:28px;padding:6px 9px;font-size:8px}.portfolio-opening-footnote{margin-top:21px}.portfolio-opening-skip{right:14px;bottom:14px;font-size:10px;padding:9px 13px}}
 @media(max-width:380px){.portfolio-opening-role{font-size:9px;letter-spacing:.11em}.portfolio-opening-tech span{padding:5px 7px;gap:5px}.portfolio-opening-footnote{letter-spacing:.25em}}
 @media(prefers-reduced-motion:reduce){.portfolio-opening-beam,.portfolio-opening-live-dot{animation:none!important}}
+
+
+/* ===== Premium 3D developer cube intro ===== */
+.portfolio-opening-content{
+  display:grid;
+  grid-template-columns:minmax(280px,.92fr) minmax(0,1.08fr);
+  align-items:center;
+  gap:clamp(32px,5.5vw,82px);
+  width:min(1160px,94vw);
+  padding:38px 22px 54px;
+  text-align:left;
+}
+.portfolio-opening-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:430px;
+  perspective:1150px;
+  isolation:isolate;
+  animation:portfolioOpeningVisualIn .95s .12s cubic-bezier(.18,.72,.22,1) both;
+}
+.portfolio-opening-visual:before{
+  content:"";
+  position:absolute;
+  width:78%;
+  aspect-ratio:1;
+  background:radial-gradient(circle,rgba(30,151,255,.24),rgba(91,76,230,.13) 42%,transparent 72%);
+  filter:blur(24px);
+  pointer-events:none;
+}
+.portfolio-opening-scene{
+  --cube-size:176px;
+  position:relative;
+  width:min(100%,390px);
+  height:390px;
+  transform-style:preserve-3d;
+  animation:portfolioOpeningSceneFloat 6.5s ease-in-out infinite;
+}
+.portfolio-opening-platform{
+  position:absolute;
+  left:50%;
+  bottom:34px;
+  width:250px;
+  height:42px;
+  margin-left:-125px;
+  border:1px solid rgba(109,194,255,.38);
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(26,100,169,.42),rgba(84,59,173,.3));
+  box-shadow:0 22px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22),0 0 36px rgba(23,149,255,.17);
+  transform:rotateX(68deg) translateZ(-18px);
+}
+.portfolio-opening-cube{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--cube-size);
+  height:var(--cube-size);
+  margin:calc(var(--cube-size) / -2) 0 0 calc(var(--cube-size) / -2);
+  transform-style:preserve-3d;
+  animation:portfolioOpeningCubeTurn 17s linear infinite;
+  will-change:transform;
+}
+.portfolio-opening-cube-face{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:var(--cube-size);
+  height:var(--cube-size);
+  overflow:hidden;
+  border:1px solid rgba(166,222,255,.56);
+  border-radius:22px;
+  color:#f4fbff;
+  background:linear-gradient(145deg,rgba(12,93,155,.95),rgba(32,49,129,.94) 58%,rgba(77,45,153,.93));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -18px 32px rgba(1,11,34,.24),0 0 28px rgba(23,167,255,.13);
+  -webkit-backface-visibility:visible;
+  backface-visibility:visible;
+}
+.portfolio-opening-cube-face:after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(207,239,255,.13);
+  border-radius:15px;
+  pointer-events:none;
+}
+.portfolio-opening-cube-face strong{
+  position:relative;
+  z-index:1;
+  font:850 16px/1 "Sora","Poppins",Arial,sans-serif;
+  letter-spacing:.12em;
+}
+.portfolio-opening-cube-face small{
+  position:relative;
+  z-index:1;
+  color:rgba(223,242,255,.72);
+  font:700 8px/1.4 "Poppins",Arial,sans-serif;
+  letter-spacing:.2em;
+}
+.portfolio-opening-cube-face i{
+  position:relative;
+  z-index:1;
+  color:#8eeaff;
+  font-size:27px;
+  filter:drop-shadow(0 0 12px rgba(61,220,255,.4));
+}
+.portfolio-opening-cube-front{transform:rotateY(0deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#087fbd,#294fc0 58%,#6239c1)}
+.portfolio-opening-cube-front .portfolio-opening-ar{font:900 54px/.95 "Sora","Poppins",Arial,sans-serif;letter-spacing:-.12em;text-shadow:0 8px 24px rgba(0,0,0,.28)}
+.portfolio-opening-cube-back{transform:rotateY(180deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#163f83,#162354 62%,#3e327f)}
+.portfolio-opening-cube-right{transform:rotateY(90deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#087f8f,#145c9d 62%,#252e84)}
+.portfolio-opening-cube-left{transform:rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#17478b,#17316c 62%,#382b83)}
+.portfolio-opening-cube-top{transform:rotateX(90deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#176caa,#304c9d 62%,#593da0)}
+.portfolio-opening-cube-bottom{transform:rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));background:linear-gradient(145deg,#0a2b55,#101c45 62%,#28245e)}
+.portfolio-opening-float-chip{
+  position:absolute;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:9px 13px;
+  border:1px solid rgba(117,190,255,.3);
+  border-radius:10px;
+  color:#e4f3ff;
+  background:linear-gradient(145deg,rgba(12,35,67,.86),rgba(31,41,85,.78));
+  box-shadow:0 14px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  font:750 9px/1 "Poppins",Arial,sans-serif;
+  letter-spacing:.13em;
+  white-space:nowrap;
+  animation:portfolioOpeningChipFloat 5.3s ease-in-out infinite;
+}
+.portfolio-opening-float-chip i{color:#5fe1f4;font-size:13px}
+.portfolio-opening-chip-java{top:20%;left:0;transform:translateZ(54px)}
+.portfolio-opening-chip-spring{top:27%;right:-1%;animation-delay:-1.2s}
+.portfolio-opening-chip-react{bottom:26%;left:2%;animation-delay:-2.4s}
+.portfolio-opening-chip-sql{right:0;bottom:17%;animation-delay:-3.2s}
+.portfolio-opening-copy{position:relative;z-index:2;min-width:0;text-align:left}
+.portfolio-opening-copy .portfolio-opening-eyebrow{justify-content:flex-start}
+.portfolio-opening-copy .portfolio-opening-name{justify-content:flex-start;font-size:clamp(48px,6vw,78px)}
+.portfolio-opening-copy .portfolio-opening-role{justify-content:flex-start}
+.portfolio-opening-copy .portfolio-opening-tagline{margin-left:0;margin-right:0}
+.portfolio-opening-copy .portfolio-opening-progress{margin-left:0;margin-right:0}
+.portfolio-opening-copy .portfolio-opening-tech{justify-content:flex-start}
+.portfolio-opening-copy .portfolio-opening-footnote{text-align:left}
+@keyframes portfolioOpeningVisualIn{
+  from{opacity:0;transform:translateX(-22px) scale(.96);filter:blur(8px)}
+  to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
+}
+@keyframes portfolioOpeningSceneFloat{
+  0%,100%{transform:translateY(0) rotateZ(-2deg)}
+  50%{transform:translateY(-11px) rotateZ(2deg)}
+}
+@keyframes portfolioOpeningCubeTurn{
+  0%{transform:rotateX(-18deg) rotateY(-28deg)}
+  100%{transform:rotateX(-18deg) rotateY(332deg)}
+}
+@keyframes portfolioOpeningChipFloat{
+  0%,100%{margin-top:0}
+  50%{margin-top:-10px}
+}
+@media(max-width:991px) and (min-width:768px){
+  .portfolio-opening-content{gap:26px;width:min(96vw,980px);padding-left:14px;padding-right:14px}
+  .portfolio-opening-visual{min-height:360px}
+  .portfolio-opening-scene{--cube-size:142px;height:330px}
+  .portfolio-opening-platform{width:210px;margin-left:-105px}
+  .portfolio-opening-copy .portfolio-opening-name{font-size:clamp(44px,6.1vw,62px)}
+  .portfolio-opening-copy .portfolio-opening-role{font-size:10px;letter-spacing:.13em;gap:8px}
+  .portfolio-opening-float-chip{min-height:33px;padding:8px 10px;font-size:8px}
+}
+@media(max-width:767px){
+  .portfolio-opening-content{
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    width:min(94vw,560px);
+    max-height:100dvh;
+    overflow-y:auto;
+    padding:12px 12px 72px;
+    text-align:center;
+  }
+  .portfolio-opening-visual{min-height:225px;margin:0 auto;width:100%}
+  .portfolio-opening-scene{--cube-size:116px;width:100%;height:220px}
+  .portfolio-opening-platform{width:180px;height:32px;margin-left:-90px;bottom:12px}
+  .portfolio-opening-cube-face{border-radius:17px;gap:6px}
+  .portfolio-opening-cube-face strong{font-size:12px}
+  .portfolio-opening-cube-face small{font-size:7px}
+  .portfolio-opening-cube-face i{font-size:21px}
+  .portfolio-opening-cube-front .portfolio-opening-ar{font-size:40px}
+  .portfolio-opening-cube-face:after{inset:6px;border-radius:12px}
+  .portfolio-opening-float-chip{min-height:30px;padding:7px 9px;gap:6px;font-size:7px}
+  .portfolio-opening-float-chip i{font-size:11px}
+  .portfolio-opening-chip-java{top:12%;left:2%}
+  .portfolio-opening-chip-spring{top:17%;right:0}
+  .portfolio-opening-chip-react{bottom:20%;left:0}
+  .portfolio-opening-chip-sql{right:1%;bottom:12%}
+  .portfolio-opening-copy{text-align:center}
+  .portfolio-opening-copy .portfolio-opening-eyebrow,
+  .portfolio-opening-copy .portfolio-opening-name,
+  .portfolio-opening-copy .portfolio-opening-role,
+  .portfolio-opening-copy .portfolio-opening-tech{justify-content:center}
+  .portfolio-opening-copy .portfolio-opening-name{font-size:clamp(43px,11vw,60px)}
+  .portfolio-opening-copy .portfolio-opening-tagline{margin-left:auto;margin-right:auto}
+  .portfolio-opening-copy .portfolio-opening-progress{margin-left:auto;margin-right:auto}
+  .portfolio-opening-copy .portfolio-opening-footnote{text-align:center}
+  .portfolio-opening-role{margin-top:14px}
+  .portfolio-opening-tagline{margin-bottom:18px}
+  .portfolio-opening-footnote{margin-top:16px}
+}
+@media(max-width:390px){
+  .portfolio-opening-content{padding-top:8px}
+  .portfolio-opening-visual{min-height:198px}
+  .portfolio-opening-scene{--cube-size:102px;height:194px}
+  .portfolio-opening-chip-java{left:0}
+  .portfolio-opening-chip-spring{right:-2%}
+  .portfolio-opening-float-chip{padding:6px 7px;font-size:6.5px}
+  .portfolio-opening-copy .portfolio-opening-name{font-size:clamp(40px,10.5vw,48px)}
+  .portfolio-opening-tech span{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-opening-visual,.portfolio-opening-scene,.portfolio-opening-cube,.portfolio-opening-float-chip{animation:none!important}
+}
